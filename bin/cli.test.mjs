@@ -42,6 +42,10 @@ describe("answers to settings", () => {
 });
 
 describe("build-noise mask", () => {
+  it("masks server-action ids, which change with the build folder", () => {
+    const id = "40a1b2c3d4e5f60718293a4b5c6d7e8f90123456";
+    expect(normalize(`{"id":"${id}","bound":null}`)).toBe('{"id":"ACTIONID","bound":null}');
+  });
   it("masks per-request tracing tags", () => {
     expect(normalize('<meta name="sentry-trace" content="abc-123-1"/><meta name="baggage" content="sentry-x=1"/>')).toBe(
       '<meta name="sentry-trace" content="~"/><meta name="baggage" content="~"/>',

@@ -17,5 +17,9 @@ export function normalize(body) {
       .replace(/nonce="[^"]+"/g, 'nonce="~"')
       // Per-request tracing tags (Sentry): differ on every request, even from one server against itself.
       .replace(/<meta name="(sentry-trace|baggage)" content="[^"]*"\/?>/g, '<meta name="$1" content="~"/>')
+      .replace(/sentry-trace_id=[0-9a-f]+/g, "sentry-trace_id=~")
+      .replace(/sentry-sample_rand=[0-9.]+/g, "sentry-sample_rand=~")
+      // Server-action ids: 40+ hex chars that change with the build folder (Bodhicitta, Columbus proofs 12/6).
+      .replace(/\b[0-9a-f]{40,42}(&quot;|\\?")(,|:)/g, "ACTIONID$1$2")
   );
 }
