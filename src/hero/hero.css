@@ -1,0 +1,28 @@
+/*
+ * The full-window hero rule (CLAUDE.md section 7, ~/.claude/docs/full-window-hero.md).
+ * 100vh first for old browsers, then 100dvh; never vh alone, never svh.
+ * The height ladder: short windows give things up in order (scroll cue, then lede,
+ * then display type a step, then padding), keyed to HEIGHT, never width.
+ */
+.sk-hero {
+  min-height: 100vh;
+  /* biome-ignore lint/suspicious/noDuplicateProperties: 100vh above is the fallback for browsers without dvh */
+  min-height: 100dvh;
+}
+@media (max-height: 620px) {
+  .sk-hero-cue {
+    display: none;
+  }
+  .sk-hero {
+    --sk-hero-pad: 0.75;
+  }
+}
+@media (max-height: 460px) {
+  .sk-hero-lede {
+    display: none;
+  }
+  .sk-hero {
+    --sk-hero-pad: 0.5;
+    --sk-hero-type-step: -1;
+  }
+}

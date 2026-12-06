@@ -1,0 +1,114 @@
+{
+  "order": ["story", "goals", "pages", "brandviz", "assets", "logistics"],
+  "custom": [],
+  "sections": {
+    "story": {
+      "title": "About the business & story",
+      "lead": "Tell us who you are. Plain words are perfect.",
+      "enabled": true,
+      "fields": [
+        { "name": "biz_name", "label": "Business name (as it should appear)", "type": "text" },
+        { "name": "one_line", "label": "One line: what you do and for whom", "type": "text" },
+        { "name": "story", "label": "The longer story: how it started, what you care about", "type": "textarea" },
+        { "name": "different", "label": "What makes you different from others nearby", "type": "textarea" },
+        { "name": "voice", "label": "How should the site sound (warm, expert, playful, calm)?", "type": "text", "optional": true }
+      ]
+    },
+    "goals": {
+      "title": "Goals & ideal customer",
+      "lead": "What should this website actually do for you?",
+      "enabled": true,
+      "fields": [
+        {
+          "name": "primary_goal",
+          "label": "The main thing the site must achieve",
+          "type": "text",
+          "hint": "e.g. get bookings, get calls, look credible"
+        },
+        { "name": "primary_action", "label": "The one action a visitor should take", "type": "text", "optional": true },
+        { "name": "ideal_customer", "label": "Describe your ideal customer", "type": "textarea" },
+        { "name": "success", "label": "In 6 months, what tells you the site worked?", "type": "text", "optional": true }
+      ]
+    },
+    "pages": {
+      "title": "Pages & content",
+      "lead": "What should the site include?",
+      "enabled": true,
+      "fields": [
+        {
+          "name": "pages",
+          "label": "Pages you want",
+          "type": "checkbox-group",
+          "options": ["Home", "About", "Services", "Contact", "Gallery", "Reviews", "FAQ", "Blog"]
+        },
+        {
+          "name": "copy_status",
+          "label": "Do you have written copy, or should we write it?",
+          "type": "radio-group",
+          "options": ["We'll write it for you", "I have some copy", "I have all the copy"]
+        },
+        { "name": "content_notes", "label": "Anything specific a page must say or show", "type": "textarea", "optional": true }
+      ]
+    },
+    "brandviz": {
+      "title": "Brand & visual direction",
+      "lead": "How should it look and feel? No wrong answers here.",
+      "enabled": true,
+      "fields": [
+        {
+          "name": "has_brand",
+          "label": "Do you have existing brand colors or fonts?",
+          "type": "radio-group",
+          "options": ["Yes, I'll share them", "Some, loosely", "No, please choose"]
+        },
+        {
+          "name": "feeling_words",
+          "label": "Three words for how the site should feel",
+          "type": "text",
+          "hint": "e.g. calm, grounded, premium"
+        },
+        { "name": "sites_love", "label": "Two or three sites you love, and why", "type": "textarea", "optional": true },
+        { "name": "sites_avoid", "label": "Anything to avoid (looks, colors, styles)", "type": "textarea", "optional": true }
+      ]
+    },
+    "assets": {
+      "title": "Assets & proof",
+      "lead": "Links or notes are fine. Send the actual files to us separately.",
+      "enabled": true,
+      "fields": [
+        {
+          "name": "logo_status",
+          "label": "Logo",
+          "type": "radio-group",
+          "options": ["I have one to send", "I need one designed", "No logo yet"]
+        },
+        {
+          "name": "photo_status",
+          "label": "Photos",
+          "type": "radio-group",
+          "options": ["I have photos to send", "I need photography", "Use stock for now"]
+        },
+        { "name": "reviews", "label": "Reviews or testimonials (paste a few, or link)", "type": "textarea", "optional": true },
+        { "name": "socials", "label": "Social links (Instagram, Google, etc.)", "type": "textarea", "optional": true }
+      ]
+    },
+    "logistics": {
+      "title": "Domain, tech & logistics",
+      "lead": "The practical details so nothing stalls at launch.",
+      "enabled": true,
+      "fields": [
+        { "name": "domain", "label": "Desired domain (or current one)", "type": "text", "optional": true },
+        { "name": "current_site", "label": "Current website URL, if any", "type": "url", "optional": true },
+        {
+          "name": "integrations",
+          "label": "Anything to connect",
+          "type": "checkbox-group",
+          "options": ["Online booking", "Payments", "Contact form", "Newsletter", "Map/location", "Menu"]
+        },
+        { "name": "timeline", "label": "Ideal launch timing", "type": "text", "optional": true },
+        { "name": "budget", "label": "Rough budget range", "type": "text", "optional": true },
+        { "name": "decision_maker", "label": "Who signs off on the final site?", "type": "text", "optional": true }
+      ]
+    }
+  }
+}

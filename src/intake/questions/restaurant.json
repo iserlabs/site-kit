@@ -1,0 +1,25 @@
+{
+  "presetName": "restaurant",
+  "sections": {
+    "pages": {
+      "fields": [
+        {
+          "name": "pages",
+          "label": "Pages you want",
+          "type": "checkbox-group",
+          "options": ["Home", "Menu", "About", "Reservations", "Order Online", "Private Events", "Gallery", "Contact"]
+        }
+      ]
+    },
+    "logistics": {
+      "fields": [
+        {
+          "name": "integrations",
+          "label": "Anything to connect",
+          "type": "checkbox-group",
+          "options": ["Reservations", "Online ordering", "Menu system", "Payments", "Map/location"]
+        }
+      ]
+    }
+  }
+}

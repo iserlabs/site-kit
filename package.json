@@ -1,0 +1,45 @@
+{
+  "name": "@iserlabs/site-kit",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "description": "One engine for every new website: one settings file per site, three profiles (client, str, community), the shared pieces every site used to copy.",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "site-kit": "./bin/site-kit.mjs"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./settings": "./src/settings/index.ts",
+    "./profiles.json": "./src/settings/profiles.json",
+    "./robots": "./src/seo/robots.ts",
+    "./crawlers": "./src/seo/crawlers.ts",
+    "./llms": "./src/seo/llms.ts",
+    "./str": "./src/str/index.ts",
+    "./secret": "./src/str/secret.ts",
+    "./inquiry": "./src/inquiry/handler.ts",
+    "./hero.css": "./src/hero/hero.css",
+    "./intake": "./src/intake/profiles.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "files",
+    "templates"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

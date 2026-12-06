@@ -1,0 +1,39 @@
+{
+  "presetName": "community",
+  "sections": {
+    "story": {
+      "title": "The community",
+      "lead": "Who gathers here, and why.",
+      "fields": [
+        { "name": "biz_name", "label": "Name (as it should appear)", "type": "text" },
+        { "name": "one_line", "label": "One line: who this is for and what happens here", "type": "text" },
+        { "name": "story", "label": "The longer story", "type": "textarea" },
+        { "name": "teacher", "label": "Teacher, leader or the person behind it (name and role)", "type": "text", "optional": true }
+      ]
+    },
+    "pages": {
+      "fields": [
+        {
+          "name": "pages",
+          "label": "Pages you want",
+          "type": "checkbox-group",
+          "options": ["Home", "About", "Calendar", "Teachings or writing", "Recordings", "Newcomers", "Contact", "Support or donate"]
+        }
+      ]
+    },
+    "logistics": {
+      "fields": [
+        { "name": "domain", "label": "Desired domain (or current one)", "type": "text", "optional": true },
+        { "name": "current_site", "label": "Current website URL, if any", "type": "url", "optional": true },
+        {
+          "name": "integrations",
+          "label": "Anything to connect",
+          "type": "checkbox-group",
+          "options": ["Event calendar", "Mailing list", "Donations", "Recordings or podcast", "Map/location"]
+        },
+        { "name": "contact_email", "label": "The email visitors should write to", "type": "text" },
+        { "name": "decision_maker", "label": "Who signs off on the final site?", "type": "text", "optional": true }
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "presetName": "wellness",
+  "sections": {
+    "pages": {
+      "fields": [
+        {
+          "name": "pages",
+          "label": "Pages you want",
+          "type": "checkbox-group",
+          "options": ["Home", "About", "Services/Specialties", "Approach", "Fees & FAQ", "Booking", "Contact"]
+        }
+      ]
+    },
+    "logistics": {
+      "fields": [
+        {
+          "name": "integrations",
+          "label": "Anything to connect",
+          "type": "checkbox-group",
+          "options": ["Online booking", "Intake forms", "Payments", "Newsletter", "Map/location"]
+        }
+      ]
+    }
+  }
+}

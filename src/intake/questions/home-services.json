@@ -1,0 +1,28 @@
+{
+  "presetName": "home-services",
+  "sections": {
+    "pages": {
+      "fields": [
+        {
+          "name": "pages",
+          "label": "Pages you want",
+          "type": "checkbox-group",
+          "options": ["Home", "Services", "Service Areas", "About", "Reviews", "Get a Quote", "Contact"]
+        }
+      ]
+    },
+    "goals": {
+      "fields": [
+        {
+          "name": "primary_goal",
+          "label": "The main thing the site must achieve",
+          "type": "text",
+          "hint": "e.g. phone calls, quote requests"
+        },
+        { "name": "primary_action", "label": "The one action a visitor should take", "type": "text", "optional": true },
+        { "name": "ideal_customer", "label": "Describe your ideal customer and service area", "type": "textarea" },
+        { "name": "success", "label": "In 6 months, what tells you the site worked?", "type": "text", "optional": true }
+      ]
+    }
+  }
+}

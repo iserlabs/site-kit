@@ -1,0 +1,65 @@
+{
+  "presetName": "str",
+  "_about": "STR sites read home facts from Guesty, so this asks only what Guesty cannot answer (Jake 12/6: Claude asks only what is missing).",
+  "order": ["story", "homes", "booking", "goals", "brandviz", "assets", "logistics"],
+  "sections": {
+    "story": {
+      "title": "The brand",
+      "lead": "Who hosts these homes, in plain words.",
+      "fields": [
+        { "name": "biz_name", "label": "Brand name (as guests should see it)", "type": "text" },
+        { "name": "one_line", "label": "One line: what kind of stay, where, for whom", "type": "text" },
+        { "name": "story", "label": "The story: why these homes, what you care about", "type": "textarea", "optional": true }
+      ]
+    },
+    "homes": {
+      "title": "The homes",
+      "lead": "We read bedrooms, beds, amenities and photos from Guesty. Name the homes and we do the rest.",
+      "enabled": true,
+      "fields": [
+        { "name": "homes", "label": "Each home's name in Guesty, one per line", "type": "textarea" },
+        {
+          "name": "guidebooks",
+          "label": "Each home's guidebook link, one per line (never a door code)",
+          "type": "textarea",
+          "optional": true
+        },
+        { "name": "areas", "label": "Towns or neighborhoods to give their own page", "type": "textarea", "optional": true }
+      ]
+    },
+    "booking": {
+      "title": "Booking",
+      "lead": "Every site starts with an inquiry form. Direct booking switches on when you buy it.",
+      "enabled": true,
+      "fields": [
+        {
+          "name": "booking_mode",
+          "label": "How guests book on the site",
+          "type": "radio-group",
+          "options": ["Inquiry form", "Guesty direct booking (bought)", "Hospitable direct booking (bought)"]
+        },
+        {
+          "name": "pets_note",
+          "label": "Anything different about pets (default: dogs on Airbnb and Vrbo, $100 per stay, up to 2; none on Booking.com)",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    },
+    "pages": { "enabled": false },
+    "logistics": {
+      "fields": [
+        { "name": "domain", "label": "Desired domain (or current one)", "type": "text", "optional": true },
+        { "name": "current_site", "label": "Current website URL, if any", "type": "url", "optional": true },
+        { "name": "contact_email", "label": "The email guests should write to", "type": "text" },
+        {
+          "name": "footer_phone",
+          "label": "A phone number for the footer, if guests may call (optional)",
+          "type": "text",
+          "optional": true
+        },
+        { "name": "decision_maker", "label": "Who signs off on the final site?", "type": "text", "optional": true }
+      ]
+    }
+  }
+}

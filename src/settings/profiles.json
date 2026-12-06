@@ -1,0 +1,52 @@
+{
+  "_about": "Profile defaults. A site's sitekit.json is laid over its profile; anything the site sets wins. Every default here traces to a Jake ruling (memory site-kit-rulings-2026-12-06 unless named).",
+  "shared": {
+    "kitUpdates": "on-request",
+    "board": "full",
+    "phone": { "placement": "footer", "tapToCall": true, "number": null },
+    "hero": { "minHeight": ["100vh", "100dvh"], "heightLadder": [620, 460] },
+    "fonts": { "selfHosted": true },
+    "seo": {
+      "crawlers": "kit",
+      "crawlerGrouping": "together",
+      "disallow": [],
+      "aiDisallow": [],
+      "indexableEnv": null,
+      "sitemap": true,
+      "host": false
+    },
+    "inquiry": { "enabled": true, "askCostAndPayoff": true },
+    "upgrades": {}
+  },
+  "profiles": {
+    "client": {
+      "label": "Client website (a business)",
+      "schemaType": "LocalBusiness",
+      "pages": ["home", "services", "work", "about", "inquire", "privacy", "terms"],
+      "modules": { "inquiry": true, "desk": false, "payments": false }
+    },
+    "str": {
+      "label": "Short-term rental website (homes for guests)",
+      "schemaType": "LodgingBusiness",
+      "pages": ["home", "homes", "areas", "good-to-know", "book", "reviews", "privacy", "terms"],
+      "modules": {
+        "inquiry": true,
+        "booking": "inquiry",
+        "guidebookLinks": true,
+        "areaPages": true,
+        "houseRulesPerChannel": true,
+        "guestEmails": { "enabled": false, "sendingApproved": false }
+      },
+      "prices": "after-dates",
+      "otaLinks": false,
+      "facts": { "source": "guesty", "refresh": "on-request" },
+      "pets": { "allowedOn": ["airbnb", "vrbo"], "feePerStay": 100, "maxDogs": 2, "cats": false }
+    },
+    "community": {
+      "label": "Community or personal website (a sangha, a person)",
+      "schemaType": "Organization",
+      "pages": ["home", "about", "calendar", "teachings", "contact", "privacy", "terms"],
+      "modules": { "inquiry": true, "events": true, "mailingList": false }
+    }
+  }
+}
