@@ -23,3 +23,10 @@ Kit updates reach a live site only when asked for that site.
 - `templates/_shared` holds what all three profiles share; `templates/<profile>` goes over it. `new` copies both, fills `__SITE_NAME__`, `__SITE_URL__`, `__SITE_SLUG__`, `__KIT_VERSION__`, `__TODAY__`, writes `sitekit.json` and the managed files.
 - A new site stays closed to crawlers until `SITE_INDEXABLE=1` is set at launch.
 - `pnpm intake` serves the intake form at http://localhost:4173/intake/. "Save my answers" downloads `sitekit-answers.json`, which `new --answers` reads.
+
+## Moving a live site onto the kit (only when Jake asks for that site)
+
+1. Work in a worktree off origin/main. `pnpm add github:iserlabs/site-kit#vX.Y.Z`, add it to `transpilePackages`.
+2. `pnpm add` can re-resolve Next's peer set and change built chunk names: keep the lockfile as the original plus only the kit's own lines.
+3. Write `sitekit.json` with the site's current crawler list and grouping pinned, so nothing it serves changes. A copied file that differs from the kit goes in `keepOwnFiles`, never overwritten.
+4. Build before and after with the same env and run `site-kit prove --before <a> --after <b>`: every route identical.

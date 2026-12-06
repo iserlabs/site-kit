@@ -42,6 +42,11 @@ describe("answers to settings", () => {
 });
 
 describe("build-noise mask", () => {
+  it("masks per-request tracing tags", () => {
+    expect(normalize('<meta name="sentry-trace" content="abc-123-1"/><meta name="baggage" content="sentry-x=1"/>')).toBe(
+      '<meta name="sentry-trace" content="~"/><meta name="baggage" content="~"/>',
+    );
+  });
   it("masks hashed assets and build ids only", () => {
     expect(normalize('<script src="/_next/static/chunks/a1b2.js"></script>"buildId":"xyz" Hello')).toBe(
       '<script src="/_next/static/~"></script>"buildId":"~" Hello',

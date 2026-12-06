@@ -13,5 +13,7 @@ export function normalize(body) {
     .replace(/\\"b\\":\\"[^\\]+\\"/g, '\\"b\\":\\"~\\"')
     .replace(/"b":"[^"]+"/g, '"b":"~"')
     .replace(/dpl=[A-Za-z0-9_-]+/g, "dpl=~")
-    .replace(/nonce="[^"]+"/g, 'nonce="~"');
+    .replace(/nonce="[^"]+"/g, 'nonce="~"')
+    // Per-request tracing tags (Sentry): differ on every request, even from one server against itself.
+    .replace(/<meta name="(sentry-trace|baggage)" content="[^"]*"\/?>/g, '<meta name="$1" content="~"/>');
 }
