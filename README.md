@@ -17,3 +17,9 @@ node bin/site-kit.mjs prove --before <origin> --after <origin>
 ```
 
 Kit updates reach a live site only when asked for that site.
+
+## Templates and the intake form
+
+- `templates/_shared` holds what all three profiles share; `templates/<profile>` goes over it. `new` copies both, fills `__SITE_NAME__`, `__SITE_URL__`, `__SITE_SLUG__`, `__KIT_VERSION__`, `__TODAY__`, writes `sitekit.json` and the managed files.
+- A new site stays closed to crawlers until `SITE_INDEXABLE=1` is set at launch.
+- `pnpm intake` serves the intake form at http://localhost:4173/intake/. "Save my answers" downloads `sitekit-answers.json`, which `new --answers` reads.

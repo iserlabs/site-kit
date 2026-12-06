@@ -6,14 +6,14 @@
  *   files [dir] [--write]             compare (or write) the files every site used to copy by hand
  *   answers <answers.json> [--out f]  intake answers -> sitekit.json (names what is missing)
  *   new <dir> --answers <answers.json> | --profile p --name n --url u
- *                                     a new site from its profile, settings filled
+ *                                     a new site from its profile (templates/_shared + templates/<profile>), settings filled
  *   facts <guesty-listings.json> --out <facts.json> [--slugs a,b]
  *                                     Guesty listing export (read only) -> sourced facts file
  *   prove --before <origin> --after <origin> [--routes /a,/b]
  *                                     every page, robots, sitemap, llms byte for byte (build ids masked)
  *   leaks <origin> --routes /a,/b     no declared secret (SITE_KIT_SECRETS) on any public page
  */
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { register } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -82,7 +82,9 @@ function checkCmd(dir) {
 }
 
 function writeSettings(dir, settings) {
-  const s = { kit: kitVersion, ...settings };
+  // A new site stays closed to every crawler until its launch switch is set (SITE_INDEXABLE=1).
+  const s = { kit: kitVersion, ...settings, seo: { indexableEnv: "SITE_INDEXABLE", ...settings.seo } };
+  if (s.profile === "str") s.facts = { source: "guesty", refresh: "on-request", file: "src/content/facts.json", ...s.facts };
   const errs = checkSettings(s);
   if (errs.length) throw new Error(errs.join("; "));
   writeFileSync(join(dir, "sitekit.json"), `${JSON.stringify(s, null, 2)}\n`);
@@ -98,17 +100,26 @@ function newCmd(dir) {
   if (!settings.profile || !existsSync(tpl)) return bad(`no template for profile "${settings.profile}"`);
   if (missing.length) return bad(`answers are missing: ${missing.join(", ")} (ask only for these)`);
   if (existsSync(dir) && readdirSync(dir).length) return bad(`${dir} is not empty`);
+  // Pieces every profile shares live in templates/_shared; the profile's own files go over them.
+  if (existsSync(join(KIT, "templates", "_shared"))) cpSync(join(KIT, "templates", "_shared"), dir, { recursive: true });
   cpSync(tpl, dir, { recursive: true });
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
   const slug = new URL(settings.url).hostname.replace(/^www\./, "").replace(/\./g, "-");
   const fill = (s) =>
     s
       .replaceAll("__SITE_NAME__", settings.name)
       .replaceAll("__SITE_URL__", settings.url)
       .replaceAll("__SITE_SLUG__", slug)
-      .replaceAll("__KIT_VERSION__", kitVersion);
+      .replaceAll("__KIT_VERSION__", kitVersion)
+      .replaceAll("__TODAY__", today);
   const walk = (d) => {
     for (const f of readdirSync(d)) {
       const p = join(d, f);
+      // npm leaves .gitignore and .npmrc out of a package, so the templates carry them as _gitignore and _npmrc.
+      if (f === "_gitignore" || f === "_npmrc") {
+        renameSync(p, join(d, f.replace("_", ".")));
+        continue;
+      }
       if (statSync(p).isDirectory()) walk(p);
       else if (TEXT.test(f)) writeFileSync(p, fill(readFileSync(p, "utf8")));
     }

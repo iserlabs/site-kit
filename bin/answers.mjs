@@ -54,6 +54,8 @@ export function answersToSettings(answers) {
     s.areas = lines(a.areas);
     if (a.pets_note) s.petsNote = a.pets_note;
   }
+  if (a.story) s.story = a.story;
+  if (a.teacher) s.teacher = a.teacher;
   s.intake = { feeling: a.feeling_words ?? null, voice: a.voice ?? null, savedFrom: "intake form" };
   return { settings: s, missing };
 }
