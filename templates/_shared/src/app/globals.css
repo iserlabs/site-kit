@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* A starting point: plumbing over styling. /create's design board reshapes all of this per site. */
+:root {
+  --ink: #1d1b18;
+  --paper: #faf8f4;
+  --muted: #6a645b;
+  --line: #ddd6ca;
+  --accent: #2f5d50;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text), "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), Georgia, serif;
+  line-height: 1.15;
+}
+
+a {
+  color: var(--accent);
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.site-name {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  margin-top: 4rem;
+}
+
+.hero {
+  display: grid;
+  align-content: center;
+  padding: calc(4rem * var(--sk-hero-pad, 1)) clamp(1rem, 4vw, 3rem);
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw + var(--sk-hero-type-step, 0) * 0.5rem, 5.5rem);
+  max-width: 18ch;
+}
+
+.hero-inner > * + * {
+  margin-top: 1.5rem;
+}
+
+.sk-hero-lede {
+  max-width: 52ch;
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+
+.page {
+  max-width: 46rem;
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+}
+
+.page > * + * {
+  margin-top: 1.25rem;
+}
+
+.page h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.page ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.25rem;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.inquiry {
+  display: grid;
+  gap: 1rem;
+}
+
+.inquiry label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.inquiry input,
+.inquiry textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: #fff;
+}
+
+.inquiry .trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.inquiry .error {
+  color: #9b1c1c;
+}
+
+dl.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1.5rem;
+}
+
+dl.facts dt {
+  font-weight: 600;
+}
