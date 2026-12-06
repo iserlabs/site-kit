@@ -12,6 +12,7 @@
  *   prove --before <origin> --after <origin> [--routes /a,/b]
  *                                     every page, robots, sitemap, llms byte for byte (build ids masked)
  *   leaks <origin> --routes /a,/b     no declared secret (SITE_KIT_SECRETS) on any public page
+ *   tool-check [dir] [--origin <url>] an internal tool: noindex everywhere, "as of" line, phone width, its JindoBox job
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { register } from "node:module";
@@ -24,6 +25,7 @@ register("./hooks.mjs", import.meta.url);
 const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const { checkSettings, defineSite } = await import("../src/settings/index.ts");
 const { checkFacts } = await import("../src/str/index.ts");
+const tool = await import("../src/tool/index.ts");
 
 const argv = process.argv.slice(2);
 const cmd = argv[0];
@@ -83,7 +85,11 @@ function checkCmd(dir) {
 
 function writeSettings(dir, settings) {
   // A new site stays closed to every crawler until its launch switch is set (SITE_INDEXABLE=1).
-  const s = { kit: kitVersion, ...settings, seo: { indexableEnv: "SITE_INDEXABLE", ...settings.seo } };
+  // An internal tool is closed for good (vercel.json header + page tag), so it gets no launch switch.
+  const s =
+    settings.profile === "tool"
+      ? { kit: kitVersion, ...settings }
+      : { kit: kitVersion, ...settings, seo: { indexableEnv: "SITE_INDEXABLE", ...settings.seo } };
   if (s.profile === "str") s.facts = { source: "guesty", refresh: "on-request", file: "src/content/facts.json", ...s.facts };
   const errs = checkSettings(s);
   if (errs.length) throw new Error(errs.join("; "));
@@ -101,10 +107,15 @@ function newCmd(dir) {
   if (missing.length) return bad(`answers are missing: ${missing.join(", ")} (ask only for these)`);
   if (existsSync(dir) && readdirSync(dir).length) return bad(`${dir} is not empty`);
   // Pieces every profile shares live in templates/_shared; the profile's own files go over them.
-  if (existsSync(join(KIT, "templates", "_shared"))) cpSync(join(KIT, "templates", "_shared"), dir, { recursive: true });
+  // An internal tool is a static page, so it takes none of the website pieces.
+  if (settings.profile !== "tool" && existsSync(join(KIT, "templates", "_shared")))
+    cpSync(join(KIT, "templates", "_shared"), dir, { recursive: true });
   cpSync(tpl, dir, { recursive: true });
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-  const slug = new URL(settings.url).hostname.replace(/^www\./, "").replace(/\./g, "-");
+  const slug = new URL(settings.url).hostname
+    .replace(/^www\./, "")
+    .replace(/\.vercel\.app$/, "")
+    .replace(/\./g, "-");
   const fill = (s) =>
     s
       .replaceAll("__SITE_NAME__", settings.name)
@@ -218,6 +229,41 @@ async function leaksCmd(origin) {
   say(`leaks ${routes.length} routes checked against ${secrets.length} secrets`);
 }
 
+async function toolCheckCmd(dir) {
+  const vp = join(dir, "vercel.json");
+  if (!existsSync(vp)) bad("vercel.json missing");
+  else for (const e of tool.checkToolVercel(readJson(vp))) bad(e);
+  const out = join(dir, existsSync(vp) ? (readJson(vp).outputDirectory ?? "public") : "public");
+  const pages = existsSync(out) ? readdirSync(out, { recursive: true }).filter((f) => String(f).endsWith(".html")) : [];
+  if (!pages.length) bad(`no built page in ${out} (run the build first)`);
+  for (const f of pages) {
+    const html = readFileSync(join(out, String(f)), "utf8");
+    const errs = tool.checkToolPage(html);
+    if (errs.length) for (const e of errs) bad(`${f}: ${e}`);
+    else say(`ok    ${f}`);
+    for (const h of tool.phoneHints(html)) say(`hint  ${f}: ${h} (a browser at 390 wide decides)`);
+  }
+  const jp = join(dir, "job.json");
+  if (!existsSync(jp)) bad("job.json missing (the JindoBox schedule)");
+  else {
+    const job = readJson(jp);
+    const errs = tool.checkToolJob(job);
+    if (errs.length) for (const e of errs) bad(e);
+    else say(`ok    job: ${tool.installLine(job)}`);
+  }
+  const origin = flag("origin");
+  if (typeof origin === "string") {
+    const r = await fetch(origin, { redirect: "follow" });
+    const header = r.headers.get("x-robots-tag") ?? "";
+    if (!/noindex/i.test(header)) bad(`live ${origin} sends no X-Robots-Tag noindex header`);
+    const html = await r.text();
+    const errs = tool.checkToolPage(html);
+    if (errs.length) for (const e of errs) bad(`live ${origin}: ${e}`);
+    else say(`ok    live ${origin} (status ${r.status}, X-Robots-Tag "${header}")`);
+    for (const h of tool.phoneHints(html)) say(`hint  live ${origin}: ${h} (a browser at 390 wide decides)`);
+  }
+}
+
 const dir = resolve(positional(1) ?? ".");
 switch (cmd) {
   case "check":
@@ -242,6 +288,9 @@ switch (cmd) {
     break;
   case "prove":
     await proveCmd(flag("before"), flag("after"));
+    break;
+  case "tool-check":
+    await toolCheckCmd(dir);
     break;
   case "leaks":
     await leaksCmd(positional(1));

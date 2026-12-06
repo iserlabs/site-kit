@@ -1,0 +1,17 @@
+{
+  "name": "__SITE_SLUG__",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "build": "node --import @iserlabs/site-kit/register build.mjs",
+    "check": "site-kit check . && site-kit tool-check ."
+  },
+  "dependencies": {
+    "@iserlabs/site-kit": "github:iserlabs/site-kit#v__KIT_VERSION__"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

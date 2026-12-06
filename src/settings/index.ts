@@ -1,8 +1,8 @@
 import pkg from "../../package.json";
 import profilesData from "./profiles.json";
 
-export type Profile = "client" | "str" | "community";
-export const PROFILES: readonly Profile[] = ["client", "str", "community"];
+export type Profile = "client" | "str" | "community" | "tool";
+export const PROFILES: readonly Profile[] = ["client", "str", "community", "tool"];
 
 export type Channel = "airbnb" | "vrbo" | "booking" | "direct";
 export type BookingMode = "inquiry" | "guesty" | "hospitable";
@@ -94,6 +94,12 @@ export function checkSettings(raw: unknown): string[] {
     const pets = raw.pets;
     if (isObj(pets) && Array.isArray(pets.allowedOn) && pets.allowedOn.includes("booking"))
       errs.push("Booking.com never allows pets (Jake 12/1)");
+  }
+  if (raw.profile === "tool") {
+    const seo = raw.seo;
+    if (isObj(seo) && (seo.sitemap === true || (seo.indexableEnv !== undefined && seo.indexableEnv !== null)))
+      errs.push("an internal tool stays closed to every crawler: no sitemap, no launch switch (Jake 12/6)");
+    if (isObj(raw.inquiry) && raw.inquiry.enabled === true) errs.push("an internal tool carries no inquiry form");
   }
   const up = raw.upgrades;
   if (up !== undefined && (!isObj(up) || Object.values(up).some((v) => typeof v !== "boolean")))

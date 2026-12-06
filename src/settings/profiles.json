@@ -3,9 +3,18 @@
   "shared": {
     "kitUpdates": "on-request",
     "board": "full",
-    "phone": { "placement": "footer", "tapToCall": true, "number": null },
-    "hero": { "minHeight": ["100vh", "100dvh"], "heightLadder": [620, 460] },
-    "fonts": { "selfHosted": true },
+    "phone": {
+      "placement": "footer",
+      "tapToCall": true,
+      "number": null
+    },
+    "hero": {
+      "minHeight": ["100vh", "100dvh"],
+      "heightLadder": [620, 460]
+    },
+    "fonts": {
+      "selfHosted": true
+    },
     "seo": {
       "crawlers": "kit",
       "crawlerGrouping": "together",
@@ -15,7 +24,10 @@
       "sitemap": true,
       "host": false
     },
-    "inquiry": { "enabled": true, "askCostAndPayoff": true },
+    "inquiry": {
+      "enabled": true,
+      "askCostAndPayoff": true
+    },
     "upgrades": {}
   },
   "profiles": {
@@ -23,7 +35,11 @@
       "label": "Client website (a business)",
       "schemaType": "LocalBusiness",
       "pages": ["home", "services", "work", "about", "inquire", "privacy", "terms"],
-      "modules": { "inquiry": true, "desk": false, "payments": false }
+      "modules": {
+        "inquiry": true,
+        "desk": false,
+        "payments": false
+      }
     },
     "str": {
       "label": "Short-term rental website (homes for guests)",
@@ -35,18 +51,55 @@
         "guidebookLinks": true,
         "areaPages": true,
         "houseRulesPerChannel": true,
-        "guestEmails": { "enabled": false, "sendingApproved": false }
+        "guestEmails": {
+          "enabled": false,
+          "sendingApproved": false
+        }
       },
       "prices": "after-dates",
       "otaLinks": false,
-      "facts": { "source": "guesty", "refresh": "on-request" },
-      "pets": { "allowedOn": ["airbnb", "vrbo"], "feePerStay": 100, "maxDogs": 2, "cats": false }
+      "facts": {
+        "source": "guesty",
+        "refresh": "on-request"
+      },
+      "pets": {
+        "allowedOn": ["airbnb", "vrbo"],
+        "feePerStay": 100,
+        "maxDogs": 2,
+        "cats": false
+      }
     },
     "community": {
       "label": "Community or personal website (a sangha, a person)",
       "schemaType": "Organization",
       "pages": ["home", "about", "calendar", "teachings", "contact", "privacy", "terms"],
-      "modules": { "inquiry": true, "events": true, "mailingList": false }
+      "modules": {
+        "inquiry": true,
+        "events": true,
+        "mailingList": false
+      }
+    },
+    "tool": {
+      "label": "Internal tool (a page for Jake or the team)",
+      "schemaType": "WebPage",
+      "pages": ["home"],
+      "inquiry": {
+        "enabled": false
+      },
+      "seo": {
+        "disallow": ["/"],
+        "sitemap": false,
+        "indexableEnv": null
+      },
+      "modules": {
+        "snapshot": {
+          "runsOn": "jindobox",
+          "timeZone": "America/New_York",
+          "asOf": true
+        },
+        "phoneWidth": 390,
+        "gate": false
+      }
     }
   }
 }

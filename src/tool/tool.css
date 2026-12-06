@@ -1,0 +1,56 @@
+/* Internal tool base (kit profile "tool"). Built for desktop, readable at 390 px. */
+:root {
+  --sk-ink: #1d1b18;
+  --sk-muted: #6b665e;
+  --sk-line: #e4e0d8;
+  --sk-paper: #fbfaf7;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--sk-paper);
+  color: var(--sk-ink);
+  font: 16px / 1.5 var(--sk-font, "Helvetica Neue", Arial, sans-serif);
+}
+.sk-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 4vw, 40px) 64px;
+}
+.sk-as-of {
+  color: var(--sk-muted);
+  font-size: 14px;
+  margin: 0 0 24px;
+}
+.sk-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+.sk-scroll table {
+  border-collapse: collapse;
+  min-width: 100%;
+}
+.sk-scroll th,
+.sk-scroll td {
+  border-bottom: 1px solid var(--sk-line);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+pre,
+code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
