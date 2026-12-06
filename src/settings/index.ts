@@ -1,3 +1,4 @@
+import pkg from "../../package.json";
 import profilesData from "./profiles.json";
 
 export type Profile = "client" | "str" | "community";
@@ -107,7 +108,7 @@ export function defineSite(raw: SiteInput | Json): SiteSettings {
   const input = raw as Json;
   const data = profilesData as unknown as { shared: Json; profiles: Record<Profile, Json> };
   const { label: _label, ...profileDefaults } = data.profiles[input.profile as Profile];
-  const base = merge(merge({ kit: "0.1.0" }, data.shared), profileDefaults);
+  const base = merge(merge({ kit: pkg.version }, data.shared), profileDefaults);
   return merge(base, input) as SiteSettings;
 }
 

@@ -7,6 +7,8 @@ describe("settings", () => {
   it("lays the site over its profile", () => {
     const s = defineSite(base);
     expect(s.kitUpdates).toBe("on-request");
+    expect(s.kit).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(s.kit).not.toBe("0.1.0");
     expect(s.phone.placement).toBe("footer");
     expect(s.modules.booking).toBe("inquiry");
     expect(s.prices).toBe("after-dates");
