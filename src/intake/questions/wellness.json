@@ -14,10 +14,51 @@
     "logistics": {
       "fields": [
         {
+          "name": "domain",
+          "label": "Desired domain (or current one)",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "name": "current_site",
+          "label": "Current website URL, if any",
+          "type": "url",
+          "optional": true
+        },
+        {
+          "name": "contact_email",
+          "label": "The email inquiries should go to",
+          "type": "text"
+        },
+        {
+          "name": "footer_phone",
+          "label": "A phone number for the footer, if visitors may call (optional)",
+          "type": "text",
+          "optional": true
+        },
+        {
           "name": "integrations",
           "label": "Anything to connect",
           "type": "checkbox-group",
           "options": ["Online booking", "Intake forms", "Payments", "Newsletter", "Map/location"]
+        },
+        {
+          "name": "timeline",
+          "label": "Ideal launch timing",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "name": "budget",
+          "label": "Rough budget range",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "name": "decision_maker",
+          "label": "Who signs off on the final site?",
+          "type": "text",
+          "optional": true
         }
       ]
     }

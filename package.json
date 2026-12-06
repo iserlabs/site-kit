@@ -1,6 +1,6 @@
 {
   "name": "@iserlabs/site-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
   "type": "module",
   "license": "MIT",
@@ -29,12 +29,14 @@
     "bin",
     "src",
     "files",
-    "templates"
+    "templates",
+    "intake"
   ],
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "lint": "biome check ."
+    "lint": "biome check .",
+    "intake": "node bin/intake-serve.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.2.0",

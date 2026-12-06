@@ -7,3 +7,11 @@ export const INTAKE_SETS = {
   str: { label: "Homes for guests (short-term rental)", variants: ["str"] },
   community: { label: "A community or personal website", variants: ["community"] },
 };
+
+/** Plain labels for the client profile's industry variants (the old intake-kit presets). */
+export const VARIANT_LABELS = {
+  professional: "Professional services",
+  "home-services": "Home services",
+  restaurant: "Restaurant or cafe",
+  wellness: "Wellness or therapy",
+};
