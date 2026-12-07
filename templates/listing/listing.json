@@ -465,6 +465,7 @@
     "hosting": false,
     "reels": false,
     "carousel": false,
-    "brochure": false
+    "brochure": false,
+    "sign-rider": false
   }
 }

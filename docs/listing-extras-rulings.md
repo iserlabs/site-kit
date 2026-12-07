@@ -23,6 +23,13 @@ questions. We want to offer it to them."
 - Films: play muted on open, loop, sound button and pause; a still under reduced motion.
 - Phone: full-screen sheet, close top right, swipe down closes, page behind locked.
 
+## Tools for the kit (Jake 2026-12-07, after the GitHub research in docs/listing-tools-research-2026-12-07.md)
+- Films and Reels from code: Revideo (open license, no headcount limit); ffmpeg for the final encode. Not Remotion.
+- Counting views, scans and requests: the 9 Voorhis built-in counter becomes a kit part; no Umami, no Shlink, no server.
+- Adopted as each extra is built (technical, free, open license): Segno + a zxing scan test (QR), Satori (preview
+  images, carousel and ad sizes), schema-dts (listing data for Google), React Email (showing and report emails).
+- No maintained tool exists for scripted print preflight (write a small one) or app link-preview checks (manual).
+
 ## Per item (10 questions each)
 
 ### 1. Three looks to choose from and one round of changes (12/7)
@@ -141,3 +148,14 @@ report. 7) Words reuse the site's approved headings and facts; one approval cove
 print checks and the agent approves a proof inside the one round. 9) Photos straightened, hand-cropped,
 lifted for paper; color as delivered; nothing AI-altered. 10) Full example: pages 1-7, a note on page
 8, the three files explained, the screen PDF downloadable, Example marked.
+
+### 12. The sign rider (12/7)
+1) Pop-up: the 9 Voorhis rider flat, full width, real size noted (24 x 6 in); no post or lawn mockup.
+2) Words: the listing's web address large plus its QR; nothing else. 3) 24 x 6 in standard; 18 x 6 or
+30 x 6 on request at no charge, asked at intake. 4) The listing's type and colors unless the brokerage
+requires its own sign rules (asked once at intake). 5) The agent's sign company prints and installs;
+the kit page names the material; Jake never handles installation. 6) Both sides, same file; both
+faces count as "sign". 7) The QR runs the full 6 in height with its clear margin. 8) Print PDF at full
+size with bleed and outlined type, plus a JPG preview to approve. 9) After sale the QR follows the
+listing address; a Sold rider file belongs to the Sold page extra. 10) Full example: the rider at true
+scale on screen, QR scannable (pointed at the demo), print file details.
