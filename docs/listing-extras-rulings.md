@@ -30,6 +30,13 @@ questions. We want to offer it to them."
   images, carousel and ad sizes), schema-dts (listing data for Google), React Email (showing and report emails).
 - No maintained tool exists for scripted print preflight (write a small one) or app link-preview checks (manual).
 
+## Printing and delivery (Jake 2026-12-07)
+- Jake will coordinate printing and delivery of anything printed or ordered, for a surcharge: cost plus 20%,
+  shown on the line-by-line quote before ordering.
+- It is a new extra row under "Print and ads": "Printing and delivery, coordinated for you", price
+  "Cost plus 20%". The extras count becomes 23. The brochure, rider and card pop-ups each name it.
+- Default stays the agent's own printer with print-ready files.
+
 ## Per item (10 questions each)
 
 ### 1. Three looks to choose from and one round of changes (12/7)
@@ -141,8 +148,8 @@ swipeable, caption beside. 10) Cropped and straightened only; color as delivered
 ### 11. The 8-page brochure and its print-shop file (12/7)
 1) Pop-up: spreads you turn (one page at a time on a phone), page 8 left out. 2) 11 x 8.5 in landscape.
 3) Fixed outline: 1 cover, 2-3 story and key facts, 4-6 rooms and features, 7 floor or site plan if
-supplied else neighborhood, 8 agent and brokerage. 4) The agent's own printer; the kit page names the
-paper and finish; Jake never handles printing. 5) Three files: print-shop with bleed, trimmed, light
+supplied else neighborhood, 8 agent and brokerage. 4) The agent's own printer by default (the kit page names
+the paper and finish), or Jake coordinates printing and delivery at cost plus 20% (extra row, 12/7). 5) Three files: print-shop with bleed, trimmed, light
 screen PDF under 5 MB. 6) The listing site offers the screen PDF; downloads counted for the seller
 report. 7) Words reuse the site's approved headings and facts; one approval covers both. 8) Passes the
 print checks and the agent approves a proof inside the one round. 9) Photos straightened, hand-cropped,
@@ -153,8 +160,9 @@ lifted for paper; color as delivered; nothing AI-altered. 10) Full example: page
 1) Pop-up: the 9 Voorhis rider flat, full width, real size noted (24 x 6 in); no post or lawn mockup.
 2) Words: the listing's web address large plus its QR; nothing else. 3) 24 x 6 in standard; 18 x 6 or
 30 x 6 on request at no charge, asked at intake. 4) The listing's type and colors unless the brokerage
-requires its own sign rules (asked once at intake). 5) The agent's sign company prints and installs;
-the kit page names the material; Jake never handles installation. 6) Both sides, same file; both
+requires its own sign rules (asked once at intake). 5) The agent's sign company prints and installs by
+default (the kit page names the material), or Jake coordinates printing and delivery at cost plus 20%
+(extra row, 12/7); installation stays the agent's sign company. 6) Both sides, same file; both
 faces count as "sign". 7) The QR runs the full 6 in height with its clear margin. 8) Print PDF at full
 size with bleed and outlined type, plus a JPG preview to approve. 9) After sale the QR follows the
 listing address; a Sold rider file belongs to the Sold page extra. 10) Full example: the rider at true
@@ -164,7 +172,8 @@ scale on screen, QR scannable (pointed at the demo), print file details.
 1) Pop-up: front and back flat, side by side, real size noted (5 x 7 in); no kitchen mockup.
 2) Front: one photo and the address. Back: price, beds, baths, square feet, three features, the QR,
 agent and brokerage. 3) Flat 5 x 7, two-sided, for an acrylic holder and as a take-home. 4) The
-agent's printer; print-shop PDF with bleed and the recommended stock (heavy, matte) on the kit page.
+agent's printer by default (print-shop PDF with bleed and the recommended stock, heavy matte, on the kit
+page), or Jake coordinates printing and delivery at cost plus 20% (extra row, 12/7).
 5) Front photo: the best exterior (the site's chosen preview photo by default). 6) One card per page
 with bleed and crop marks. 7) A price change updates the card file the same weekday at no charge; the
 agent reprints. 8) The listing's type and colors; brokerage logo on the back. 9) A tall phone-sized
