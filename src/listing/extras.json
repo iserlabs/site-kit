@@ -431,6 +431,31 @@
       ],
       "notes": [],
       "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 17,
+      "id": "site-plan",
+      "row": "An aerial or site plan you can tap through",
+      "kind": "package-row",
+      "includedIn": [
+        "Estate"
+      ],
+      "switch": "extras.site-plan",
+      "fullExample": "/listings/extras/site-plan/",
+      "rules": [
+        "Pop-up: a working mini version of the 9 Voorhis aerial, its points live (tap: photo and label).",
+        "Base: the photographer's drone photo when one exists, else a clean drawn site plan from the survey or plot plan; never a satellite screenshot.",
+        "6 to 10 points, the features a buyer would walk to, each with a real photo and a one-line sourced label.",
+        "Lengths and areas only from a survey, plot plan or the listing, each sourced; never measured off a photo.",
+        "A drawn plan draws itself in order as it scrolls in (land, shoreline, buildings, features); finished still under reduced motion.",
+        "44 px tap targets on the image plus the same features as a tappable list below.",
+        "The same kit part serves commercial buildings: points are suites with size and status from the broker's rent roll.",
+        "Full example: 9voorhispoint.com at \"Tap to explore from above\", the dock plan above it.",
+        "The $500 extra is the identical part.",
+        "The agent approves every label and photo in the one round."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
     }
   ]
 }

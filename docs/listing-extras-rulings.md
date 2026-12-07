@@ -243,3 +243,15 @@ seller; nothing names Jake or the price. 7) The two fully new looks take type an
 itself (stone, water, wood, era), never a stock theme. 8) Full example: 109 W Park's board live, five
 tabs, Example tag. 9) Estate only; others buy "Another design round". 10) A compare view: any two looks
 side by side on a laptop, swipe between them on a phone.
+
+### 17. An aerial or site plan you can tap through (12/7)
+1) Pop-up: a working mini version of the 9 Voorhis aerial, its points live (tap: photo and label).
+2) Base: the photographer's drone photo when one exists, else a clean drawn site plan from the survey
+or plot plan; never a satellite screenshot. 3) 6 to 10 points, the features a buyer would walk to,
+each with a real photo and a one-line sourced label. 4) Lengths and areas only from a survey, plot
+plan or the listing, each sourced; never measured off a photo. 5) A drawn plan draws itself in order
+as it scrolls in (land, shoreline, buildings, features); finished still under reduced motion.
+6) 44 px tap targets on the image plus the same features as a tappable list below. 7) The same kit
+part serves commercial buildings: points are suites with size and status from the broker's rent roll.
+8) Full example: 9voorhispoint.com at "Tap to explore from above", the dock plan above it. 9) The $500
+extra is the identical part. 10) The agent approves every label and photo in the one round.

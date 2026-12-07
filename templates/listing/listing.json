@@ -470,6 +470,7 @@
     "table-card": false,
     "agent-email": false,
     "launch-checklist": false,
-    "design-board": false
+    "design-board": false,
+    "site-plan": false
   }
 }
