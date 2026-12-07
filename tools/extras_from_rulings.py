@@ -47,7 +47,7 @@ def split_rules(body):
 
 def main():
     md = open(SRC).read()
-    shared = md.split('## The pop-up', 1)[1].split('## Per item', 1)[0] if '## The pop-up' in md else ''
+    shared = re.split(r'^## ', md.split('## The pop-up', 1)[1], maxsplit=1, flags=re.M)[0] if '## The pop-up' in md else ''
     popup = [l[2:].strip() for l in shared.splitlines() if l.startswith('- ')]
     items = []
     for m in re.finditer(r'^### (\d+)\. (.+?) \((\d{1,2}/\d{1,2})\)\n(.*?)(?=^### |\Z)', md, re.S | re.M):

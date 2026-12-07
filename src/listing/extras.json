@@ -4,11 +4,7 @@
     "Holds: the example large at the top (sharp at 2x), one plain line, which packages include it or its",
     "\"Ask about this\": closes the pop-up, scrolls to the request form, puts \"Question about: <item>\" in",
     "Films: play muted on open, loop, sound button and pause; a still under reduced motion.",
-    "Phone: full-screen sheet, close top right, swipe down closes, page behind locked.",
-    "Films and Reels from code: Revideo (open license, no headcount limit); ffmpeg for the final encode. Not Remotion.",
-    "Counting views, scans and requests: the 9 Voorhis built-in counter becomes a kit part; no Umami, no Shlink, no server.",
-    "Adopted as each extra is built (technical, free, open license): Segno + a zxing scan test (QR), Satori (preview",
-    "No maintained tool exists for scripted print preflight (write a small one) or app link-preview checks (manual)."
+    "Phone: full-screen sheet, close top right, swipe down closes, page behind locked."
   ],
   "items": [
     {
