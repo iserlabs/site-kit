@@ -12,6 +12,6 @@
     "@iserlabs/site-kit": "github:iserlabs/site-kit#v__KIT_VERSION__"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=22.18.0"
   }
 }

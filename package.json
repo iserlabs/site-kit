@@ -7,7 +7,7 @@
   "description": "One engine for every new website: one settings file per site, four profiles (client, str, community, tool), the shared pieces every site used to copy.",
   "packageManager": "pnpm@10.33.0",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18.0"
   },
   "bin": {
     "site-kit": "./bin/site-kit.mjs"

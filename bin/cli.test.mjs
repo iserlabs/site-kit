@@ -1,5 +1,5 @@
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -73,6 +73,40 @@ describe("cli", () => {
       JSON.stringify({ profile: "client", name: "X", url: "https://x.com", keepOwnFiles: ["renovate.json"] }),
     );
     expect(run("check", d).code).toBe(0);
+  });
+  it("runs from a copy of the kit in a folder with any name", () => {
+    const root = mkdtempSync(join(tmpdir(), "sk-"));
+    const kit = join(root, "not-the-usual-name");
+    mkdirSync(kit);
+    const here = new URL("..", import.meta.url).pathname;
+    for (const part of ["bin", "src", "files", "package.json"]) cpSync(join(here, part), join(kit, part), { recursive: true });
+    const site = join(root, "site");
+    mkdirSync(site);
+    writeFileSync(join(site, "sitekit.json"), JSON.stringify({ profile: "client", name: "X", url: "https://x.com" }));
+    const cli = join(kit, "bin/site-kit.mjs");
+    expect(execFileSync("node", [cli, "files", site, "--write"], { encoding: "utf8" })).toContain("wrote renovate.json");
+    expect(execFileSync("node", [cli, "check", site], { encoding: "utf8" })).toContain("ok    settings");
+  });
+  it("runs without printing Node's type-stripping warning", () => {
+    const d = mkdtempSync(join(tmpdir(), "sk-"));
+    writeFileSync(join(d, "sitekit.json"), JSON.stringify({ profile: "client", name: "X", url: "https://x.com" }));
+    const r = spawnSync("node", [CLI, "check", d], { encoding: "utf8" });
+    expect(r.stderr).not.toMatch(/ExperimentalWarning|stripTypeScriptTypes/);
+  });
+  it("reads --write wherever it stands, and --out needs its value", () => {
+    const d = mkdtempSync(join(tmpdir(), "sk-"));
+    writeFileSync(join(d, "sitekit.json"), JSON.stringify({ profile: "client", name: "X", url: "https://x.com" }));
+    expect(run("files", "--write", d).code).toBe(0);
+    expect(readFileSync(join(d, "renovate.json"), "utf8")).toContain("{");
+    const noValue = spawnSync("node", [CLI, "answers", join(d, "sitekit.json"), "--out"], { encoding: "utf8" });
+    expect(noValue.status).toBe(1);
+    expect(noValue.stderr).toContain("--out");
+  });
+  it("new --profile tool without --url says what is missing", () => {
+    const d = mkdtempSync(join(tmpdir(), "sk-"));
+    const r = run("new", join(d, "t"), "--profile", "tool", "--name", "T");
+    expect(r.code).toBe(1);
+    expect(r.out).toContain("new needs --url");
   });
   it("check refuses a bad settings file", () => {
     const d = mkdtempSync(join(tmpdir(), "sk-"));
