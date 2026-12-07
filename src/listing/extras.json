@@ -354,6 +354,32 @@
       ],
       "notes": [],
       "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 14,
+      "id": "agent-email",
+      "row": "The agent email",
+      "kind": "package-row",
+      "includedIn": [
+        "Signature",
+        "Estate"
+      ],
+      "switch": "extras.agent-email",
+      "fullExample": "/listings/extras/agent-email/",
+      "rules": [
+        "Pop-up: the 9 Voorhis email at phone (375 px) and laptop (600 px) side by side, scrollable.",
+        "The agent sends it to their own list; it arrives ready, one click; their list never leaves their hands.",
+        "One version for office agents and buyers.",
+        "Hero photo, address and price, three features, one button to the site, the agent's signature.",
+        "A ready draft placed in the agent's Gmail or Outlook with their OK, else an HTML file to import with a 2-line how-to.",
+        "Tested in Gmail, Apple Mail, Outlook, light and dark, phone and desktop; text alternatives on images.",
+        "Subject \"Just listed: <address>, <price>\"; the agent may change it in the round.",
+        "One launch email; follow-ups ride the broker open and open house extras, or a free price-change version with hosting's fact changes.",
+        "The listing's type and colors; the agent's own signature, photo and brokerage; nothing naming Jake.",
+        "Full example: the real email as a web page at both widths with a light and dark toggle."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
     }
   ]
 }

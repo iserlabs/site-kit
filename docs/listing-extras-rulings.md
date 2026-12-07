@@ -197,3 +197,15 @@ with bleed and crop marks. 7) A price change updates the card file the same week
 agent reprints. 8) The listing's type and colors; brokerage logo on the back. 9) A tall phone-sized
 image of the back for texting after showings, on the kit page. 10) Full example: both faces at true
 scale, QR scannable (pointed at the demo), print file details.
+
+### 14. The agent email (12/7)
+1) Pop-up: the 9 Voorhis email at phone (375 px) and laptop (600 px) side by side, scrollable.
+2) The agent sends it to their own list; it arrives ready, one click; their list never leaves their
+hands. 3) One version for office agents and buyers. 4) Hero photo, address and price, three features,
+one button to the site, the agent's signature. 5) A ready draft placed in the agent's Gmail or Outlook
+with their OK, else an HTML file to import with a 2-line how-to. 6) Tested in Gmail, Apple Mail,
+Outlook, light and dark, phone and desktop; text alternatives on images. 7) Subject "Just listed:
+<address>, <price>"; the agent may change it in the round. 8) One launch email; follow-ups ride the
+broker open and open house extras, or a free price-change version with hosting's fact changes.
+9) The listing's type and colors; the agent's own signature, photo and brokerage; nothing naming Jake.
+10) Full example: the real email as a web page at both widths with a light and dark toggle.
