@@ -114,7 +114,7 @@ Public pieces the live sites use, kept stable: package root `.`, `./robots`, `./
 | of which tests | 729 lines | 906 lines (+21 tests: 78 to 99) |
 | of which code, not tests | 3,015 lines, 77 files | 3,106 lines, 72 files |
 
-The code went up by 91 lines because the page registry, the profile table and the rules moved into data and a few small modules took over what lived in five different files; the intake dead branches came out (about 150 lines of intake markup and engine). The `profiles.json` file grew from 105 to 155 lines.
+The code went up by 91 lines because the page registry, the profile table and the rules moved into data and a few small modules took over what lived in five different files; the intake dead branches came out. The `profiles.json` file grew from 105 to 155 lines.
 
 Duplicate copies removed: the CI workflow (template twin), the tool `vercel.json` (constant `TOOL_VERCEL`) and its third `"public"` default, the intake fonts (2 files plus licence), the four `routes.ts` files (now registry data), two managed-file lists, three of four slug functions, the second launch-switch implementation, Booking.com-no-pets in four places (now one channel table), four code-detection regexes (now one), the house time zone in five places (now one default), the phone width constant.
 
