@@ -1,0 +1,25 @@
+{
+  "name": "__SITE_SLUG__",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "build": "sh tools/build.sh all",
+    "build:site": "sh tools/build.sh site",
+    "build:film": "sh tools/build.sh film",
+    "build:print": "sh tools/build.sh print",
+    "build:reels": "sh tools/build.sh reels",
+    "build:kit": "sh tools/build.sh kit",
+    "build:live": "sh tools/build.sh live",
+    "check": "site-kit check . && site-kit listing-check ."
+  },
+  "dependencies": {
+    "@iserlabs/site-kit": "github:iserlabs/site-kit#v__KIT_VERSION__",
+    "pdf-lib": "^1.17.1",
+    "playwright-core": "^1.65.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -13,6 +13,8 @@
  *                                     every page, robots, sitemap, llms byte for byte (build ids masked)
  *   leaks <origin> --routes /a,/b     no declared secret (SITE_KIT_SECRETS) on any public page
  *   tool-check [dir] [--origin <url>] an internal tool: noindex everywhere, "as of" line, phone width, its JindoBox job
+ *   listing-check [dir]               a listing: every fact sourced, Fair Housing link, brokerage beside the agent,
+ *                                     no Google Fonts, security headers, noindex until launch, showing form gated
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { register } from "node:module";
@@ -26,6 +28,7 @@ const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const { checkSettings, defineSite } = await import("../src/settings/index.ts");
 const { checkFacts } = await import("../src/str/index.ts");
 const tool = await import("../src/tool/index.ts");
+const listingChecks = await import("../src/listing/index.ts");
 
 const argv = process.argv.slice(2);
 const cmd = argv[0];
@@ -86,8 +89,9 @@ function checkCmd(dir) {
 function writeSettings(dir, settings) {
   // A new site stays closed to every crawler until its launch switch is set (SITE_INDEXABLE=1).
   // An internal tool is closed for good (vercel.json header + page tag), so it gets no launch switch.
+  // A listing opens to search from listing.json launch.indexable, so it takes no env switch either.
   const s =
-    settings.profile === "tool"
+    settings.profile === "tool" || settings.profile === "listing"
       ? { kit: kitVersion, ...settings }
       : { kit: kitVersion, ...settings, seo: { indexableEnv: "SITE_INDEXABLE", ...settings.seo } };
   if (s.profile === "str") s.facts = { source: "guesty", refresh: "on-request", file: "src/content/facts.json", ...s.facts };
@@ -100,15 +104,16 @@ const TEXT = /\.(tsx?|mjs|js|json|css|md|txt|ya?ml|sh)$/;
 function newCmd(dir) {
   let settings;
   let missing = [];
-  if (flag("answers")) ({ settings, missing } = answersToSettings(readJson(flag("answers"))));
+  let listing = null;
+  if (flag("answers")) ({ settings, missing, listing = null } = answersToSettings(readJson(flag("answers"))));
   else settings = { profile: flag("profile"), name: flag("name"), url: flag("url") };
   const tpl = join(KIT, "templates", settings.profile ?? "");
   if (!settings.profile || !existsSync(tpl)) return bad(`no template for profile "${settings.profile}"`);
   if (missing.length) return bad(`answers are missing: ${missing.join(", ")} (ask only for these)`);
   if (existsSync(dir) && readdirSync(dir).length) return bad(`${dir} is not empty`);
   // Pieces every profile shares live in templates/_shared; the profile's own files go over them.
-  // An internal tool is a static page, so it takes none of the website pieces.
-  if (settings.profile !== "tool" && existsSync(join(KIT, "templates", "_shared")))
+  // An internal tool and a listing are static pages, so they take none of the website pieces.
+  if (!["tool", "listing"].includes(settings.profile) && existsSync(join(KIT, "templates", "_shared")))
     cpSync(join(KIT, "templates", "_shared"), dir, { recursive: true });
   cpSync(tpl, dir, { recursive: true });
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
@@ -136,9 +141,56 @@ function newCmd(dir) {
     }
   };
   walk(dir);
+  if (settings.profile === "listing") fillListing(dir, settings, listing, today);
   writeSettings(dir, settings);
   filesCmd(dir, true);
   say(`new   ${settings.name} (${settings.profile}) in ${dir}`);
+}
+
+/**
+ * A written date ("December 6, 2026" or "2026-12-06") -> "2026-12-06", the day as written, whatever the
+ * machine's time zone (a date-only string parsed as UTC would land on the 5th west of UTC).
+ */
+function isoDay(text) {
+  const t = String(text).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+  const d = new Date(t);
+  if (Number.isNaN(d.getTime())) return null;
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/** Writes the intake's answers into the new listing.json; every other fact stays a sourced unknown. */
+function fillListing(dir, settings, answered, today) {
+  const p = join(dir, "listing.json");
+  const l = readJson(p);
+  const domain = new URL(settings.url).hostname;
+  l.site.domain = domain;
+  l.inquiry.from = `showings@${domain}`;
+  const human = (iso) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+  };
+  l.site.asOf = { text: human(today), iso: today };
+  l.site.legalUpdated = human(today);
+  if (answered) {
+    l.listing.kind = answered.kind;
+    for (const [k, f] of Object.entries(answered.facts)) l.facts[k] = { ...l.facts[k], ...f };
+    if (answered.priceAsOf) {
+      l.site.asOf = { text: answered.priceAsOf, iso: isoDay(answered.priceAsOf) ?? today };
+    }
+    l.photographer = answered.photographer;
+    l.legal = { ...l.legal, ...answered.legal };
+    if (answered.approver) l.launch.approver = answered.approver;
+  } else {
+    l.facts.name = { ...l.facts.name, value: settings.name, source: "site-kit new --name" };
+  }
+  writeFileSync(p, `${JSON.stringify(l, null, 1)}\n`);
 }
 
 /** Guesty listing JSON (what propertiesGet / propertiesList return) -> sourced facts. Read only. */
@@ -264,6 +316,45 @@ async function toolCheckCmd(dir) {
   }
 }
 
+function listingCheckCmd(dir) {
+  const lp = join(dir, "listing.json");
+  if (!existsSync(lp)) return bad(`no listing.json in ${dir}`);
+  const l = readJson(lp);
+  const report = (what, errs) => {
+    if (errs.length) for (const e of errs) bad(`${what}: ${e}`);
+    else say(`ok    ${what}`);
+  };
+  report("facts", listingChecks.checkListingFacts(l));
+  report("switches", listingChecks.checkListingSwitches(l));
+  for (const n of listingChecks.listingNotes(l)) say(`note  ${n}`);
+  const vp = join(dir, "vercel.json");
+  if (!existsSync(vp)) bad("vercel.json missing");
+  else report("vercel.json", listingChecks.checkListingVercel(readJson(vp), l));
+  const ip = join(dir, "api/inquire.js");
+  if (!existsSync(ip)) bad("api/inquire.js missing (the showing form's route)");
+  else {
+    const ep = join(dir, "api/_listing.json");
+    report("showing form route", listingChecks.checkInquiryRoute(readFileSync(ip, "utf8"), existsSync(ep) ? readJson(ep) : undefined));
+  }
+  const page = join(dir, "site/index.html");
+  if (existsSync(page)) report("site/index.html", listingChecks.checkListingPage(readFileSync(page, "utf8"), l));
+  else say("todo  site/index.html not built yet (sh tools/build.sh site); page checks run once it is");
+  const live = join(dir, "live");
+  if (existsSync(join(live, "index.html"))) {
+    report("live/index.html", listingChecks.checkListingPage(readFileSync(join(live, "index.html"), "utf8"), l, { live: true }));
+    if (existsSync(join(live, "vercel.json")))
+      report("live/vercel.json", listingChecks.checkListingVercel(readJson(join(live, "vercel.json")), l));
+    else bad("live/vercel.json missing");
+    if (existsSync(join(live, "robots.txt")))
+      report("live/robots.txt", listingChecks.checkRobots(readFileSync(join(live, "robots.txt"), "utf8"), l));
+    else bad("live/robots.txt missing");
+    for (const f of readdirSync(live, { recursive: true })
+      .map(String)
+      .filter((f) => /\.(html|css|js)$/.test(f)))
+      if (/fonts\.(googleapis|gstatic)\.com/.test(readFileSync(join(live, f), "utf8"))) bad(`live/${f} loads Google Fonts`);
+  }
+}
+
 const dir = resolve(positional(1) ?? ".");
 switch (cmd) {
   case "check":
@@ -291,6 +382,9 @@ switch (cmd) {
     break;
   case "tool-check":
     await toolCheckCmd(dir);
+    break;
+  case "listing-check":
+    listingCheckCmd(dir);
     break;
   case "leaks":
     await leaksCmd(positional(1));

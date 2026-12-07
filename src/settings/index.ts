@@ -1,8 +1,8 @@
 import pkg from "../../package.json";
 import profilesData from "./profiles.json";
 
-export type Profile = "client" | "str" | "community" | "tool";
-export const PROFILES: readonly Profile[] = ["client", "str", "community", "tool"];
+export type Profile = "client" | "str" | "community" | "tool" | "listing";
+export const PROFILES: readonly Profile[] = ["client", "str", "community", "tool", "listing"];
 
 export type Channel = "airbnb" | "vrbo" | "booking" | "direct";
 export type BookingMode = "inquiry" | "guesty" | "hospitable";
@@ -100,6 +100,21 @@ export function checkSettings(raw: unknown): string[] {
     if (isObj(seo) && (seo.sitemap === true || (seo.indexableEnv !== undefined && seo.indexableEnv !== null)))
       errs.push("an internal tool stays closed to every crawler: no sitemap, no launch switch (Jake 12/6)");
     if (isObj(raw.inquiry) && raw.inquiry.enabled === true) errs.push("an internal tool carries no inquiry form");
+  }
+  if (raw.profile === "listing") {
+    const mods = raw.modules;
+    if (
+      isObj(mods) &&
+      isObj(mods.showingForm) &&
+      mods.showingForm.sendingApproved === true &&
+      typeof mods.showingForm.approvedBy !== "string"
+    )
+      errs.push("showing form sending needs approvedBy (who approved the emails, dated)");
+    if (isObj(raw.inquiry) && raw.inquiry.route !== undefined && raw.inquiry.route !== "/api/inquire")
+      errs.push('a listing showing form posts to the kit route, "/api/inquire"');
+    const seo = raw.seo;
+    if (isObj(seo) && seo.indexableEnv !== undefined && seo.indexableEnv !== null)
+      errs.push("a listing opens to search from listing.json launch.indexable, not an env switch");
   }
   const up = raw.upgrades;
   if (up !== undefined && (!isObj(up) || Object.values(up).some((v) => typeof v !== "boolean")))

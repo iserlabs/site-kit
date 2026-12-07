@@ -1,0 +1,14 @@
+node_modules
+.venv
+.vercel
+.env*
+__pycache__
+.cache
+film/_cut
+# the photographer's files and everything built from them stay off git (licensed photos)
+source/orig
+source/straight
+site/img
+deliverables/brochure/photos
+deliverables/brochure/photos-email
+live

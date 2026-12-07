@@ -1,0 +1,4 @@
+{
+  "type": "commonjs",
+  "_about": "The showing route and its mail are CommonJS (Vercel functions); the site folder above is an ES module package."
+}

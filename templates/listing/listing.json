@@ -1,0 +1,111 @@
+{
+ "_about": "__SITE_NAME__: the one source for this listing's site and launch kit (site-kit __KIT_VERSION__, listing profile). Every fact carries a source: where it was read, and when. A fact nobody has confirmed keeps value null and shows as 'Unknown: <label>' everywhere, never a guess. Copy may name a fact as {key}.",
+ "listing": {"kind": "for-sale", "slug": "__SITE_SLUG__"},
+ "site": {
+  "domain": null,
+  "vercelProject": "__SITE_SLUG__",
+  "vercelTeam": "iser-labs",
+  "asOf": {"text": "__TODAY__", "iso": "__TODAY__"},
+  "legalUpdated": "__TODAY__",
+  "ogPhoto": "p01",
+  "tourFrame": "https://my.matterport.com",
+  "credit": {"text": "Built by Jake J. Lee", "url": "https://jakejjlee.com", "kitLine": "Made by Jake J. Lee"}
+ },
+ "launch": {"indexable": false, "approvedBy": null, "_note": "Search stays off (noindex) until the agent approves the facts and indexable is set true with who approved it and when."},
+ "inquiry": {"route": "/api/inquire", "from": null, "sendingApproved": false, "approvedBy": null, "_note": "The showing form sends nothing until sendingApproved is true, approvedBy names who approved it and when, and the INQUIRY_SENDING=on variable is set on the host."},
+ "legal": {
+  "state": null,
+  "fairHousingUrl": null,
+  "fairHousingLabel": "Fair Housing Notice",
+  "fairHousingLaws": "federal, state and local",
+  "openHouseFormUrl": null,
+  "rule": "unknown: the state's website and open house rules, read from the state's real estate regulator"
+ },
+ "photographer": {"name": null, "licenseConfirmed": null, "source": "unknown: ask the agent who took the photos and whether the license covers the site, print and social"},
+ "facts": {
+  "name": {"value": null, "label": "street address", "source": "unknown: not read yet"},
+  "town": {"value": null, "label": "town", "source": "unknown: not read yet"},
+  "state": {"value": null, "label": "state (two letters)", "source": "unknown: not read yet"},
+  "state_name": {"value": null, "label": "state", "source": "unknown: not read yet"},
+  "zip": {"value": null, "label": "ZIP code", "source": "unknown: not read yet"},
+  "place": {"value": null, "label": "town, state and ZIP", "source": "unknown: not read yet"},
+  "price": {"value": null, "label": "price", "number": null, "source": "unknown: not read yet"},
+  "beds": {"value": null, "label": "bedrooms", "number": null, "source": "unknown: not read yet"},
+  "baths": {"value": null, "label": "bathrooms", "full": null, "half": null, "total": null, "source": "unknown: not read yet"},
+  "house_sqft": {"value": null, "label": "square feet", "number": null, "source": "unknown: not read yet"},
+  "house_area": {"value": null, "label": "living area", "source": "unknown: not read yet"},
+  "lot": {"value": null, "label": "lot size", "number": null, "source": "unknown: not read yet"},
+  "built": {"value": null, "label": "year built", "number": null, "source": "unknown: not read yet"},
+  "tax": {"value": null, "label": "property tax", "number": null, "source": "unknown: not read yet"},
+  "agent": {"value": null, "label": "listing agent", "source": "unknown: not read yet"},
+  "broker": {"value": null, "label": "brokerage", "source": "unknown: not read yet"},
+  "phone": {"value": null, "label": "agent phone", "source": "unknown: not read yet"},
+  "email": {"value": null, "label": "agent email", "source": "unknown: not read yet"},
+  "tour": {"value": null, "label": "3D tour link", "source": "unknown: not read yet"},
+  "photographer": {"value": null, "label": "photographer name", "source": "unknown: not read yet"}
+ },
+ "copy": {
+  "tagline": "Unknown: tagline (one line, from the facts)",
+  "specs": ["{house_area}", "{beds} bedrooms", "{baths} baths", "{lot}"],
+  "intro": "Unknown: opening paragraph (from the facts and the agent's listing text)",
+  "intro2": "",
+  "description": "For sale: {name}, {place}. {house_area}. {price}.",
+  "chapters": [
+   {"id": "house", "label": "The House", "title": "Unknown: chapter title", "body": "Unknown: chapter text (from the facts)", "points": [], "photo": "p01", "more": []},
+   {"id": "tour", "label": "Walk Through", "title": "Walk through the house in 3D", "body": "Every room, captured in 3D. Step inside, or see it all at once from above.", "points": [], "photo": "p01", "more": [], "layout": "tour"}
+  ],
+  "systems": null,
+  "factRows": [["Price", "{price}"], ["Bedrooms", "{beds}"], ["Bathrooms", "{baths}"], ["Living area", "{house_area}"], ["Lot", "{lot}"], ["Built", "{built}"], ["Property tax", "{tax}"]],
+  "homes": [],
+  "explore": null,
+  "showing": {"label": "Private showings", "heading": "See the house in person", "sub": "{agent} shows the house by appointment. Send a few details and {agent_first} will reply personally to set a time."},
+  "footerNote": "Information from the listing is deemed reliable but not guaranteed; buyers should verify.",
+  "mailSubject": "{name}: private showing",
+  "tourCover": "p01",
+  "galleryHeading": "Inside and out",
+  "tourProvider": "Matterport",
+  "mailTourWhat": "the house"
+ },
+ "photos": {"alt": {}, "withheld": [], "phoneShots": [], "withheldWhy": ""},
+ "design": {
+  "look": "dusk-to-daylight",
+  "colors": {"dusk": "#26282b", "paper": "#ece6dc", "stone": "#f1eee8", "ink": "#22262a", "gold": "#d6b685", "slate": "#4d5d66", "mute": "#b9b3aa", "mat": "#303337", "card": "#fbfaf7", "goldText": "#6f552e", "cream": "#eee8de"},
+  "fonts": {"serif": {"family": "Newsreader", "file": "d4-newsreader-latin.woff2", "weight": "200 800"}, "sans": {"family": "Instrument Sans", "file": "d4-instrument-sans-var.woff2", "weight": "400 500"}},
+  "order": ["house", "tour"],
+  "nav": [{"href": "#house", "label": "The House", "wide": true}, {"href": "#tour", "label": "3D Tour"}, {"href": "#inquire", "label": "Inquire"}],
+  "mark": null
+ },
+ "schema": {"homeType": "SingleFamilyResidence", "images": ["p01"], "floorSize": {"fact": "house_sqft", "unitText": "sq ft"}, "additional": [{"name": "Lot size", "fact": "lot"}, {"name": "Property tax", "numberOf": "tax", "unitText": "USD"}]},
+ "film": {"version": "1", "heroAltPhoto": "p01", "inquireLoop": "ch-house", "inquireAltPhoto": "p01", "hero": [{"photo": "p01", "fx": 0.5}], "loops": {"house": ["p01", 0.5]}},
+ "kit": {
+  "slug": null,
+  "storageKey": "kit-__SITE_SLUG__-done",
+  "reels": [],
+  "carousel": {"caption": "", "frames": []},
+  "thumbs": {"front": "p01", "deck": "p01"},
+  "plan": [
+   {"day": "Day 1", "what": "Email your agent list", "why": "Send the agent email below with the brochure attached.", "href": "#em", "piece": "Agent email", "quick": {"kind": "email", "label": "Open the email"}, "thumb": "thumb-front.jpg"},
+   {"day": "Day 4", "what": "Put up the sign rider", "why": "The rider's QR code takes anyone walking by straight to the site.", "href": "#print", "piece": "Sign rider", "quick": {"kind": "file", "file": "sign-rider-24x6.pdf", "label": "Sign rider (PDF)"}, "thumb": "thumb-deck.jpg"},
+   {"day": "Open house", "what": "Table card by the door", "why": "Visitors scan it to open the site on the spot. Check the state's open house notice rules.", "href": "#print", "piece": "Table card", "quick": {"kind": "file", "file": "table-card-5x7.pdf", "label": "Table card (PDF)"}, "thumb": "thumb-deck.jpg"},
+   {"day": "Day 14", "what": "Look at showings and site visits together", "why": "Then decide what to push next.", "href": null, "piece": null, "quick": null, "thumb": null}
+  ],
+  "sourcesNote": ""
+ },
+ "brochure": null,
+ "print": {"cta": "Walk through the house in 3D", "cardPhoto": "p01", "cardPos": "50% 60%"},
+ "email": {
+  "subject": "New website for {name}, {town}",
+  "images": [{"name": "email-front.jpg", "photo": "p01", "size": [1200, 800]}],
+  "open": "My listing at {name} in {town} now has its own website: {domain}.",
+  "tour": "On the site, your buyers can walk through the house in 3D and see every photo and fact on one page.",
+  "photoCaption": "",
+  "houses": "Unknown: one paragraph on the house (from the facts)",
+  "factRows": [["Bedrooms", "{beds}"], ["Bathrooms", "{baths}"], ["Living area", "{house_area}"], ["Lot", "{lot}"], ["Built", "{built}"], ["Property tax", "{tax}"], ["Offered at", "{price}"]],
+  "train": "",
+  "ask": "If you have a buyer for it, write to me and I will set up a private showing.",
+  "button": "Book a private showing",
+  "nobreak": [],
+  "banned": []
+ },
+ "guards": {"banned": [], "allowedInside": []}
+}
