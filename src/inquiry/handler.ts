@@ -16,10 +16,10 @@ export type SaveResult = { stored: boolean; reference?: string };
 export type InquiryOptions = {
   /** Display name and address mail is sent from, e.g. "Tiffany Homes <noreply@tiffanyhomescolorado.com>". */
   from: string;
-  /** Where leads go. Falls back to LEAD_TO_EMAIL at request time when omitted. */
+  /** Where leads go. When omitted, LEAD_TO_EMAIL is read at request time; with neither, the form answers with an error and mails nothing. */
   to?: string;
-  /** Contact address named to the visitor when nothing worked. */
-  contactEmail: string;
+  /** Contact address named to the visitor when nothing worked. Omit when the site has none to show. */
+  contactEmail?: string;
   subject?: (f: InquiryFields) => string;
   /** Extra fields kept, in order, after name, email and message (e.g. "cost", "payoff", "dates"). */
   fields?: string[];
@@ -34,7 +34,7 @@ export type InquiryOptions = {
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", ...headers } });
 
-export const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
+const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
 
 function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin") ?? request.headers.get("referer");
@@ -53,8 +53,10 @@ async function resendSend(apiKey: string, mail: InquiryMail): Promise<boolean> {
       headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
       body: JSON.stringify({ from: mail.from, to: [mail.to], reply_to: mail.replyTo, subject: mail.subject, text: mail.text }),
     });
+    if (!res.ok) console.error(`inquiry: the mail service refused the lead (status ${res.status})`);
     return res.ok;
-  } catch {
+  } catch (e) {
+    console.error(`inquiry: could not reach the mail service (${e instanceof Error ? e.message : String(e)})`);
     return false;
   }
 }
@@ -85,16 +87,22 @@ export function createInquiryHandler(opts: InquiryOptions) {
       return json({ ok: false, error: "Please include your name and a valid email." }, 400);
 
     const env = opts.env ?? process.env;
-    const to = opts.to ?? env.LEAD_TO_EMAIL ?? opts.contactEmail;
+    const to = opts.to ?? env.LEAD_TO_EMAIL;
+    if (!to && !opts.save) {
+      console.error("inquiry: no address to deliver leads to (set inquiry.to in sitekit.json or LEAD_TO_EMAIL on the host)");
+      return json({ ok: false, error: "This form is not set up to receive messages yet. Please try again later." }, 503);
+    }
     const subject = opts.subject ? opts.subject(f) : `New inquiry from ${f.name}`;
     const text = keep
       .filter((k) => f[k])
       .map((k) => `${k[0]?.toUpperCase()}${k.slice(1)}: ${f[k]}`)
       .join("\n");
-    const mail: InquiryMail = { from: opts.from, to, replyTo: f.email, subject, text };
-
     const apiKey = env.RESEND_API_KEY;
-    const mailed = opts.send ? await opts.send(mail) : apiKey ? await resendSend(apiKey, mail) : false;
+    let mailed = false;
+    if (to) {
+      const mail: InquiryMail = { from: opts.from, to, replyTo: f.email, subject, text };
+      mailed = opts.send ? await opts.send(mail) : apiKey ? await resendSend(apiKey, mail) : false;
+    }
     const saved = opts.save ? await opts.save(f, { mailed }) : { stored: false };
 
     if (mailed) return json({ ok: true, mailed: true });
@@ -103,8 +111,9 @@ export function createInquiryHandler(opts: InquiryOptions) {
         ok: true,
         mailed: false,
         reference: saved.reference,
-        notice: `We have your request and someone will come back to you${saved.reference ? `. Your reference is ${saved.reference}` : ""}. If you would rather not wait, email ${opts.contactEmail}.`,
+        notice: `We have your request and someone will come back to you${saved.reference ? `. Your reference is ${saved.reference}` : ""}.${opts.contactEmail ? ` If you would rather not wait, email ${opts.contactEmail}.` : ""}`,
       });
-    return json({ ok: false, error: `We couldn't send your request. Please email ${opts.contactEmail}.` }, 502);
+    const reach = opts.contactEmail ? ` Please email ${opts.contactEmail}.` : " Please try again later.";
+    return json({ ok: false, error: `We couldn't send your request.${reach}` }, 502);
   };
 }

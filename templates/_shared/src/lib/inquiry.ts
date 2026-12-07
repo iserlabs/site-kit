@@ -11,7 +11,7 @@ export function inquiryOptions(): InquiryOptions {
   return {
     from: `${site.name.replace(/[<>"]/g, "")} <noreply@${host}>`,
     to,
-    contactEmail: to ?? `the address on ${host}`,
+    contactEmail: to,
     fields: ["cost", "payoff"],
     subject: (f) => `New inquiry from ${f.name} on ${site.name}`,
   };
