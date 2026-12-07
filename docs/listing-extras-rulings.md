@@ -218,3 +218,17 @@ Outlook, light and dark, phone and desktop; text alternatives on images. 7) Subj
 broker open and open house extras, or a free price-change version with hosting's fact changes.
 9) The listing's type and colors; the agent's own signature, photo and brokerage; nothing naming Jake.
 10) Full example: the real email as a web page at both widths with a light and dark toggle.
+
+### 15. A launch checklist (12/7)
+1) A record of every launch step done for the agent (checked, dated) plus the 3 to 5 taps only the
+agent can do (paste the site in the MLS, share the Reels, hang the rider unless Turnkey). 2) Lives at
+the top of the agent's private kit page, ticking itself, with a printable one-page version. 3) Pop-up:
+the 9 Voorhis kit page on a phone, checklist on top, built for real from 12/6, every date true, Example
+tag. 4) A seller-ready version the agent can forward: no prices, nothing naming Jake. 5) 10 to 14 real
+steps (request, paid, files in, looks sent, pick, round, live, search, preview checked, form tested,
+print ready, Reels and carousel ready, email ready) plus Turnkey parts when bought, each dated. 6) One
+nudge if an agent step is open 48 hours after launch, with the exact text to paste; then nothing.
+7) The kit generates it from the listing's settings; Jake and later the VA tick the same steps.
+8) Full example: the 9 Voorhis checklist live, seller version one tap away, Example tag. 9) Stays in
+Signature and Estate. 10) When complete, it offers the two extras that fit next, one tap to ask; no
+pressure, no discount.

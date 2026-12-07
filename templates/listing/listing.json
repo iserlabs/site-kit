@@ -468,6 +468,7 @@
     "brochure": false,
     "sign-rider": false,
     "table-card": false,
-    "agent-email": false
+    "agent-email": false,
+    "launch-checklist": false
   }
 }

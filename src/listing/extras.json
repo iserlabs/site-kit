@@ -380,6 +380,32 @@
       ],
       "notes": [],
       "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 15,
+      "id": "launch-checklist",
+      "row": "A launch checklist",
+      "kind": "package-row",
+      "includedIn": [
+        "Signature",
+        "Estate"
+      ],
+      "switch": "extras.launch-checklist",
+      "fullExample": "/listings/extras/launch-checklist/",
+      "rules": [
+        "A record of every launch step done for the agent (checked, dated) plus the 3 to 5 taps only the agent can do (paste the site in the MLS, share the Reels, hang the rider unless Turnkey).",
+        "Lives at the top of the agent's private kit page, ticking itself, with a printable one-page version.",
+        "Pop-up: the 9 Voorhis kit page on a phone, checklist on top, built for real from 12/6, every date true, Example tag.",
+        "A seller-ready version the agent can forward: no prices, nothing naming Jake.",
+        "10 to 14 real steps (request, paid, files in, looks sent, pick, round, live, search, preview checked, form tested, print ready, Reels and carousel ready, email ready) plus Turnkey parts when bought, each dated.",
+        "One nudge if an agent step is open 48 hours after launch, with the exact text to paste; then nothing.",
+        "The kit generates it from the listing's settings; Jake and later the VA tick the same steps.",
+        "Full example: the 9 Voorhis checklist live, seller version one tap away, Example tag.",
+        "Stays in Signature and Estate.",
+        "When complete, it offers the two extras that fit next, one tap to ask; no pressure, no discount."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
     }
   ]
 }
