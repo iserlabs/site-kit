@@ -506,6 +506,29 @@
       ],
       "notes": [],
       "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 20,
+      "id": "pitch-page-of-the-seller-s-home-before-you-have-the-listing",
+      "row": "Pitch page of the seller's home, before you have the listing",
+      "kind": "extra",
+      "includedIn": null,
+      "switch": "extras.pitch-page-of-the-seller-s-home-before-you-have-the-listing",
+      "fullExample": "/listings/extras/pitch-page-of-the-seller-s-home-before-you-have-the-listing/",
+      "rules": [
+        "A private preview of the seller's home as a launch site, opened by the agent at the listing appointment.",
+        "Photos: the agent's own, the seller's, or earlier listing photos the agent has rights to, labeled \"Preview photos; your photographer's shoot replaces these\"; never scraped, never AI-made.",
+        "Ready within 24 hours of the photos; same day with the 24-hour rush when photos arrive by noon.",
+        "Full $500 off a package for that address ordered within 60 days; none after.",
+        "Unlisted link on a neutral address, hidden from search, taken down 60 days after the meeting if not won.",
+        "Their home first, then \"what your launch includes\" with the real 9 Voorhis pieces, then the agent; no prices.",
+        "The agent's name and brokerage only; nothing naming Jake or the service.",
+        "Pop-up: a real 9 Voorhis pitch page built now from exterior photos labeled as previews, shown on an iPad, Example tag.",
+        "A 10 to 15 s preview film from 8+ usable photos with slow moves, labeled \"Preview film\", else a still; never AI motion.",
+        "Full example: the 9 Voorhis pitch page as the seller sees it, Example tag."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
     }
   ]
 }

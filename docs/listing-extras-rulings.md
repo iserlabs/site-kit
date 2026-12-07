@@ -282,3 +282,16 @@ stills fill; short on material = said in the first reply, drone offered through 
 8) Inside the same 72 hours. 9) In the round(s) the agent may drop or reorder chapters and swap shots;
 pacing, moves and music stay Jake's. 10) Full example: the film with sound on tap, wide and tall side
 by side, chapter list beside it, Example tag.
+
+### 20. Pitch page of the seller's home, before you have the listing (12/7)
+1) A private preview of the seller's home as a launch site, opened by the agent at the listing
+appointment. 2) Photos: the agent's own, the seller's, or earlier listing photos the agent has rights
+to, labeled "Preview photos; your photographer's shoot replaces these"; never scraped, never AI-made.
+3) Ready within 24 hours of the photos; same day with the 24-hour rush when photos arrive by noon.
+4) Full $500 off a package for that address ordered within 60 days; none after. 5) Unlisted link on a
+neutral address, hidden from search, taken down 60 days after the meeting if not won. 6) Their home
+first, then "what your launch includes" with the real 9 Voorhis pieces, then the agent; no prices.
+7) The agent's name and brokerage only; nothing naming Jake or the service. 8) Pop-up: a real 9 Voorhis
+pitch page built now from exterior photos labeled as previews, shown on an iPad, Example tag. 9) A 10
+to 15 s preview film from 8+ usable photos with slow moves, labeled "Preview film", else a still; never
+AI motion. 10) Full example: the 9 Voorhis pitch page as the seller sees it, Example tag.
