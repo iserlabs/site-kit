@@ -19,7 +19,9 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { answersToSettings } from "./answers.mjs";
-import { MANAGED, normalize } from "./lib.mjs";
+import { fill, isBinary, slug } from "./fill.mjs";
+import { managedFiles } from "./managed.mjs";
+import { normalize } from "./prove-mask.mjs";
 import "./register.mjs";
 
 const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -65,7 +67,7 @@ const bad = (s) => {
 function filesCmd(dir, write) {
   const settings = existsSync(join(dir, "sitekit.json")) ? readJson(join(dir, "sitekit.json")) : {};
   const kept = new Set(settings.keepOwnFiles ?? []);
-  for (const m of MANAGED) {
+  for (const m of managedFiles(KIT, settings.profile === "tool" ? [".github/workflows/ci.yml"] : [])) {
     const want = readFileSync(join(KIT, m.kit), "utf8");
     const path = join(dir, m.site);
     const have = existsSync(path) ? readFileSync(path, "utf8") : null;
@@ -117,7 +119,6 @@ async function writeSettings(dir, settings) {
   writeFileSync(join(dir, "sitekit.json"), `${JSON.stringify(s, null, 2)}\n`);
 }
 
-const TEXT = /\.(tsx?|mjs|js|json|css|md|txt|ya?ml|sh)$/;
 async function newCmd(dir) {
   let settings;
   let missing = [];
@@ -137,27 +138,23 @@ async function newCmd(dir) {
     cpSync(join(KIT, "templates", "_shared"), dir, { recursive: true });
   cpSync(tpl, dir, { recursive: true });
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-  const slug = new URL(settings.url).hostname
-    .replace(/^www\./, "")
-    .replace(/\.vercel\.app$/, "")
-    .replace(/\./g, "-");
-  const fill = (s) =>
-    s
-      .replaceAll("__SITE_NAME__", settings.name)
-      .replaceAll("__SITE_URL__", settings.url)
-      .replaceAll("__SITE_SLUG__", slug)
-      .replaceAll("__KIT_VERSION__", kitVersion)
-      .replaceAll("__TODAY__", today);
+  const values = {
+    __SITE_NAME__: settings.name,
+    __SITE_URL__: settings.url,
+    __SITE_SLUG__: slug(new URL(settings.url).hostname.replace(/^www\./, "").replace(/\.vercel\.app$/, "")),
+    __KIT_VERSION__: kitVersion,
+    __TODAY__: today,
+  };
   const walk = (d) => {
     for (const f of readdirSync(d)) {
-      const p = join(d, f);
+      let p = join(d, f);
       // npm leaves .gitignore and .npmrc out of a package, so the templates carry them as _gitignore and _npmrc.
       if (f === "_gitignore" || f === "_npmrc") {
-        renameSync(p, join(d, f.replace("_", ".")));
-        continue;
+        p = join(d, f.replace("_", "."));
+        renameSync(join(d, f), p);
       }
       if (statSync(p).isDirectory()) walk(p);
-      else if (TEXT.test(f)) writeFileSync(p, fill(readFileSync(p, "utf8")));
+      else if (!isBinary(p)) writeFileSync(p, fill(readFileSync(p, "utf8"), values));
     }
   };
   walk(dir);
@@ -195,12 +192,7 @@ async function factsCmd(src, out) {
     }
     const name = l.title ?? l.nickname ?? `home ${i + 1}`;
     return {
-      slug:
-        slugs[i] ??
-        name
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, ""),
+      slug: slugs[i] ?? slug(name),
       name,
       guestyId: l._id,
       facts,
@@ -258,17 +250,23 @@ async function leaksCmd(origin) {
 async function toolCheckCmd(dir) {
   const tool = await toolModule();
   const vp = join(dir, "vercel.json");
+  let out = null;
   if (!existsSync(vp)) bad("vercel.json missing");
-  else for (const e of tool.checkToolVercel(readJson(vp))) bad(e);
-  const out = join(dir, existsSync(vp) ? (readJson(vp).outputDirectory ?? "public") : "public");
-  const pages = existsSync(out) ? readdirSync(out, { recursive: true }).filter((f) => String(f).endsWith(".html")) : [];
-  if (!pages.length) bad(`no built page in ${out} (run the build first)`);
-  for (const f of pages) {
-    const html = readFileSync(join(out, String(f)), "utf8");
-    const errs = tool.checkToolPage(html);
-    if (errs.length) for (const e of errs) bad(`${f}: ${e}`);
-    else say(`ok    ${f}`);
-    for (const h of tool.phoneHints(html)) say(`hint  ${f}: ${h} (a browser at 390 wide decides)`);
+  else {
+    const vercel = readJson(vp);
+    for (const e of tool.checkToolVercel(vercel)) bad(e);
+    if (vercel.outputDirectory) out = join(dir, vercel.outputDirectory);
+  }
+  if (out) {
+    const pages = existsSync(out) ? readdirSync(out, { recursive: true }).filter((f) => String(f).endsWith(".html")) : [];
+    if (!pages.length) bad(`no built page in ${out} (run the build first)`);
+    for (const f of pages) {
+      const html = readFileSync(join(out, String(f)), "utf8");
+      const errs = tool.checkToolPage(html);
+      if (errs.length) for (const e of errs) bad(`${f}: ${e}`);
+      else say(`ok    ${f}`);
+      for (const h of tool.phoneHints(html)) say(`hint  ${f}: ${h} (a browser at 390 wide decides)`);
+    }
   }
   const jp = join(dir, "job.json");
   if (!existsSync(jp)) bad("job.json missing (the JindoBox schedule)");

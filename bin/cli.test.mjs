@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { answersToSettings } from "./answers.mjs";
-import { normalize } from "./lib.mjs";
+import { normalize } from "./prove-mask.mjs";
 
 const CLI = new URL("./site-kit.mjs", import.meta.url).pathname;
 const run = (...args) => {

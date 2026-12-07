@@ -34,23 +34,15 @@ export function toolHead(title: string): string {
   ].join("\n");
 }
 
-/** The vercel.json every tool ships: static output, every path closed to crawlers. */
-export const TOOL_VERCEL = {
-  ignoreCommand: "bash scripts/ci/vercel-ignore.sh",
-  framework: null,
-  buildCommand: null,
-  installCommand: null,
-  outputDirectory: "public",
-  cleanUrls: true,
-  headers: [{ source: "/(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }],
-};
-
-/** Problems with a tool's vercel.json: it must close every path to crawlers. */
+/** Problems with a tool's vercel.json (the one in templates/tool): it must name its output folder and close every path to crawlers. */
 export function checkToolVercel(cfg: unknown): string[] {
-  const c = cfg as { headers?: { source?: string; headers?: { key?: string; value?: string }[] }[] } | null;
+  const c = cfg as { outputDirectory?: string; headers?: { source?: string; headers?: { key?: string; value?: string }[] }[] } | null;
+  const errs: string[] = [];
+  if (!c?.outputDirectory) errs.push("vercel.json must name the outputDirectory the build writes to");
   const all = c?.headers?.find((h) => h.source === "/(.*)");
   const tag = all?.headers?.find((h) => h.key?.toLowerCase() === "x-robots-tag");
-  return tag && /noindex/i.test(tag.value ?? "") ? [] : ['vercel.json must send "X-Robots-Tag: noindex" on every path ("/(.*)")'];
+  if (!(tag && /noindex/i.test(tag.value ?? ""))) errs.push('vercel.json must send "X-Robots-Tag: noindex" on every path ("/(.*)")');
+  return errs;
 }
 
 /**

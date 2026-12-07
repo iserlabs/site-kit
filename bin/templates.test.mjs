@@ -3,6 +3,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFile
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { isBinary, TOKENS } from "./fill.mjs";
 
 const CLI = new URL("./site-kit.mjs", import.meta.url).pathname;
 const run = (...args) => {
@@ -30,7 +31,7 @@ function textFiles(dir) {
   for (const f of readdirSync(dir)) {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) out.push(...textFiles(p));
-    else if (/\.(tsx?|mjs|json|css|md|txt|ya?ml|sh)$|^\.(gitignore|npmrc|nvmrc)$/.test(f)) out.push(p);
+    else if (!isBinary(f)) out.push(p);
   }
   return out;
 }
@@ -75,6 +76,7 @@ describe.each(Object.keys(ANSWERS))("new site from the %s template", (profile) =
     for (const p of textFiles(dir)) {
       const text = readFileSync(p, "utf8");
       expect(text.match(/__[A-Z][A-Z_]*__/g), p).toBeNull();
+      for (const token of TOKENS) expect(text, p).not.toContain(token);
       expect(text, p).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
     }
   });

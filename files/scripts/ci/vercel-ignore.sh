@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Vercel Ignored Build Step. Exit 1 => BUILD. Exit 0 => SKIP (no Build CPU Minutes).
-# Bias: when uncertain, BUILD. Canonical copy lives in @iserlabs/web-kit; vendored per repo.
+# Bias: when uncertain, BUILD. Vendored from @iserlabs/web-kit; a site on site-kit gets this copy from the kit (site-kit files --write).
 set -u
 
 # 0) Refs that must never deploy (data/artifact branches, e.g. hub's fleet-data).

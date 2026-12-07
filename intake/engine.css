@@ -1,6 +1,6 @@
-/* Site kit intake form. Fonts are self-hosted (SIL Open Font License, see fonts/OFL.txt), never loaded from Google. */
-@font-face{font-family:"Literata";src:url("fonts/literata.woff2") format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:"Schibsted Grotesk";src:url("fonts/schibsted-grotesk.woff2") format("woff2");font-weight:400 900;font-display:swap}
+/* Site kit intake form. Fonts are self-hosted (SIL Open Font License, see templates/_shared/src/app/fonts/OFL.txt), never loaded from Google. */
+@font-face{font-family:"Literata";src:url("../templates/_shared/src/app/fonts/literata.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url("../templates/_shared/src/app/fonts/schibsted-grotesk.woff2") format("woff2");font-weight:400 900;font-display:swap}
 :root{
   --clay:#b26a48;--clayd:#9a5638;--sage:#889a78;--saged:#5f6f52;
   --cream:#f6f0e6;--cream2:#efe6d6;--paper:#fbf7f0;--ink:#332f29;

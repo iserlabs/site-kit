@@ -20,7 +20,7 @@ const TYPES = {
   ".woff2": "font/woff2",
   ".txt": "text/plain; charset=utf-8",
 };
-const OPEN = ["/intake/", "/src/intake/"];
+const OPEN = ["/intake/", "/src/intake/", "/templates/_shared/src/app/fonts/"];
 
 createServer((req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost");

@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -67,5 +67,11 @@ describe("the form page", () => {
     for (const f of ["index.html", "engine.js", "engine.css"]) {
       expect(readFileSync(new URL(`../intake/${f}`, import.meta.url), "utf8"), f).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
     }
+  });
+  it("loads its fonts from the template folder, the kit's one copy", () => {
+    const css = readFileSync(new URL("../intake/engine.css", import.meta.url), "utf8");
+    const urls = [...css.matchAll(/url\("([^"]+\.woff2)"\)/g)].map((m) => m[1]);
+    expect(urls).toHaveLength(2);
+    for (const u of urls) expect(existsSync(new URL(`../intake/${u}`, import.meta.url)), u).toBe(true);
   });
 });

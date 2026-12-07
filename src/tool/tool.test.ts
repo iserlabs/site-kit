@@ -1,16 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import {
-  asOf,
-  asOfHtml,
-  checkToolJob,
-  checkToolPage,
-  checkToolVercel,
-  installLine,
-  phoneFits,
-  phoneHints,
-  TOOL_VERCEL,
-  toolHead,
-} from "./index";
+import { asOf, asOfHtml, checkToolJob, checkToolPage, checkToolVercel, installLine, phoneFits, phoneHints, toolHead } from "./index";
 
 const good = (body = "") =>
   `<!doctype html><html><head>${toolHead("Usage")}</head><body>${asOfHtml(new Date("2026-12-06T11:15:00Z"))}${body}</body></html>`;
@@ -53,8 +43,10 @@ describe("phone width", () => {
 
 describe("checkToolVercel", () => {
   it("passes the kit's own vercel.json and fails one without the header", () => {
-    expect(checkToolVercel(TOOL_VERCEL)).toEqual([]);
-    expect(checkToolVercel({ headers: [] })).toHaveLength(1);
+    const shipped = JSON.parse(readFileSync(new URL("../../templates/tool/vercel.json", import.meta.url), "utf8"));
+    expect(checkToolVercel(shipped)).toEqual([]);
+    expect(checkToolVercel({ outputDirectory: "public", headers: [] })).toHaveLength(1);
+    expect(checkToolVercel({ headers: [] })).toHaveLength(2);
   });
 });
 

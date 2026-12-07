@@ -3,6 +3,8 @@
  * Only what the answers say goes in; everything else falls back to the profile.
  * Facts are never invented: a missing answer stays missing and `missing` names it.
  */
+import { slug } from "./fill.mjs";
+
 const BOOKING = {
   "Inquiry form": "inquiry",
   "Guesty direct booking (bought)": "guesty",
@@ -39,13 +41,7 @@ export function answersToSettings(answers) {
   if (a.contact_email) s.inquiry = { enabled: true, askCostAndPayoff: true, to: a.contact_email };
   else missing.push("contact email");
   if (a.footer_phone) s.phone = { placement: "footer", tapToCall: true, number: a.footer_phone };
-  if (Array.isArray(a.pages) && a.pages.length)
-    s.pages = a.pages.map((p) =>
-      p
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, ""),
-    );
+  if (Array.isArray(a.pages) && a.pages.length) s.pages = a.pages.map(slug);
   if (a.pages?.length === 1) s.board = "light";
   if (profile === "str") {
     s.modules = { booking: BOOKING[a.booking_mode] ?? "inquiry" };
