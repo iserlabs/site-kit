@@ -70,7 +70,7 @@
       "label": "Short-term rental website (homes for guests)",
       "layers": ["_shared", "str"],
       "unmanaged": [],
-      "starter": { "seo": { "indexableEnv": "SITE_INDEXABLE" } },
+      "starter": { "seo": { "indexableEnv": "SITE_INDEXABLE" }, "facts": { "file": "src/content/facts.json" } },
       "intake": { "label": "Homes for guests (short-term rental)", "variant": "str", "requires": ["homes"] },
       "routes": {
         "/homes": { "label": "Homes" },
@@ -101,7 +101,6 @@
         },
         "prices": "after-dates",
         "otaLinks": false,
-        "facts": { "file": "src/content/facts.json" },
         "pets": { "allowedOn": ["airbnb", "vrbo"], "feePerStay": 100, "maxDogs": 2, "cats": false }
       }
     },

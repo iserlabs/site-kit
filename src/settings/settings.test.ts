@@ -1,6 +1,16 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { checkSettings, defineSite, isBannedPhone, PROFILES, pageRoutes, pagesWithoutRoute, phoneDigest, profileData } from ".";
+import {
+  checkSettings,
+  defineSite,
+  isBannedPhone,
+  newSiteSettings,
+  PROFILES,
+  pageRoutes,
+  pagesWithoutRoute,
+  phoneDigest,
+  profileData,
+} from ".";
 
 const base = { profile: "str", name: "Test Stays", url: "https://teststays.com" } as const;
 
@@ -12,7 +22,16 @@ describe("settings", () => {
     expect(s.timeZone).toBe("America/New_York");
     expect(s.modules.booking).toBe("inquiry");
     expect(s.schemaType).toBe("LodgingBusiness");
-    expect(s.facts?.file).toBe("src/content/facts.json");
+    expect(s.facts).toBeUndefined();
+  });
+
+  it("gives a new STR site its facts file, and a live site without one passes as before", () => {
+    expect((newSiteSettings({ ...base }) as { facts?: { file: string } }).facts?.file).toBe("src/content/facts.json");
+    expect(checkSettings(base)).toEqual([]);
+  });
+
+  it("refuses an empty crawler list", () => {
+    expect(checkSettings({ ...base, seo: { crawlers: [] } })).toContain('seo.crawlers must name at least one crawler (or be "kit")');
   });
   it("lets the site override a profile default", () => {
     const s = defineSite({ ...base, modules: { booking: "guesty" } });

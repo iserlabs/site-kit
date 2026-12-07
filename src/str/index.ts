@@ -5,14 +5,9 @@ export { isSecret, revealSecret, type Secret, secret } from "./secret";
 
 /* ---------- Booking channels and the STR section of a site's settings ---------- */
 
-/** Every channel a home can be booked on. `pets: false` means pets are never allowed there, whatever the settings say. */
-export const CHANNELS = {
-  airbnb: { id: "airbnb", label: "Airbnb", bookingSite: true, pets: true },
-  vrbo: { id: "vrbo", label: "Vrbo", bookingSite: true, pets: true },
-  booking: { id: "booking", label: "Booking.com", bookingSite: true, pets: false },
-  direct: { id: "direct", label: "Direct", bookingSite: false, pets: true },
-} as const;
-export type Channel = keyof typeof CHANNELS;
+export { CHANNELS, type Channel } from "./channels";
+
+import { CHANNELS, type Channel } from "./channels";
 
 /** The settings only an STR site has (profile "str"). */
 export type StrSection = {

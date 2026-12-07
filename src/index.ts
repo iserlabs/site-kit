@@ -8,5 +8,6 @@ export {
   type Profile,
   pageRoutes,
   type SeoSettings,
+  type SiteInput,
   type SiteSettings,
 } from "./settings";

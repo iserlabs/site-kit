@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import pkg from "../../package.json";
-import { CHANNELS } from "../str";
+import { CHANNELS } from "../str/channels";
 import profilesData from "./profiles.json";
 
 type Json = Record<string, unknown>;
@@ -112,6 +112,12 @@ type Rule = {
 
 const RULES: Rule[] = [
   {
+    problem: (raw) =>
+      isObj(raw.seo) && Array.isArray(raw.seo.crawlers) && raw.seo.crawlers.length === 0
+        ? 'seo.crawlers must name at least one crawler (or be "kit")'
+        : undefined,
+  },
+  {
     problem: (raw, banned) => {
       const number = isObj(raw.phone) ? raw.phone.number : undefined;
       return typeof number === "string" && isBannedPhone(number, banned) ? "that number may never appear on a website" : undefined;
@@ -172,7 +178,10 @@ export function checkSettings(raw: unknown, banned: readonly string[] = BANNED_P
 }
 
 /** Lays a site's sitekit.json over its profile defaults and checks it. Throws on any problem. */
-export function defineSite(raw: Json): SiteSettings {
+/** The shape a site passes to `defineSite` (its sitekit.json). Kept for sites that typed their settings with it. */
+export type SiteInput = { profile: Profile; name: string; url: string } & Partial<Omit<SiteSettings, "profile" | "name" | "url">>;
+
+export function defineSite(raw: SiteInput | Json): SiteSettings {
   const errs = checkSettings(raw);
   if (errs.length) throw new Error(`sitekit.json: ${errs.join("; ")}`);
   const base = merge(merge({ kit: pkg.version }, DATA.shared), profileData(raw.profile as Profile).defaults);
