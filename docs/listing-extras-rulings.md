@@ -55,6 +55,15 @@ staging (delivered, picked up after the sale).
 Not picked 12/7: posting done for you at a fixed price (stays "Quoted"); curb appeal refresh.
 Each picked bolt-on joins the queue for its own 10 questions after the 22 listed extras.
 
+## Turnkey Launch (Jake 2026-12-07): the six handled services combined into one bolt-on
+- Name: Turnkey Launch. One row on the page; price "Vendor cost plus 20%".
+- Holds: photographer booked (drone if wanted), pre-listing deep clean, punch-list repairs, furniture
+  staging, sign installed, open house materials printed and delivered.
+- One yes from the agent; Jake quotes only the parts the home needs (an occupied home skips staging),
+  line by line at vendor cost plus 20%, before anything is booked.
+- Gets its own 10 questions as one item after the listed extras. Printing and delivery on its own stays
+  its own extra row.
+
 ## Per item (10 questions each)
 
 ### 1. Three looks to choose from and one round of changes (12/7)
