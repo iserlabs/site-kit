@@ -1,20 +1,8 @@
-import { dynamicPaths, ROUTES } from "./routes";
+import { pageRoutes } from "@iserlabs/site-kit/settings";
+import { dynamicPaths } from "./dynamic-paths";
 import { site } from "./site";
 
-/** The pages from sitekit.json that this template has a route for, in the site's order. Home is always first. */
-export function pageRoutes() {
-  const seen = new Set<string>();
-  const out: { path: string; label: string }[] = [];
-  for (const slug of site.pages) {
-    const route = ROUTES.find((r) => r.aliases.includes(slug));
-    if (!route || seen.has(route.path)) continue;
-    seen.add(route.path);
-    out.push({ path: route.path, label: route.label });
-  }
-  return out;
-}
-
-/** Every public path: home, the listed pages, and generated ones (homes, areas). The sitemap and llms.txt read this. */
+/** Every public path: home, the pages the site lists (routes come from the profile's page registry), and generated ones (homes, areas). */
 export function sitemapPaths(): string[] {
-  return ["/", ...pageRoutes().map((r) => r.path), ...dynamicPaths()];
+  return ["/", ...pageRoutes(site).map((r) => r.path), ...dynamicPaths()];
 }

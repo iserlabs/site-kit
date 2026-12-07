@@ -1,8 +1,9 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { isBinary, TOKENS } from "./fill.mjs";
 
 const CLI = new URL("./site-kit.mjs", import.meta.url).pathname;
 const run = (...args) => {
@@ -30,7 +31,7 @@ function textFiles(dir) {
   for (const f of readdirSync(dir)) {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) out.push(...textFiles(p));
-    else if (/\.(tsx?|mjs|json|css|md|txt|ya?ml|sh)$|^\.(gitignore|npmrc|nvmrc)$/.test(f)) out.push(p);
+    else if (!isBinary(f)) out.push(p);
   }
   return out;
 }
@@ -75,10 +76,55 @@ describe.each(Object.keys(ANSWERS))("new site from the %s template", (profile) =
     for (const p of textFiles(dir)) {
       const text = readFileSync(p, "utf8");
       expect(text.match(/__[A-Z][A-Z_]*__/g), p).toBeNull();
+      for (const token of TOKENS) expect(text, p).not.toContain(token);
       expect(text, p).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
     }
   });
   it("starts closed to crawlers until launch", () => {
     expect(JSON.parse(readFileSync(join(dir, "sitekit.json"), "utf8")).seo.indexableEnv).toBe("SITE_INDEXABLE");
+  });
+});
+
+describe("new site from the tool template", () => {
+  const root = mkdtempSync(join(tmpdir(), "sk-tool-"));
+  const dir = join(root, "site");
+  const made = run("new", dir, "--profile", "tool", "--name", "Run Sheet", "--url", "https://run-sheet.example.com");
+
+  it("is written with the managed files a tool takes, and no CI file", () => {
+    expect(made.code).toBe(0);
+    for (const f of ["sitekit.json", "scripts/ci/vercel-ignore.sh", "renovate.json", "vercel.json", "job.json"])
+      expect(existsSync(join(dir, f)), f).toBe(true);
+    expect(existsSync(join(dir, ".github"))).toBe(false);
+    expect(JSON.parse(readFileSync(join(dir, "sitekit.json"), "utf8")).seo).toBeUndefined();
+  });
+  it("leaves no placeholder token", () => {
+    for (const p of textFiles(dir)) expect(readFileSync(p, "utf8").match(/__[A-Z][A-Z_]*__/g), p).toBeNull();
+  });
+  it("builds its page and then passes tool-check", () => {
+    expect(run("tool-check", dir).code).toBe(1);
+    mkdirSync(join(dir, "node_modules/@iserlabs"), { recursive: true });
+    symlinkSync(new URL("..", import.meta.url).pathname, join(dir, "node_modules/@iserlabs/site-kit"));
+    execFileSync("node", ["--import", "@iserlabs/site-kit/register", "build.mjs"], { cwd: dir, stdio: "ignore" });
+    const r = run("tool-check", dir);
+    expect(r.out).not.toContain("FAIL");
+    expect(r.code).toBe(0);
+    expect(readFileSync(join(dir, "public/index.html"), "utf8")).toMatch(/as of \d+:\d\d [AP]M ET/);
+  });
+});
+
+describe("a page asked for with no starter page", () => {
+  it("is named by new and by check, never skipped quietly", () => {
+    const root = mkdtempSync(join(tmpdir(), "sk-pages-"));
+    const dir = join(root, "site");
+    const answers = join(root, "answers.json");
+    writeFileSync(
+      answers,
+      JSON.stringify({ profile: "client", variant: "restaurant", values: { ...ANSWERS.client, pages: ["Home", "Menu", "Contact"] } }),
+    );
+    expect(run("new", dir, "--answers", answers).out).toContain("no starter page for Menu: build it on the board");
+    const checked = run("check", dir);
+    expect(checked.out).toContain("no starter page for Menu");
+    expect(checked.out).not.toContain("no starter page for Contact");
+    expect(checked.code).toBe(0);
   });
 });

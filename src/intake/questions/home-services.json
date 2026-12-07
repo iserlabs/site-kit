@@ -1,5 +1,4 @@
 {
-  "presetName": "home-services",
   "sections": {
     "pages": {
       "fields": [
@@ -7,7 +6,7 @@
           "name": "pages",
           "label": "Pages you want",
           "type": "checkbox-group",
-          "options": ["Home", "Services", "Service Areas", "About", "Reviews", "Get a Quote", "Contact"]
+          "options": ["home", "services", "service-areas", "about", "reviews", "get-a-quote", "contact"]
         }
       ]
     },

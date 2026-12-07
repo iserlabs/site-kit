@@ -1,5 +1,4 @@
 {
-  "presetName": "wellness",
   "sections": {
     "pages": {
       "fields": [
@@ -7,7 +6,7 @@
           "name": "pages",
           "label": "Pages you want",
           "type": "checkbox-group",
-          "options": ["Home", "About", "Services/Specialties", "Approach", "Fees & FAQ", "Booking", "Contact"]
+          "options": ["home", "about", "services-specialties", "approach", "fees-faq", "booking", "contact"]
         }
       ]
     },

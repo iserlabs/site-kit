@@ -14,6 +14,12 @@ export type RobotsExtras = {
   env?: Record<string, string | undefined>;
 };
 
+/** The one launch switch: a site that names `seo.indexableEnv` stays closed to every crawler until that env var is "1". */
+export function isIndexable(site: SiteSettings, env: Record<string, string | undefined> = process.env): boolean {
+  const name = site.seo.indexableEnv;
+  return !name || env[name] === "1";
+}
+
 /**
  * Builds a site's robots file from its settings. Replaces the robots.ts every site wrote by
  * hand. With the site's own crawler list pinned in sitekit.json the output is identical to
@@ -24,7 +30,7 @@ export function buildRobots(site: SiteSettings, extras: RobotsExtras = {}): Robo
   const env = extras.env ?? process.env;
   const agents = seo.crawlers === "kit" ? [...KIT_AI_CRAWLERS] : seo.crawlers;
 
-  if (seo.indexableEnv && env[seo.indexableEnv] !== "1") {
+  if (!isIndexable(site, env)) {
     return {
       rules: [
         { userAgent: "*", disallow: "/" },

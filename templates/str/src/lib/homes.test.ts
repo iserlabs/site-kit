@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { checkFacts } from "@iserlabs/site-kit/str";
 import { describe, expect, it } from "vitest";
 import { bookAction, factsFile, type Home, houseRules } from "@/lib/homes";
+import { site } from "@/lib/site";
 
 const home = (extra: Partial<Home> = {}): Home => ({
   slug: "oak",
@@ -13,6 +14,9 @@ const home = (extra: Partial<Home> = {}): Home => ({
 });
 
 describe("facts file", () => {
+  it("is the file the settings name (the kit's check reads that path)", () => {
+    expect(site.facts?.file).toBe("src/content/facts.json");
+  });
   it("is valid: every fact sourced and dated, no codes", () => {
     expect(checkFacts(factsFile)).toEqual([]);
   });
@@ -30,6 +34,7 @@ describe("book or inquire", () => {
     expect(bookAction(home()).label).toBe("Inquire");
     expect(bookAction(home({ booking: { mode: "guesty" } })).label).toBe("Inquire");
     expect(bookAction(home({ booking: { mode: "guesty", listingId: "L1" } })).label).toBe("Book");
+    expect(bookAction(home()).href).toBe("/book?home=oak");
   });
 });
 

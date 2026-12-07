@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 /** House rules per booking site. Same rules, said the way each site allows them. */
 export function HouseRules() {
-  const petsNote = (site as unknown as { petsNote?: string }).petsNote;
+  if (site.modules.houseRulesPerChannel === false) return null;
   return (
     <section>
       <h2>House rules by booking site</h2>
@@ -15,7 +15,7 @@ export function HouseRules() {
           </div>
         ))}
       </dl>
-      {petsNote ? <p>{petsNote}</p> : null}
+      {site.petsNote ? <p>{site.petsNote}</p> : null}
     </section>
   );
 }

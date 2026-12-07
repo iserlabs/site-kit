@@ -1,5 +1,4 @@
 {
-  "presetName": "community",
   "sections": {
     "story": {
       "title": "The community",
@@ -17,7 +16,7 @@
           "name": "pages",
           "label": "Pages you want",
           "type": "checkbox-group",
-          "options": ["Home", "About", "Calendar", "Teachings or writing", "Recordings", "Newcomers", "Contact", "Support or donate"]
+          "options": ["home", "about", "calendar", "teachings-or-writing", "recordings", "newcomers", "contact", "support-or-donate"]
         }
       ]
     },

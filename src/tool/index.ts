@@ -5,20 +5,25 @@
  * an unguessable link closed to every crawler.
  */
 
-export const TOOL_TZ = "America/New_York";
-export const PHONE_WIDTH = 390;
+import { looksLikeCode } from "../codes";
+import type { SiteSettings } from "../settings";
 
-/** "as of 6:15 AM ET, Sun Dec 6": 12-hour clock, Eastern time, always shown on the page. */
-export function asOf(when: Date, tz: string = TOOL_TZ): string {
-  const time = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit", hour12: true }).format(when);
-  const day = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", month: "short", day: "numeric" }).format(when);
-  const zone = tz === TOOL_TZ ? "ET" : tz;
-  return `as of ${time} ${zone}, ${day.replace(",", "")}`;
+/** The phone width a tool must fit, from its settings (modules.phoneWidth). */
+export const phoneWidth = (site: SiteSettings) => site.modules.phoneWidth as number;
+
+/** "as of 6:15 AM ET, Sun Dec 6": 12-hour clock in the site's time zone (settings.timeZone), always shown on the page. */
+export function asOf(when: Date, timeZone: string): string {
+  const time = new Intl.DateTimeFormat("en-US", { timeZone, hour: "numeric", minute: "2-digit", hour12: true }).format(when);
+  const zone = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "shortGeneric" })
+    .formatToParts(when)
+    .find((p) => p.type === "timeZoneName");
+  const day = new Intl.DateTimeFormat("en-US", { timeZone, weekday: "short", month: "short", day: "numeric" }).format(when);
+  return `as of ${time} ${zone?.value}, ${day.replace(",", "")}`;
 }
 
 /** The as-of line as HTML, machine-readable for the checker (data-as-of holds the ISO time). */
-export function asOfHtml(when: Date, tz: string = TOOL_TZ): string {
-  return `<p class="sk-as-of" data-as-of="${when.toISOString()}">${asOf(when, tz)}</p>`;
+export function asOfHtml(when: Date, timeZone: string): string {
+  return `<p class="sk-as-of" data-as-of="${when.toISOString()}">${asOf(when, timeZone)}</p>`;
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -34,23 +39,15 @@ export function toolHead(title: string): string {
   ].join("\n");
 }
 
-/** The vercel.json every tool ships: static output, every path closed to crawlers. */
-export const TOOL_VERCEL = {
-  ignoreCommand: "bash scripts/ci/vercel-ignore.sh",
-  framework: null,
-  buildCommand: null,
-  installCommand: null,
-  outputDirectory: "public",
-  cleanUrls: true,
-  headers: [{ source: "/(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }],
-};
-
-/** Problems with a tool's vercel.json: it must close every path to crawlers. */
+/** Problems with a tool's vercel.json (the one in templates/tool): it must name its output folder and close every path to crawlers. */
 export function checkToolVercel(cfg: unknown): string[] {
-  const c = cfg as { headers?: { source?: string; headers?: { key?: string; value?: string }[] }[] } | null;
+  const c = cfg as { outputDirectory?: string; headers?: { source?: string; headers?: { key?: string; value?: string }[] }[] } | null;
+  const errs: string[] = [];
+  if (!c?.outputDirectory) errs.push("vercel.json must name the outputDirectory the build writes to");
   const all = c?.headers?.find((h) => h.source === "/(.*)");
   const tag = all?.headers?.find((h) => h.key?.toLowerCase() === "x-robots-tag");
-  return tag && /noindex/i.test(tag.value ?? "") ? [] : ['vercel.json must send "X-Robots-Tag: noindex" on every path ("/(.*)")'];
+  if (!(tag && /noindex/i.test(tag.value ?? ""))) errs.push('vercel.json must send "X-Robots-Tag: noindex" on every path ("/(.*)")');
+  return errs;
 }
 
 /**
@@ -71,10 +68,10 @@ export function checkToolPage(html: string): string[] {
  * phone, but a page may wrap them its own way (Usage Lens does, and fits 390). Only a browser at 390 wide
  * decides; phoneFits() is what that browser check runs.
  */
-export function phoneHints(html: string): string[] {
+export function phoneHints(html: string, width: number): string[] {
   const hints: string[] = [];
   for (const m of html.matchAll(/(?<![-\w])(min-width|width)\s*:\s*(\d+)px/gi)) {
-    if (Number(m[2]) > PHONE_WIDTH) hints.push(`fixed ${m[1]} of ${m[2]}px is wider than a ${PHONE_WIDTH}px phone`);
+    if (Number(m[2]) > width) hints.push(`fixed ${m[1]} of ${m[2]}px is wider than a ${width}px phone`);
   }
   const tables = (html.match(/<table\b/gi) ?? []).length;
   const scrolling = (html.match(/class=["'][^"']*\bsk-scroll\b[^"']*["'][^>]*>\s*<table\b/gi) ?? []).length;
@@ -83,11 +80,11 @@ export function phoneHints(html: string): string[] {
 }
 
 /** The browser check at 390 wide: the page's own width must equal the screen's. Pass it what the page reports. */
-export function phoneFits(measured: { innerWidth: number; scrollWidth: number }): string[] {
+export function phoneFits(measured: { innerWidth: number; scrollWidth: number }, width: number): string[] {
   const { innerWidth, scrollWidth } = measured;
-  if (innerWidth > PHONE_WIDTH)
-    return [`the page lays out ${innerWidth}px wide on a ${PHONE_WIDTH}px phone (something forces it wider, so the phone shrinks it)`];
-  if (scrollWidth > innerWidth) return [`the page scrolls sideways on a ${PHONE_WIDTH}px phone (${scrollWidth}px of content)`];
+  if (innerWidth > width)
+    return [`the page lays out ${innerWidth}px wide on a ${width}px phone (something forces it wider, so the phone shrinks it)`];
+  if (scrollWidth > innerWidth) return [`the page scrolls sideways on a ${width}px phone (${scrollWidth}px of content)`];
   return [];
 }
 
@@ -100,7 +97,7 @@ export function checkToolJob(job: ToolJob): string[] {
   if (!job.onCalendar?.trim()) errs.push("job onCalendar is required (systemd calendar, Eastern time)");
   if (!Array.isArray(job.command) || !job.command.length) errs.push("job command is required");
   for (const k of Object.keys(job.env ?? {}))
-    if (/(token|secret|key|password)/i.test(k)) errs.push(`job env ${k} looks like a secret; secrets live on the box, never in the repo`);
+    if (looksLikeCode(k)) errs.push(`job env ${k} looks like a secret; secrets live on the box, never in the repo`);
   return errs;
 }
 

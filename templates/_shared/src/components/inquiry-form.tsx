@@ -8,8 +8,8 @@ type State =
   | { kind: "done"; text: string }
   | { kind: "error"; text: string };
 
-/** Posts to /api/inquiry. Asks what the work would cost and what it would pay off, then tells the visitor the truth about what happened. */
-export function InquiryForm() {
+/** Posts to /api/inquiry. Asks what the work would cost and what it would pay off (when the settings say so), then tells the visitor the truth about what happened. */
+export function InquiryForm({ askCostAndPayoff }: { askCostAndPayoff: boolean }) {
   const [state, setState] = useState<State>({ kind: "idle" });
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -45,14 +45,18 @@ export function InquiryForm() {
         Message
         <textarea name="message" rows={5} />
       </label>
-      <label>
-        What would this cost you?
-        <textarea name="cost" rows={3} />
-      </label>
-      <label>
-        What would it pay off for you?
-        <textarea name="payoff" rows={3} />
-      </label>
+      {askCostAndPayoff ? (
+        <>
+          <label>
+            What would this cost you?
+            <textarea name="cost" rows={3} />
+          </label>
+          <label>
+            What would it pay off for you?
+            <textarea name="payoff" rows={3} />
+          </label>
+        </>
+      ) : null}
       <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="trap" />
       <button type="submit" className="button" disabled={state.kind === "sending"}>
         {state.kind === "sending" ? "Sending" : "Send"}

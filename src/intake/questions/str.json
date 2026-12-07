@@ -1,5 +1,4 @@
 {
-  "presetName": "str",
   "_about": "STR sites read home facts from Guesty, so this asks only what Guesty cannot answer (Jake 12/6: Claude asks only what is missing).",
   "order": ["story", "homes", "booking", "goals", "brandviz", "assets", "logistics"],
   "sections": {

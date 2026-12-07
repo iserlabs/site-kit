@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BookButton } from "@/components/book-button";
 import { HouseRules } from "@/components/house-rules";
-import { homes, shownFacts } from "@/lib/homes";
+import { bookAction, homes, shownFacts } from "@/lib/homes";
 
 export const dynamicParams = false;
 
@@ -23,10 +23,13 @@ export default async function HomePage({ params }: Props) {
   const home = homes().find((h) => h.slug === slug);
   if (!home) notFound();
   const facts = shownFacts(home);
+  const action = bookAction(home);
   return (
     <div className="page">
       <h1>{home.name}</h1>
-      <BookButton home={home} />
+      <Link className="button" href={action.href}>
+        {action.label}
+      </Link>
       {facts.length ? (
         <dl className="facts">
           {facts.map((f) => (

@@ -15,28 +15,49 @@
  *   tool-check [dir] [--origin <url>] an internal tool: noindex everywhere, "as of" line, phone width, its JindoBox job
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
-import { register } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 import { answersToSettings } from "./answers.mjs";
-import { MANAGED, normalize } from "./lib.mjs";
+import { fill, isBinary, slug } from "./fill.mjs";
+import { managedFiles } from "./managed.mjs";
+import { normalize } from "./prove-mask.mjs";
+import "./register.mjs";
 
-register("./hooks.mjs", import.meta.url);
 const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const { checkSettings, defineSite } = await import("../src/settings/index.ts");
-const { checkFacts } = await import("../src/str/index.ts");
-const tool = await import("../src/tool/index.ts");
+// The kit's TypeScript is loaded only by the commands that read it.
+const settingsModule = () => import("../src/settings/index.ts");
+const strModule = () => import("../src/str/index.ts");
+const toolModule = () => import("../src/tool/index.ts");
 
-const argv = process.argv.slice(2);
-const cmd = argv[0];
-const flag = (name, dflt) => {
-  const i = argv.indexOf(`--${name}`);
-  return i === -1 ? dflt : (argv[i + 1] ?? true);
-};
-const has = (name) => argv.includes(`--${name}`);
-const positional = (n) => argv.filter((a, i) => !a.startsWith("--") && !argv[i - 1]?.startsWith("--"))[n];
+let parsed;
+try {
+  parsed = parseArgs({
+    args: process.argv.slice(2),
+    allowPositionals: true,
+    options: {
+      write: { type: "boolean" },
+      out: { type: "string" },
+      answers: { type: "string" },
+      profile: { type: "string" },
+      name: { type: "string" },
+      url: { type: "string" },
+      before: { type: "string" },
+      after: { type: "string" },
+      routes: { type: "string" },
+      slugs: { type: "string" },
+      origin: { type: "string" },
+    },
+  });
+} catch (e) {
+  console.error(`site-kit: ${e.message}`);
+  process.exit(1);
+}
+const [cmd, ...rest] = parsed.positionals;
+const flags = parsed.values;
 const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 const kitVersion = readJson(join(KIT, "package.json")).version;
+const profiles = readJson(join(KIT, "src/settings/profiles.json"));
 let failed = false;
 const say = (s) => console.log(s);
 const bad = (s) => {
@@ -44,10 +65,14 @@ const bad = (s) => {
   console.log(`FAIL ${s}`);
 };
 
+function noteMissingPages(labels) {
+  for (const label of labels) say(`note  no starter page for ${label}: build it on the board`);
+}
+
 function filesCmd(dir, write) {
   const settings = existsSync(join(dir, "sitekit.json")) ? readJson(join(dir, "sitekit.json")) : {};
   const kept = new Set(settings.keepOwnFiles ?? []);
-  for (const m of MANAGED) {
+  for (const m of managedFiles(KIT, profiles.profiles[settings.profile]?.unmanaged)) {
     const want = readFileSync(join(KIT, m.kit), "utf8");
     const path = join(dir, m.site);
     const have = existsSync(path) ? readFileSync(path, "utf8") : null;
@@ -61,7 +86,8 @@ function filesCmd(dir, write) {
   }
 }
 
-function checkCmd(dir) {
+async function checkCmd(dir) {
+  const { checkSettings, defineSite, pagesWithoutRoute } = await settingsModule();
   const p = join(dir, "sitekit.json");
   if (!existsSync(p)) return bad(`no sitekit.json in ${dir}`);
   const raw = readJson(p);
@@ -69,75 +95,79 @@ function checkCmd(dir) {
   if (errs.length) for (const e of errs) bad(`settings: ${e}`);
   else {
     const s = defineSite(raw);
-    say(`ok    settings: ${s.name}, profile ${s.profile}, kit ${s.kit}, updates ${s.kitUpdates}`);
-  }
-  filesCmd(dir, false);
-  if (raw.profile === "str" && raw.facts?.file) {
-    const fp = join(dir, raw.facts.file);
-    if (!existsSync(fp)) bad(`facts file ${raw.facts.file} missing`);
-    else {
-      const ferrs = checkFacts(readJson(fp));
-      if (ferrs.length) for (const e of ferrs) bad(`facts: ${e}`);
-      else say(`ok    facts: ${raw.facts.file}`);
+    say(`ok    settings: ${s.name}, profile ${s.profile}, kit ${s.kit}`);
+    noteMissingPages(pagesWithoutRoute(s.profile, raw.pages ?? []));
+    if (s.facts) {
+      const { checkFacts } = await strModule();
+      const fp = join(dir, s.facts.file);
+      if (!existsSync(fp)) bad(`facts file ${s.facts.file} missing`);
+      else {
+        const ferrs = checkFacts(readJson(fp));
+        if (ferrs.length) for (const e of ferrs) bad(`facts: ${e}`);
+        else say(`ok    facts: ${s.facts.file}`);
+      }
     }
   }
+  filesCmd(dir, false);
 }
 
-function writeSettings(dir, settings) {
-  // A new site stays closed to every crawler until its launch switch is set (SITE_INDEXABLE=1).
-  // An internal tool is closed for good (vercel.json header + page tag), so it gets no launch switch.
-  const s =
-    settings.profile === "tool"
-      ? { kit: kitVersion, ...settings }
-      : { kit: kitVersion, ...settings, seo: { indexableEnv: "SITE_INDEXABLE", ...settings.seo } };
-  if (s.profile === "str") s.facts = { source: "guesty", refresh: "on-request", file: "src/content/facts.json", ...s.facts };
-  const errs = checkSettings(s);
+/** The one writer of sitekit.json, for `new` and `answers`: kit version, what the owner gave, the profile's starter settings. */
+async function siteFile(given) {
+  const { checkSettings, newSiteSettings } = await settingsModule();
+  const file = newSiteSettings(given);
+  const errs = checkSettings(file);
   if (errs.length) throw new Error(errs.join("; "));
-  writeFileSync(join(dir, "sitekit.json"), `${JSON.stringify(s, null, 2)}\n`);
+  return `${JSON.stringify(file, null, 2)}\n`;
 }
 
-const TEXT = /\.(tsx?|mjs|js|json|css|md|txt|ya?ml|sh)$/;
-function newCmd(dir) {
+async function newCmd(dir) {
   let settings;
   let missing = [];
-  if (flag("answers")) ({ settings, missing } = answersToSettings(readJson(flag("answers"))));
-  else settings = { profile: flag("profile"), name: flag("name"), url: flag("url") };
-  const tpl = join(KIT, "templates", settings.profile ?? "");
-  if (!settings.profile || !existsSync(tpl)) return bad(`no template for profile "${settings.profile}"`);
+  if (flags.answers) ({ settings, missing } = answersToSettings(readJson(flags.answers)));
+  else {
+    settings = { profile: flags.profile, name: flags.name, url: flags.url };
+    const lacking = ["profile", "name", "url"].filter((k) => !flags[k]);
+    if (lacking.length) return bad(`new needs --${lacking.join(", --")} (or --answers <file>)`);
+  }
+  const profile = profiles.profiles[settings.profile];
+  if (!profile) return bad(`no profile "${settings.profile}" (one of ${Object.keys(profiles.profiles).join(", ")})`);
   if (missing.length) return bad(`answers are missing: ${missing.join(", ")} (ask only for these)`);
   if (existsSync(dir) && readdirSync(dir).length) return bad(`${dir} is not empty`);
-  // Pieces every profile shares live in templates/_shared; the profile's own files go over them.
-  // An internal tool is a static page, so it takes none of the website pieces.
-  if (settings.profile !== "tool" && existsSync(join(KIT, "templates", "_shared")))
-    cpSync(join(KIT, "templates", "_shared"), dir, { recursive: true });
-  cpSync(tpl, dir, { recursive: true });
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-  const slug = new URL(settings.url).hostname
-    .replace(/^www\./, "")
-    .replace(/\.vercel\.app$/, "")
-    .replace(/\./g, "-");
-  const fill = (s) =>
-    s
-      .replaceAll("__SITE_NAME__", settings.name)
-      .replaceAll("__SITE_URL__", settings.url)
-      .replaceAll("__SITE_SLUG__", slug)
-      .replaceAll("__KIT_VERSION__", kitVersion)
-      .replaceAll("__TODAY__", today);
+  let file;
+  try {
+    file = await siteFile(settings);
+  } catch (e) {
+    return bad(`settings: ${e.message}`);
+  }
+  const { defineSite } = await settingsModule();
+  const timeZone = defineSite(JSON.parse(file)).timeZone;
+  // The profile's layers go over each other in order: pieces every website shares first, then the profile's own files.
+  for (const layer of profile.layers) cpSync(join(KIT, "templates", layer), dir, { recursive: true });
+  const values = {
+    __SITE_NAME__: settings.name,
+    __SITE_URL__: settings.url,
+    __SITE_SLUG__: slug(new URL(settings.url).hostname.replace(/^www\./, "").replace(/\.vercel\.app$/, "")),
+    __KIT_VERSION__: kitVersion,
+    __TODAY__: new Date().toLocaleDateString("en-CA", { timeZone }),
+    __TIME_ZONE__: timeZone,
+  };
   const walk = (d) => {
     for (const f of readdirSync(d)) {
-      const p = join(d, f);
+      let p = join(d, f);
       // npm leaves .gitignore and .npmrc out of a package, so the templates carry them as _gitignore and _npmrc.
       if (f === "_gitignore" || f === "_npmrc") {
-        renameSync(p, join(d, f.replace("_", ".")));
-        continue;
+        p = join(d, f.replace("_", "."));
+        renameSync(join(d, f), p);
       }
       if (statSync(p).isDirectory()) walk(p);
-      else if (TEXT.test(f)) writeFileSync(p, fill(readFileSync(p, "utf8")));
+      else if (!isBinary(p)) writeFileSync(p, fill(readFileSync(p, "utf8"), values));
     }
   };
   walk(dir);
-  writeSettings(dir, settings);
+  writeFileSync(join(dir, "sitekit.json"), file);
   filesCmd(dir, true);
+  const { pagesWithoutRoute } = await settingsModule();
+  noteMissingPages(pagesWithoutRoute(settings.profile, settings.pages ?? []));
   say(`new   ${settings.name} (${settings.profile}) in ${dir}`);
 }
 
@@ -155,11 +185,13 @@ const GUESTY_FACTS = {
   amenities: (l) => l.amenities,
   minNights: (l) => l.terms?.minNights,
 };
-function factsCmd(src, out) {
+async function factsCmd(src, out) {
+  const { checkFacts } = await strModule();
   const raw = readJson(src);
   const listings = Array.isArray(raw) ? raw : (raw.results ?? [raw]);
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-  const slugs = flag("slugs") ? String(flag("slugs")).split(",") : [];
+  const here = existsSync("sitekit.json") ? readJson("sitekit.json") : {};
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: here.timeZone ?? profiles.shared.timeZone });
+  const slugs = flags.slugs ? flags.slugs.split(",") : [];
   const homes = listings.map((l, i) => {
     const facts = {};
     for (const [k, get] of Object.entries(GUESTY_FACTS)) {
@@ -169,12 +201,7 @@ function factsCmd(src, out) {
     }
     const name = l.title ?? l.nickname ?? `home ${i + 1}`;
     return {
-      slug:
-        slugs[i] ??
-        name
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, ""),
+      slug: slugs[i] ?? slug(name),
       name,
       guestyId: l._id,
       facts,
@@ -193,7 +220,7 @@ async function get(origin, path) {
 }
 
 async function proveCmd(before, after) {
-  let routes = flag("routes") ? String(flag("routes")).split(",") : null;
+  let routes = flags.routes ? flags.routes.split(",") : null;
   if (!routes) {
     const sm = await (await fetch(`${before}/sitemap.xml`)).text();
     routes = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
@@ -220,8 +247,8 @@ async function leaksCmd(origin) {
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
-  const routes = String(flag("routes", "/")).split(",");
-  if (!secrets.length) return say("leaks no secrets declared (set SITE_KIT_SECRETS); nothing checked");
+  const routes = (flags.routes ?? "/").split(",");
+  if (!secrets.length) return bad("no secrets declared (set SITE_KIT_SECRETS to a comma-separated list), so nothing was checked");
   for (const r of routes) {
     const html = await (await fetch(origin + r)).text();
     for (const s of secrets) if (html.includes(s)) bad(`a declared secret appears on ${r}`);
@@ -230,18 +257,29 @@ async function leaksCmd(origin) {
 }
 
 async function toolCheckCmd(dir) {
+  const tool = await toolModule();
+  const sp = join(dir, "sitekit.json");
+  if (!existsSync(sp)) return bad(`no sitekit.json in ${dir}`);
+  const site = (await settingsModule()).defineSite(readJson(sp));
+  const width = tool.phoneWidth(site);
   const vp = join(dir, "vercel.json");
+  let out = null;
   if (!existsSync(vp)) bad("vercel.json missing");
-  else for (const e of tool.checkToolVercel(readJson(vp))) bad(e);
-  const out = join(dir, existsSync(vp) ? (readJson(vp).outputDirectory ?? "public") : "public");
-  const pages = existsSync(out) ? readdirSync(out, { recursive: true }).filter((f) => String(f).endsWith(".html")) : [];
-  if (!pages.length) bad(`no built page in ${out} (run the build first)`);
-  for (const f of pages) {
-    const html = readFileSync(join(out, String(f)), "utf8");
-    const errs = tool.checkToolPage(html);
-    if (errs.length) for (const e of errs) bad(`${f}: ${e}`);
-    else say(`ok    ${f}`);
-    for (const h of tool.phoneHints(html)) say(`hint  ${f}: ${h} (a browser at 390 wide decides)`);
+  else {
+    const vercel = readJson(vp);
+    for (const e of tool.checkToolVercel(vercel)) bad(e);
+    if (vercel.outputDirectory) out = join(dir, vercel.outputDirectory);
+  }
+  if (out) {
+    const pages = existsSync(out) ? readdirSync(out, { recursive: true }).filter((f) => String(f).endsWith(".html")) : [];
+    if (!pages.length) bad(`no built page in ${out} (run the build first)`);
+    for (const f of pages) {
+      const html = readFileSync(join(out, String(f)), "utf8");
+      const errs = tool.checkToolPage(html);
+      if (errs.length) for (const e of errs) bad(`${f}: ${e}`);
+      else say(`ok    ${f}`);
+      for (const h of tool.phoneHints(html, width)) say(`hint  ${f}: ${h} (a browser at ${width} wide decides)`);
+    }
   }
   const jp = join(dir, "job.json");
   if (!existsSync(jp)) bad("job.json missing (the JindoBox schedule)");
@@ -251,8 +289,8 @@ async function toolCheckCmd(dir) {
     if (errs.length) for (const e of errs) bad(e);
     else say(`ok    job: ${tool.installLine(job)}`);
   }
-  const origin = flag("origin");
-  if (typeof origin === "string") {
+  const origin = flags.origin;
+  if (origin) {
     const r = await fetch(origin, { redirect: "follow" });
     const header = r.headers.get("x-robots-tag") ?? "";
     if (!/noindex/i.test(header)) bad(`live ${origin} sends no X-Robots-Tag noindex header`);
@@ -260,40 +298,53 @@ async function toolCheckCmd(dir) {
     const errs = tool.checkToolPage(html);
     if (errs.length) for (const e of errs) bad(`live ${origin}: ${e}`);
     else say(`ok    live ${origin} (status ${r.status}, X-Robots-Tag "${header}")`);
-    for (const h of tool.phoneHints(html)) say(`hint  live ${origin}: ${h} (a browser at 390 wide decides)`);
+    for (const h of tool.phoneHints(html, width)) say(`hint  live ${origin}: ${h} (a browser at ${width} wide decides)`);
   }
 }
 
-const dir = resolve(positional(1) ?? ".");
+const arg = rest[0];
+const dir = () => resolve(arg ?? ".");
+const need = (what) => {
+  if (!arg) bad(`${cmd} needs ${what}`);
+  return arg;
+};
 switch (cmd) {
   case "check":
-    checkCmd(dir);
+    await checkCmd(dir());
     break;
   case "files":
-    filesCmd(dir, has("write"));
+    filesCmd(dir(), flags.write === true);
     break;
   case "answers": {
-    const { settings, missing } = answersToSettings(readJson(positional(1)));
-    const out = flag("out");
-    if (out) writeFileSync(out, `${JSON.stringify({ kit: kitVersion, ...settings }, null, 2)}\n`);
-    else say(JSON.stringify(settings, null, 2));
+    if (!need("an answers file")) break;
+    const { settings, missing } = answersToSettings(readJson(arg));
+    try {
+      const file = await siteFile(settings);
+      if (flags.out) writeFileSync(flags.out, file);
+      else say(file.trimEnd());
+    } catch (e) {
+      bad(`settings: ${e.message}`);
+    }
     if (missing.length) bad(`missing: ${missing.join(", ")}`);
     break;
   }
   case "new":
-    newCmd(dir);
+    if (need("a folder to make the site in")) await newCmd(dir());
     break;
   case "facts":
-    factsCmd(positional(1), flag("out"));
+    if (!need("a Guesty listings file")) break;
+    if (!flags.out) bad("facts needs --out <facts.json>");
+    else await factsCmd(arg, flags.out);
     break;
   case "prove":
-    await proveCmd(flag("before"), flag("after"));
+    if (!flags.before || !flags.after) bad("prove needs --before <origin> and --after <origin>");
+    else await proveCmd(flags.before, flags.after);
     break;
   case "tool-check":
-    await toolCheckCmd(dir);
+    await toolCheckCmd(dir());
     break;
   case "leaks":
-    await leaksCmd(positional(1));
+    if (need("the site's address")) await leaksCmd(arg);
     break;
   default:
     say(readFileSync(fileURLToPath(import.meta.url), "utf8").split("*/")[0]);

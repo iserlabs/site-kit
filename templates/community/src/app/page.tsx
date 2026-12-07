@@ -1,9 +1,9 @@
+import { pageRoutes } from "@iserlabs/site-kit/settings";
 import { Hero } from "@/components/hero";
-import { pageRoutes } from "@/lib/pages";
 import { site, summary } from "@/lib/site";
 
 export default function Home() {
-  const contact = pageRoutes().find((r) => r.path === "/contact");
+  const contact = pageRoutes(site).find((r) => r.path === "/contact");
   return (
     <Hero
       title={site.name}

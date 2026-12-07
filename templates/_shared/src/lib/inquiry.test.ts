@@ -22,7 +22,7 @@ describe("inquiry route (dry run: nothing is sent)", () => {
     const sent: InquiryMail[] = [];
     const handler = createInquiryHandler({
       ...inquiryOptions(),
-      env: {},
+      env: { LEAD_TO_EMAIL: "leads@example.com" },
       send: async (m) => {
         sent.push(m);
         return true;
@@ -35,7 +35,7 @@ describe("inquiry route (dry run: nothing is sent)", () => {
   });
 
   it("tells the truth when no mail key is set: it did not send", async () => {
-    const handler = createInquiryHandler({ ...inquiryOptions(), env: {} });
+    const handler = createInquiryHandler({ ...inquiryOptions(), env: { LEAD_TO_EMAIL: "leads@example.com" } });
     expect((await handler(lead())).status).toBe(502);
   });
 

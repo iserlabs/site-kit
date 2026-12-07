@@ -50,4 +50,33 @@ describe("inquiry route (dry run: nothing goes on the wire)", () => {
     expect(res.status).toBe(502);
     expect((await res.json()).error).toContain("hello@x.com");
   });
+  it("with no address anywhere: a plain error, nothing is mailed", async () => {
+    const sent: InquiryMail[] = [];
+    const handler = createInquiryHandler({
+      from: "X <noreply@x.com>",
+      env: {},
+      send: async (m) => {
+        sent.push(m);
+        return true;
+      },
+    });
+    const res = await handler(req({ name: "a", email: "a@b.co" }));
+    expect(res.status).toBe(503);
+    expect((await res.json()).error).toContain("not set up");
+    expect(sent).toHaveLength(0);
+  });
+  it("the site's own address wins over LEAD_TO_EMAIL", async () => {
+    const sent: InquiryMail[] = [];
+    const handler = createInquiryHandler({
+      from: "X <noreply@x.com>",
+      to: "site@x.com",
+      env: { LEAD_TO_EMAIL: "host@x.com" },
+      send: async (m) => {
+        sent.push(m);
+        return true;
+      },
+    });
+    await handler(req({ name: "a", email: "a@b.co" }));
+    expect(sent[0]?.to).toBe("site@x.com");
+  });
 });
