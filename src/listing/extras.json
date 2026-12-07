@@ -456,6 +456,31 @@
       ],
       "notes": [],
       "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 18,
+      "id": "seller-report",
+      "row": "A weekly seller report",
+      "kind": "package-row",
+      "includedIn": [
+        "Estate"
+      ],
+      "switch": "extras.seller-report",
+      "fullExample": "/listings/extras/seller-report/",
+      "rules": [
+        "Example uses the real 9 Voorhis counts only with Adam's OK (asked in Monday's text with the other holds); until then the layout with every number blank, marked \"awaiting the agent's OK\"; never made-up figures.",
+        "Measures: site visits, showing requests, source of each (sign, table card, brochure, search, direct, social), brochure downloads; this week, last week, since launch; all from the built-in counter.",
+        "Goes to the agent every Monday as a clean email and PDF in their name, one tap to forward; the agent stays the messenger.",
+        "One plain line per number on what it counts plus the week-over-week change; no advice, no spin.",
+        "First report the Monday after 7 full live days, 8 AM, then weekly until closing or the forward.",
+        "One page in the listing's look: cover photo, 4 to 6 numbers each with a small week-by-week line, the agent's name.",
+        "Counts only, never a buyer's or agent's name.",
+        "Quiet weeks are sent with the honest numbers.",
+        "Built with sending switched off; Jake approves the email wording once, it goes into his outward rules, then it runs for every listing that bought it.",
+        "Full example: the 9 Voorhis report page (real numbers once Adam OKs) plus the PDF, Example tag."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
     }
   ]
 }

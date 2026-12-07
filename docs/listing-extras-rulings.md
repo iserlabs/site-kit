@@ -255,3 +255,17 @@ as it scrolls in (land, shoreline, buildings, features); finished still under re
 part serves commercial buildings: points are suites with size and status from the broker's rent roll.
 8) Full example: 9voorhispoint.com at "Tap to explore from above", the dock plan above it. 9) The $500
 extra is the identical part. 10) The agent approves every label and photo in the one round.
+
+### 18. A weekly seller report (12/7)
+1) Example uses the real 9 Voorhis counts only with Adam's OK (asked in Monday's text with the other
+holds); until then the layout with every number blank, marked "awaiting the agent's OK"; never made-up
+figures. 2) Measures: site visits, showing requests, source of each (sign, table card, brochure,
+search, direct, social), brochure downloads; this week, last week, since launch; all from the built-in
+counter. 3) Goes to the agent every Monday as a clean email and PDF in their name, one tap to forward;
+the agent stays the messenger. 4) One plain line per number on what it counts plus the week-over-week
+change; no advice, no spin. 5) First report the Monday after 7 full live days, 8 AM, then weekly until
+closing or the forward. 6) One page in the listing's look: cover photo, 4 to 6 numbers each with a
+small week-by-week line, the agent's name. 7) Counts only, never a buyer's or agent's name. 8) Quiet
+weeks are sent with the honest numbers. 9) Built with sending switched off; Jake approves the email
+wording once, it goes into his outward rules, then it runs for every listing that bought it.
+10) Full example: the 9 Voorhis report page (real numbers once Adam OKs) plus the PDF, Example tag.

@@ -471,6 +471,7 @@
     "agent-email": false,
     "launch-checklist": false,
     "design-board": false,
-    "site-plan": false
+    "site-plan": false,
+    "seller-report": false
   }
 }
