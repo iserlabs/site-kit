@@ -1,0 +1,307 @@
+{
+  "_about": "Every package row and extra of the listing launch service, with Jake's rulings. Generated from docs/listing-extras-rulings.md by tools/extras_from_rulings.py; edit the rulings file, never this one.",
+  "popup": [
+    "Holds: the example large at the top (sharp at 2x), one plain line, which packages include it or its",
+    "\"Ask about this\": closes the pop-up, scrolls to the request form, puts \"Question about: <item>\" in",
+    "Films: play muted on open, loop, sound button and pause; a still under reduced motion.",
+    "Phone: full-screen sheet, close top right, swipe down closes, page behind locked."
+  ],
+  "items": [
+    {
+      "n": 1,
+      "id": "three-looks",
+      "row": "Three looks to choose from and one round of changes",
+      "kind": "package-row",
+      "includedIn": [
+        "Essentials",
+        "Signature",
+        "Estate"
+      ],
+      "switch": "extras.three-looks",
+      "fullExample": "/listings/extras/three-looks/",
+      "rules": [
+        "Example: 109 W Park's real options board, trimmed to three looks.",
+        "Pop-up picture: three phones side by side (swipe on phone), labeled A, B, C.",
+        "Exactly three looks, always.",
+        "Looks differ in the first screen after the film and the room order; same photos, words, facts, type.",
+        "One private link, hidden from search, tabs, works on a phone.",
+        "The agent may forward it to the seller (it never names Jake or the price); the agent replies with the pick.",
+        "One round = every change in one message; anything after is a second round ($250 extra).",
+        "Changes in by 2 PM weekday go live same day, later by noon next weekday.",
+        "Mixing two looks is allowed and counts as the one round.",
+        "\"See the full example\" opens the real 109 W Park board live, three tabs, Example tag."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 2,
+      "id": "site",
+      "row": "The site on its own address",
+      "kind": "package-row",
+      "includedIn": [
+        "Essentials",
+        "Signature",
+        "Estate"
+      ],
+      "switch": "extras.site",
+      "fullExample": "/listings/extras/site/",
+      "rules": [
+        "Pop-up: a 10-second silent phone scroll recording of 9voorhispoint.com.",
+        "Full example: the live 9voorhispoint.com, new tab.",
+        "Jake registers the address (inside the package), kept through closing plus 30 days, transferred free to the agent on request.",
+        "Name: number + street .com; town added if taken; proposed in the first reply, agent may change it before the build.",
+        "Agent shown: name, photo, phone, email, brokerage logo, Fair Housing line.",
+        "Every delivered photo, best first, full-screen viewer.",
+        "List price shown by default; \"Price on request\" free on ask.",
+        "After hosting ends the address forwards to the agent's own site until the registration lapses.",
+        "Fixed core (film, photos + viewer, facts, map + distances, showing form, agent) plus 3 to 8 feature chapters.",
+        "Jake writes headings and lines from sourced facts; the agent's own description used verbatim where asked; agent approves in the one round."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 3,
+      "id": "film",
+      "row": "The opening film",
+      "kind": "package-row",
+      "includedIn": [
+        "Essentials",
+        "Signature",
+        "Estate"
+      ],
+      "switch": "extras.film",
+      "fullExample": "/listings/extras/film/",
+      "rules": [
+        "Full example: /listings/extras/film, laptop and phone cuts side by side plus the reduced-motion still.",
+        "About 30 seconds (25 to 35), looping.",
+        "Photographer's files only (stills with slow moves plus any video or drone clips they shot); no AI motion.",
+        "Silent on the site; the downloadable copy carries a licensed track.",
+        "No words, logo or address in the film (MLS-safe as is).",
+        "Its own vertical phone cut, each shot reframed by hand.",
+        "Wide and tall MP4 on the agent's private kit page.",
+        "In the one round the agent may swap and reorder shots; pacing and moves stay Jake's.",
+        "Opens on the best exterior at dusk if one exists.",
+        "Thin files (<20 photos, no video): say up front the film runs 15 to 20 seconds; offer drone or reshoot; never pad with repeats."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 4,
+      "id": "showing-form",
+      "row": "The showing request form",
+      "kind": "package-row",
+      "includedIn": [
+        "Essentials",
+        "Signature",
+        "Estate"
+      ],
+      "switch": "extras.showing-form",
+      "fullExample": "/listings/extras/showing-form/",
+      "rules": [
+        "Pop-up: three panes: the form on a phone, the agent's email, the buyer's copy.",
+        "Full example: a working demo form that shows on screen the two emails it would send; nothing leaves the page.",
+        "Fields as 9 Voorhis: name, email, phone, working with an agent yes/no; QR source recorded silently.",
+        "Branded email to the agent with tap-to-call; buyer copy names the agent.",
+        "After Send: agent's name, photo, phone and the reply window the agent states at intake.",
+        "Form stays closed until the agent sends one test and confirms it arrived.",
+        "Hidden trap field only, no challenge.",
+        "Each email says where it came from (sign, table card, brochure, site).",
+        "Agent plus one optional copy named at intake; Jake never receives buyer details.",
+        "Any stored copy deleted at hosting end plus 30 days; the privacy page says so."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 5,
+      "id": "search-setup",
+      "row": "Search setup",
+      "kind": "package-row",
+      "includedIn": [
+        "Essentials",
+        "Signature",
+        "Estate"
+      ],
+      "switch": "extras.search-setup",
+      "fullExample": "/listings/extras/search-setup/",
+      "rules": [
+        "Includes Google (registered, page list, price/address/photos in Google's format, \"For sale\" title) and a plain facts file for AI assistants, as 9 Voorhis.",
+        "Pop-up: the 9 Voorhis Google result card, labeled Example.",
+        "Says what is set up; never promises a rank or a date.",
+        "One message to the agent with a screenshot when Google first shows the site for its address.",
+        "Full example: the result beside the plain-word facts handed to Google and AI assistants.",
+        "Open to search from launch unless the agent asks to wait.",
+        "Says plainly it does not cover Zillow/Realtor.com: the MLS feeds those; put the site's address in the MLS tour/remarks where allowed.",
+        "After hosting: ask Google to drop the pages, or retitle \"Sold\" if the Sold page extra was bought.",
+        "Launch checklist and go-live message ask the agent to link the site from their own listing page and MLS remarks, with text to paste.",
+        "Title: \"<address>, <town>, <state> | For sale\" (or For lease); price in the description line."
+      ],
+      "notes": [
+        "Search Console not reachable 12/7: client secret file missing; live 9V search figures unread."
+      ],
+      "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 6,
+      "id": "qr-codes",
+      "row": "QR codes",
+      "kind": "package-row",
+      "includedIn": [
+        "Essentials",
+        "Signature",
+        "Estate"
+      ],
+      "switch": "extras.qr-codes",
+      "fullExample": "/listings/extras/qr-codes/",
+      "rules": [
+        "Pop-up: sign rider and table card with codes, a phone beside showing the site it opens.",
+        "Example codes open a demo page at /listings/extras/qr-codes naming the piece; never Adam's live counts.",
+        "One code per print piece, each counted.",
+        "Plain square, dark on light, >= 1 in, clear margin.",
+        "A scan lands on the site's top with the film.",
+        "Print-ready files of every code on the kit page plus one \"other\" code counted separately.",
+        "A short line under each code, Jake approves the wording in the copy round.",
+        "Codes point at the listing's own address and follow it (Sold page or the agent's site); no outside QR service.",
+        "Scan counts per piece live in the seller report extra; each showing email names its source in every package.",
+        "Full example: the real codes (pointed at the demo), each with what a scan records."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 7,
+      "id": "link-preview",
+      "row": "The link preview",
+      "kind": "package-row",
+      "includedIn": [
+        "Essentials",
+        "Signature",
+        "Estate"
+      ],
+      "switch": "extras.link-preview",
+      "fullExample": "/listings/extras/link-preview/",
+      "rules": [
+        "Pop-up: 9voorhispoint.com pasted in an iPhone text thread, card showing, labeled Example.",
+        "Full example: the preview in iMessage, WhatsApp, LinkedIn, email, then the three image choices (wide and square).",
+        "A real photo, no text on it, hand-cropped wide and square.",
+        "Three image choices arrive with the three looks; picked in the same reply.",
+        "Title \"<address> | For sale\"; line: price, beds, baths, one feature (price drops out under \"Price on request\").",
+        "Agent not named in the preview.",
+        "Checked in iMessage, WhatsApp, LinkedIn, Facebook checkers before go-live; the go-live message says so.",
+        "Follows the site after sale (Sold title or the forward); old texts keep the old card.",
+        "Wide and square files on the kit page.",
+        "One preview for the whole site."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 8,
+      "id": "hosting",
+      "row": "Hosting through closing and 30 days after",
+      "kind": "package-row",
+      "includedIn": [
+        "Essentials",
+        "Signature",
+        "Estate"
+      ],
+      "switch": "extras.hosting",
+      "fullExample": "/listings/extras/hosting/",
+      "rules": [
+        "Pop-up: a plain timeline (live, under contract, closing, +30 days, forward or Sold page).",
+        "No cap while actively listed; the flat fee covers it.",
+        "Withdrawn or expired: same rule, 30 days from the agent's notice, then the forward.",
+        "Free while hosted: price, status, open house dates, swapped photos, same weekday; new sections or redesign = another round ($250).",
+        "The agent sends the closing date; Jake confirms the forward date in writing.",
+        "One note 7 days before the forward, naming the Sold page ($150 a year); no follow-ups.",
+        "A free PDF capture of the site's pages at the end.",
+        "Rentals: lease signing plus 30 days, no cap while listed.",
+        "An automatic hourly check of each site; down = alert and fixed the same weekday; never a 100% uptime claim.",
+        "Full example: the timeline with each rule."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 9,
+      "id": "reels",
+      "row": "Three Reels",
+      "kind": "package-row",
+      "includedIn": [
+        "Signature",
+        "Estate"
+      ],
+      "switch": "extras.reels",
+      "fullExample": "/listings/extras/reels/",
+      "rules": [
+        "Pop-up: three phone frames, each Reel playing silently on open, titled; swipe on a phone.",
+        "15 to 20 seconds each.",
+        "The home's three best features, named in the first reply; the agent may swap one in the round.",
+        "One short title per Reel on screen, nothing else; address and agent in the post caption.",
+        "A drafted caption per Reel (sourced facts, site address, agent and brokerage, 5 hashtags), marked for the agent to edit and post as their own.",
+        "Delivered silent; the agent adds a sound in-app.",
+        "The agent posts from their own account; Jake never logs in (posting stays the quoted extra).",
+        "Full example: the three Reels with captions and cover frames.",
+        "1080 x 1920, title clear of app buttons, for Instagram, TikTok and YouTube Shorts.",
+        "Each Reel cut fresh from the photographer's files around its topic; never repeats the opening film; no AI motion."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 10,
+      "id": "carousel",
+      "row": "The carousel",
+      "kind": "package-row",
+      "includedIn": [
+        "Signature",
+        "Estate"
+      ],
+      "switch": "extras.carousel",
+      "fullExample": "/listings/extras/carousel/",
+      "rules": [
+        "Pop-up: the six slides in a swipeable Instagram-style phone frame with dot counter.",
+        "Real photos in a told order; only slide 1 carries the address in small type.",
+        "Six slides.",
+        "Tall 4:5 (1080 x 1350), each crop by hand.",
+        "Jake picks and orders; the agent may swap any in the round.",
+        "A drafted caption, same style as the Reels.",
+        "No end card; the caption carries the site and agent.",
+        "The same 4:5 files post to Facebook and LinkedIn; said on the kit page.",
+        "Full example: the six slides large, swipeable, caption beside.",
+        "Cropped and straightened only; color as delivered; nothing AI-altered."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 11,
+      "id": "brochure",
+      "row": "The 8-page brochure and its print-shop file",
+      "kind": "package-row",
+      "includedIn": [
+        "Signature",
+        "Estate"
+      ],
+      "switch": "extras.brochure",
+      "fullExample": "/listings/extras/brochure/",
+      "rules": [
+        "Pop-up: spreads you turn (one page at a time on a phone), page 8 left out.",
+        "11 x 8.5 in landscape.",
+        "Fixed outline: 1 cover, 2-3 story and key facts, 4-6 rooms and features, 7 floor or site plan if supplied else neighborhood, 8 agent and brokerage.",
+        "The agent's own printer; the kit page names the paper and finish; Jake never handles printing.",
+        "Three files: print-shop with bleed, trimmed, light screen PDF under 5 MB.",
+        "The listing site offers the screen PDF; downloads counted for the seller report.",
+        "Words reuse the site's approved headings and facts; one approval covers both.",
+        "Passes the print checks and the agent approves a proof inside the one round.",
+        "Photos straightened, hand-cropped, lifted for paper; color as delivered; nothing AI-altered.",
+        "Full example: pages 1-7, a note on page 8, the three files explained, the screen PDF downloadable, Example marked."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
+    }
+  ]
+}

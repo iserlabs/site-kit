@@ -1,0 +1,143 @@
+# Example pop-ups and the extras kit: decisions (2026-12-07)
+
+Jake, 12/7, on the live comparison table: "Someone should be able to click on each of these and show a
+pop-up that will clearly show an example, elegantly and at high resolution, of each of these various
+editions a la carte. That includes the extras priced down below. Sometimes people will have more
+questions. We want to offer it to them."
+
+## Rulings (12/7, never re-asked)
+- Where first: into v.2 on the board (every direction carries the pop-ups); live page unchanged until v.2.
+- No example yet: build every example for real, so we can refer to it ("the training ground or development
+  ground"). Ask Jake 10 questions per item, including items that already have examples.
+- It is part of the kit: "I do not want to reinvent the wheel every time."
+- Home of the examples: jakejjlee.com/listings/extras (hidden from search).
+- Kit shape: one switch per extra in the site kit's listing profile; the 9 Voorhis demo turns all on.
+- Marking: a small "Example made for this page" tag, top corner; hidden from search.
+- Order: the 19 package rows first, then the 22 extras group by group.
+
+## The pop-up (12/7, every item)
+- Holds: the example large at the top (sharp at 2x), one plain line, which packages include it or its
+  price, "See the full example" (/listings/extras/<item>/) and "Ask about this". Previous / Next arrows.
+- "Ask about this": closes the pop-up, scrolls to the request form, puts "Question about: <item>" in
+  Anything else, cursor there. Nothing new sends email.
+- Films: play muted on open, loop, sound button and pause; a still under reduced motion.
+- Phone: full-screen sheet, close top right, swipe down closes, page behind locked.
+
+## Per item (10 questions each)
+
+### 1. Three looks to choose from and one round of changes (12/7)
+1) Example: 109 W Park's real options board, trimmed to three looks. 2) Pop-up picture: three phones
+side by side (swipe on phone), labeled A, B, C. 3) Exactly three looks, always. 4) Looks differ in
+the first screen after the film and the room order; same photos, words, facts, type. 5) One private
+link, hidden from search, tabs, works on a phone. 6) The agent may forward it to the seller (it never
+names Jake or the price); the agent replies with the pick. 7) One round = every change in one message;
+anything after is a second round ($250 extra). 8) Changes in by 2 PM weekday go live same day, later
+by noon next weekday. 9) Mixing two looks is allowed and counts as the one round. 10) "See the full
+example" opens the real 109 W Park board live, three tabs, Example tag.
+
+### 2. The site on its own address (12/7)
+1) Pop-up: a 10-second silent phone scroll recording of 9voorhispoint.com. 2) Full example: the live
+9voorhispoint.com, new tab. 3) Jake registers the address (inside the package), kept through closing
+plus 30 days, transferred free to the agent on request. 4) Name: number + street .com; town added if
+taken; proposed in the first reply, agent may change it before the build. 5) Agent shown: name, photo,
+phone, email, brokerage logo, Fair Housing line. 6) Every delivered photo, best first, full-screen
+viewer. 7) List price shown by default; "Price on request" free on ask. 8) After hosting ends the
+address forwards to the agent's own site until the registration lapses. 9) Fixed core (film, photos +
+viewer, facts, map + distances, showing form, agent) plus 3 to 8 feature chapters. 10) Jake writes
+headings and lines from sourced facts; the agent's own description used verbatim where asked; agent
+approves in the one round.
+
+### 3. The opening film (12/7)
+1) Full example: /listings/extras/film, laptop and phone cuts side by side plus the reduced-motion still.
+2) About 30 seconds (25 to 35), looping. 3) Photographer's files only (stills with slow moves plus any
+video or drone clips they shot); no AI motion. 4) Silent on the site; the downloadable copy carries a
+licensed track. 5) No words, logo or address in the film (MLS-safe as is). 6) Its own vertical phone
+cut, each shot reframed by hand. 7) Wide and tall MP4 on the agent's private kit page. 8) In the one
+round the agent may swap and reorder shots; pacing and moves stay Jake's. 9) Opens on the best exterior
+at dusk if one exists. 10) Thin files (<20 photos, no video): say up front the film runs 15 to 20
+seconds; offer drone or reshoot; never pad with repeats.
+
+### 4. The showing request form (12/7)
+1) Pop-up: three panes: the form on a phone, the agent's email, the buyer's copy. 2) Full example: a
+working demo form that shows on screen the two emails it would send; nothing leaves the page. 3) Fields
+as 9 Voorhis: name, email, phone, working with an agent yes/no; QR source recorded silently.
+4) Branded email to the agent with tap-to-call; buyer copy names the agent. 5) After Send: agent's
+name, photo, phone and the reply window the agent states at intake. 6) Form stays closed until the
+agent sends one test and confirms it arrived. 7) Hidden trap field only, no challenge. 8) Each email
+says where it came from (sign, table card, brochure, site). 9) Agent plus one optional copy named at
+intake; Jake never receives buyer details. 10) Any stored copy deleted at hosting end plus 30 days;
+the privacy page says so.
+
+### 5. Search setup (12/7)
+1) Includes Google (registered, page list, price/address/photos in Google's format, "For sale" title)
+and a plain facts file for AI assistants, as 9 Voorhis. 2) Pop-up: the 9 Voorhis Google result card,
+labeled Example. 3) Says what is set up; never promises a rank or a date. 4) One message to the agent
+with a screenshot when Google first shows the site for its address. 5) Full example: the result
+beside the plain-word facts handed to Google and AI assistants. 6) Open to search from launch unless
+the agent asks to wait. 7) Says plainly it does not cover Zillow/Realtor.com: the MLS feeds those; put
+the site's address in the MLS tour/remarks where allowed. 8) After hosting: ask Google to drop the
+pages, or retitle "Sold" if the Sold page extra was bought. 9) Launch checklist and go-live message
+ask the agent to link the site from their own listing page and MLS remarks, with text to paste.
+10) Title: "<address>, <town>, <state> | For sale" (or For lease); price in the description line.
+(Search Console not reachable 12/7: client secret file missing; live 9V search figures unread.)
+
+### 6. QR codes (12/7)
+1) Pop-up: sign rider and table card with codes, a phone beside showing the site it opens.
+2) Example codes open a demo page at /listings/extras/qr-codes naming the piece; never Adam's live
+counts. 3) One code per print piece, each counted. 4) Plain square, dark on light, >= 1 in, clear
+margin. 5) A scan lands on the site's top with the film. 6) Print-ready files of every code on the
+kit page plus one "other" code counted separately. 7) A short line under each code, Jake approves the
+wording in the copy round. 8) Codes point at the listing's own address and follow it (Sold page or
+the agent's site); no outside QR service. 9) Scan counts per piece live in the seller report extra;
+each showing email names its source in every package. 10) Full example: the real codes (pointed at
+the demo), each with what a scan records.
+
+### 7. The link preview (12/7)
+1) Pop-up: 9voorhispoint.com pasted in an iPhone text thread, card showing, labeled Example.
+2) Full example: the preview in iMessage, WhatsApp, LinkedIn, email, then the three image choices
+(wide and square). 3) A real photo, no text on it, hand-cropped wide and square. 4) Three image
+choices arrive with the three looks; picked in the same reply. 5) Title "<address> | For sale"; line:
+price, beds, baths, one feature (price drops out under "Price on request"). 6) Agent not named in the
+preview. 7) Checked in iMessage, WhatsApp, LinkedIn, Facebook checkers before go-live; the go-live
+message says so. 8) Follows the site after sale (Sold title or the forward); old texts keep the old
+card. 9) Wide and square files on the kit page. 10) One preview for the whole site.
+
+### 8. Hosting through closing and 30 days after (12/7)
+1) Pop-up: a plain timeline (live, under contract, closing, +30 days, forward or Sold page). 2) No cap
+while actively listed; the flat fee covers it. 3) Withdrawn or expired: same rule, 30 days from the
+agent's notice, then the forward. 4) Free while hosted: price, status, open house dates, swapped photos,
+same weekday; new sections or redesign = another round ($250). 5) The agent sends the closing date;
+Jake confirms the forward date in writing. 6) One note 7 days before the forward, naming the Sold page
+($150 a year); no follow-ups. 7) A free PDF capture of the site's pages at the end. 8) Rentals: lease
+signing plus 30 days, no cap while listed. 9) An automatic hourly check of each site; down = alert and
+fixed the same weekday; never a 100% uptime claim. 10) Full example: the timeline with each rule.
+
+### 9. Three Reels (12/7)
+1) Pop-up: three phone frames, each Reel playing silently on open, titled; swipe on a phone.
+2) 15 to 20 seconds each. 3) The home's three best features, named in the first reply; the agent may
+swap one in the round. 4) One short title per Reel on screen, nothing else; address and agent in the
+post caption. 5) A drafted caption per Reel (sourced facts, site address, agent and brokerage, 5
+hashtags), marked for the agent to edit and post as their own. 6) Delivered silent; the agent adds a
+sound in-app. 7) The agent posts from their own account; Jake never logs in (posting stays the quoted
+extra). 8) Full example: the three Reels with captions and cover frames. 9) 1080 x 1920, title clear
+of app buttons, for Instagram, TikTok and YouTube Shorts. 10) Each Reel cut fresh from the
+photographer's files around its topic; never repeats the opening film; no AI motion.
+
+### 10. The carousel (12/7)
+1) Pop-up: the six slides in a swipeable Instagram-style phone frame with dot counter. 2) Real photos
+in a told order; only slide 1 carries the address in small type. 3) Six slides. 4) Tall 4:5 (1080 x
+1350), each crop by hand. 5) Jake picks and orders; the agent may swap any in the round. 6) A drafted
+caption, same style as the Reels. 7) No end card; the caption carries the site and agent. 8) The same
+4:5 files post to Facebook and LinkedIn; said on the kit page. 9) Full example: the six slides large,
+swipeable, caption beside. 10) Cropped and straightened only; color as delivered; nothing AI-altered.
+
+### 11. The 8-page brochure and its print-shop file (12/7)
+1) Pop-up: spreads you turn (one page at a time on a phone), page 8 left out. 2) 11 x 8.5 in landscape.
+3) Fixed outline: 1 cover, 2-3 story and key facts, 4-6 rooms and features, 7 floor or site plan if
+supplied else neighborhood, 8 agent and brokerage. 4) The agent's own printer; the kit page names the
+paper and finish; Jake never handles printing. 5) Three files: print-shop with bleed, trimmed, light
+screen PDF under 5 MB. 6) The listing site offers the screen PDF; downloads counted for the seller
+report. 7) Words reuse the site's approved headings and facts; one approval covers both. 8) Passes the
+print checks and the agent approves a proof inside the one round. 9) Photos straightened, hand-cropped,
+lifted for paper; color as delivered; nothing AI-altered. 10) Full example: pages 1-7, a note on page
+8, the three files explained, the screen PDF downloadable, Example marked.
