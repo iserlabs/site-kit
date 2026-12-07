@@ -52,7 +52,8 @@ Handled versions of existing items: sign installed for you; photographer booked 
 wanted; the 72 hours start when files land); open house materials delivered.
 New services: pre-listing deep clean; punch-list repairs (from a list the agent approves); furniture
 staging (delivered, picked up after the sale).
-Not picked 12/7: posting done for you at a fixed price (stays "Quoted"); curb appeal refresh.
+Then (Jake 12/7, "select ALL OF THEM"): every option is in, including posting done for you at a fixed
+price and curb appeal refresh (lawn, mulch, planters, power-washing), which joins Turnkey Launch.
 Each picked bolt-on joins the queue for its own 10 questions after the 22 listed extras.
 
 ## Turnkey Launch (Jake 2026-12-07): the six handled services combined into one bolt-on
@@ -295,3 +296,190 @@ first, then "what your launch includes" with the real 9 Voorhis pieces, then the
 pitch page built now from exterior photos labeled as previews, shown on an iPad, Example tag. 9) A 10
 to 15 s preview film from 8+ usable photos with slow moves, labeled "Preview film", else a still; never
 AI motion. 10) Full example: the 9 Voorhis pitch page as the seller sees it, Example tag.
+
+## Standing OK (Jake 2026-12-07): "i trust ALL YOUR RECOMMENDED CHOICES"
+From item 21 rule 9 on, every ruling is Claude's recommended choice, applied under this OK; Jake can
+overrule any one by number.
+
+### 21. Coming-soon page behind a passphrase (12/7)
+1) For the agent's private list before the MLS, unlocked by a passphrase; becomes the full site at the
+same address on launch day. 2) The agent confirms in writing that it fits their MLS and brokerage rules
+(office exclusive or delayed marketing filed as needed); the page never says "off-market deal".
+3) Film, 6 photos, price, beds, baths, the go-live date, and a private-showing request to the agent.
+4) One shared passphrase, changeable free; hidden from search. 5) Up to 21 days, then it launches or
+comes down. 6) Built on the listing's own address; on launch the passphrase lifts and the full site
+replaces it. 7) Early requests reach the agent marked "from the coming-soon page" and count in the
+seller report. 8) Pop-up: the real 9 Voorhis coming-soon page (passphrase screen, then the page) on a
+phone, Example tag. 9) Applied: the passphrase screen shows only the address, one photo and the go-live
+date; nothing else readable without the word. 10) Applied: full example opens the 9 Voorhis
+coming-soon page itself, passphrase printed beside the link, Example tag.
+
+### 22. Virtual staging, labeled on every photo (12/7)
+1) Applied: empty rooms furnished digitally from the photographer's photo, done by a professional
+virtual staging service, never a Claude-made image. 2) Every staged photo carries a visible "Virtually
+staged" label in the corner, on the site, in print and on social. 3) The original empty photo sits
+beside each staged one on the site (tap to compare). 4) Only furniture and decor are added; walls,
+floors, windows, views and fixtures are never changed. 5) The agent picks the style from three (modern,
+classic, warm) at intake; default matches the home's era. 6) $40 a photo, as listed; recommended for
+the 3 to 6 rooms a buyer looks at first. 7) Delivered inside the 72 hours when ordered with the
+package. 8) The MLS copy follows the agent's MLS disclosure rule; the label stays on. 9) Pop-up: a 9
+Voorhis room shown empty then staged with a slider, both labeled, Example tag (a real staging order).
+10) Full example: before and after pairs for three rooms with the label rule stated.
+
+### 23. Twilight version of a day photo (12/7)
+1) Applied: a day exterior edited to dusk by a professional retouching service, never Claude-made.
+2) Labeled "Twilight edit" wherever it appears, like staging. 3) Only sky, light in windows and
+exterior lights change; the house, landscaping and surroundings are never altered. 4) Used only when
+the photographer delivered no real dusk shot; a real dusk photo always wins. 5) $35 a photo, as
+listed; recommended for the hero exterior and one rear view. 6) Inside the 72 hours. 7) The agent
+approves each edit in the round. 8) MLS copy follows the agent's MLS disclosure rule. 9) Pop-up: a 9
+Voorhis day exterior and its twilight edit with a slider, both labeled, Example tag. 10) Full example:
+the pair large, with the label rule stated.
+
+### 24. Floor plan redrawn from yours (12/7)
+1) Applied: the agent's existing plan (sketch, PDF or photo of a plan) redrawn as a clean vector in the
+listing's look; never measured by us. 2) Room names and dimensions copied exactly from the supplied
+plan; nothing estimated. 3) "Not to scale; dimensions from the plan supplied" line on every copy unless
+the source is a certified measured plan. 4) One plan per floor; rooms tappable on the site to show
+that room's photos. 5) Files: site version, brochure page, a print PDF. 6) $150, as listed (all floors
+of one home). 7) Inside the 72 hours if the plan arrives with the photos. 8) The agent approves it in
+the round. 9) Pop-up: a redrawn plan beside the source it came from, Example tag (built from a real
+supplied plan once one exists; until then this row stays plain, no placeholder). 10) Full example: the
+tappable plan on its page.
+
+### 25. Neighborhood page (commute, schools, dining, each fact sourced) (12/7)
+1) Applied: one page or section with commute times, schools, dining and daily needs, each fact with
+its source and date. 2) Commute times from a mapping service at a stated weekday hour, never guessed.
+3) Schools named with their district and a link to the official source; no ratings we can't source,
+no "best school" claims (Fair Housing). 4) Places named only by fact (name, distance); no adjectives
+about the people of the area (Fair Housing). 5) 9 Voorhis's "Distances from 9 Voorhis Point" is the
+model and the example. 6) $400, as listed. 7) Facts rechecked before launch; dated "as of".
+8) The agent approves it in the round. 9) Pop-up: the 9 Voorhis distances section on a phone, Example
+tag. 10) Full example: the live section on 9voorhispoint.com.
+
+### 26. The whole site in a second language (12/7)
+1) Applied: the full site in one more language, with a language switch at the top. 2) Translated by a
+machine pass, then checked by a fluent human reviewer before launch; never machine-only. 3) Facts,
+prices and names stay identical; only words change. 4) Language chosen at intake (Spanish, Chinese,
+Korean, Russian most asked in NY metro). 5) The showing form works in both; requests reach the agent
+in English with the original text. 6) $500, as listed, per language. 7) Inside the 72 hours when the
+reviewer is booked at order; otherwise within 5 days, said up front. 8) Search set up for both
+versions. 9) Pop-up: 9 Voorhis's first screen in English and one translation side by side, Example
+tag (once reviewed). 10) Full example: the translated 9 Voorhis site.
+
+### 27. Extra Reel (12/7)
+1) Applied: one more Reel under the same rules as item 9 (15 to 20 s, one topic, own cut, title only,
+silent, drafted caption). 2) $150, as listed. 3) The agent names the topic or Jake picks the next best
+feature. 4) Inside the 72 hours if ordered with the package, else 2 weekdays. 5) Files on the kit page.
+6) Same apps: Instagram, TikTok, YouTube Shorts. 7) Same honesty: real files only. 8) Changes in the
+round. 9) Pop-up: The Dock Reel playing on a phone. 10) Full example: the Reels page (item 9).
+
+### 28. Unbranded tour link for the MLS (12/7)
+1) Applied: a copy of the site with no agent name, brokerage, phone or form, for the MLS virtual tour
+field. 2) Film, photos, facts and plan only. 3) Its own address path (for example /tour), hidden from
+search. 4) Updates with the main site's facts automatically. 5) $150, as listed. 6) The agent pastes the
+link into the MLS (on the launch checklist with exact text). 7) Checked against the MLS unbranded rule
+before handover. 8) Up for the same hosting period. 9) Pop-up: the 9 Voorhis tour version on a phone,
+Example tag. 10) Full example: the tour version itself.
+
+### 29. Open house kit (RSVP page, sign-in QR, follow-up email) (12/7)
+1) Applied: an RSVP page with the date and time, a sign-in QR for the door, and a follow-up email to
+everyone who signed in. 2) RSVP and sign-in collect name, email, phone, working with an agent yes/no.
+3) Sign-ins reach the agent as one list after the event; deleted with the listing's data rule.
+4) The follow-up email is drafted for the agent to send from their own inbox (as item 14).
+5) $300, as listed, per open house date. 6) Ready 3 weekdays before the event. 7) The sign-in QR comes
+as a print file for a stand; printed and delivered through Printing and delivery or Turnkey Launch.
+8) Counts in the seller report. 9) Pop-up: RSVP page, sign-in screen and the follow-up email side by
+side, Example tag. 10) Full example: a working demo that never sends.
+
+### 30. Broker open invitation, page and email (12/7)
+1) Applied: a page and an email inviting other agents to a broker open: date, time, the home's film
+and facts, co-broke terms as the agent supplies. 2) The email is drafted for the agent to send from
+their own inbox. 3) RSVP collects name, brokerage, email. 4) $200, as listed. 5) Ready 3 weekdays
+before. 6) Words from the site's approved facts. 7) The agent approves in the round. 8) Same look as
+the listing. 9) Pop-up: the invite email on a phone and the page, Example tag. 10) Full example: the
+invite page and email as web pages.
+
+### 31. Just Listed or Just Sold postcard design (12/7)
+1) Applied: a postcard in a standard mailing size (6 x 9 in), front photo, back facts, QR, agent.
+2) "Just Sold" only after the sale records; never a price the seller hasn't agreed to share. 3) $200 for
+the design, as listed; printing and postage at cost, or coordinated through Printing and delivery at
+cost plus 20%. 4) Mailing list from the agent; we never buy lists. 5) Meets postal size and address-area
+rules. 6) Ready in 2 weekdays. 7) Its own QR counted as "postcard". 8) The agent approves a proof.
+9) Pop-up: front and back of a 9 Voorhis Just Listed card, Example tag. 10) Full example: both faces at
+true scale plus the print file details.
+
+### 32. Ad set sized for each placement, with a targeting brief (12/7)
+1) Applied: one ad design resized for Instagram feed and Stories, Facebook, and Google display sizes.
+2) A one-page targeting brief: area, price band, interests; no targeting by protected classes (Fair
+Housing; housing ads must use the platforms' special ad category). 3) The agent or their marketing
+person runs the ads; we don't buy media. 4) $300, as listed. 5) Built with the preview-image tooling
+from the listing's chosen photos. 6) Ready in 2 weekdays. 7) Words from approved facts. 8) The agent
+approves in the round. 9) Pop-up: the set shown together at real proportions, Example tag. 10) Full
+example: every size plus the brief.
+
+### 33. Posting the Reels and carousel for you (12/7)
+1) Applied under "select ALL OF THEM": a fixed price replaces "Quoted": $300 for the launch posts (three
+Reels and the carousel) scheduled over two weeks; more posts quoted. The price is Claude's
+recommendation, Jake may overrule. 2) Before the first sale, Jake writes the posting exception: whose
+logins, what posts, who approves each post. 3) Never posts without the agent's approval of each post.
+4) Logins stored only in the vault, never in files or messages. 5) Posts on the agent's own accounts on
+a schedule they approve. 6) Captions are the drafted ones the agent approved. 7) Posting times chosen
+for the agent's audience, stated on the schedule. 8) Reported in the seller report when bought.
+9) Pop-up: the posting schedule as a simple calendar, Example tag. 10) Full example: the schedule page;
+no account screenshots.
+
+### 34. Another design round (12/7)
+1) Applied: one more full round of changes after the included round(s), same rules as item 1.7.
+2) $250, as listed. 3) Same-day by 2 PM rule as item 1.8. 4) Covers site and every piece in the same
+look. 5) Bought any time while hosted. 6) The pop-up explains what one round covers. 7) No example
+image needed: the pop-up shows a before and after of one 9 Voorhis change. 8) Unlimited purchases.
+9) Counted on the quote line by line. 10) Full example: the three-looks page (item 1).
+
+### 35. 24-hour rush (12/7)
+1) Applied: the whole order delivered in 24 hours instead of 72, from payment plus files. 2) 50% added,
+as listed. 3) Accepted only when the files are complete and the clock can be met; said in the first
+reply. 4) Weekend rush only by Jake's yes. 5) Applies to the pitch page same-day rule (item 20.3).
+6) No quality rules relaxed. 7) Missed rush = the 50% refunded. 8) The pop-up shows the 24-hour
+timeline. 9) No example image: a timeline graphic. 10) Full example: the hosting-style timeline page.
+
+### 36. No credit in the footer (12/7)
+1) Applied: removes the small credit line from the listing site's footer. 2) $250, as listed. 3) Nothing
+else changes. 4) Also removed from the brochure and email if present. 5) Can be bought any time.
+6) Pop-up: the footer before and after. 7) Example tag. 8) No full page needed beyond the pop-up.
+9) Counted on the quote. 10) Full example: the pop-up's before and after, larger.
+
+### 37. Another domain, such as a short name or a common misspelling (12/7)
+1) Applied: one more address forwarding to the listing site. 2) $50 a year, as listed. 3) Jake
+registers it under the item 2.3 rule. 4) Suggested at intake when the main address is long. 5) QR codes
+and print use only the main address. 6) Forwards for the same hosting period, then follows the main
+address. 7) Pop-up: the short address typed into a phone browser landing on the site. 8) Example tag.
+9) Counted on the quote. 10) Full example: the pop-up, larger.
+
+### 38. The site kept online as a Sold page (12/7)
+1) Applied: after closing, the site becomes a Sold page instead of forwarding. 2) $150 a year, as
+listed. 3) Shows "Sold", the date, the film and photos; the sale price only if the agent says it's
+public. 4) The agent's contact stays, so the page keeps working for them. 5) Search title becomes
+"Sold". 6) The showing form is replaced by a "talk to the agent" link. 7) A matching Sold rider file is
+included. 8) Renews yearly; the 7-day note (item 8.6) offers it. 9) Pop-up: 9 Voorhis as a Sold page,
+Example tag (an example only; the home is not sold). 10) Full example: the Sold version of the 9
+Voorhis site, Example tag, hidden from search.
+
+### 39. Printing and delivery, coordinated for you (12/7)
+1) Jake coordinates printing and delivery of any printed or ordered piece. 2) Vendor cost plus 20%,
+on the line-by-line quote before ordering. 3) Applied: vetted local printers; Jake approves each order
+before it is placed. 4) Delivered to the agent's office or the house. 5) The agent approves a proof
+first. 6) Turnaround stated per order on the quote. 7) Reprints after a price change use the updated
+file. 8) Named in the brochure, rider and card pop-ups. 9) Pop-up: the print pieces together with the
+delivery steps. 10) Full example: a page listing what can be printed and how the order runs.
+
+### 40. Turnkey Launch (12/7)
+1) Holds: photographer booked (drone if wanted), pre-listing deep clean, punch-list repairs, furniture
+staging, curb appeal refresh, sign installed, open house materials printed and delivered. 2) Vendor cost plus 20%, line by
+line, before anything is booked. 3) One yes; Jake quotes only the parts the home needs. 4) Applied:
+vetted local vendors, each with insurance confirmed before the first job. 5) The 72 hours start when
+the photographer's files land. 6) Each part shows on the launch checklist with its date. 7) Applied:
+the agent or seller approves the punch list and staging plan before work starts. 8) Applied: Jake (or
+the VA past 4 listings a week) is the one contact for every vendor. 9) Pop-up: the six parts as a
+simple sequence with the 9 Voorhis pieces where real; no stock photos. 10) Full example: a page
+walking the order from yes to launch.
