@@ -46,6 +46,15 @@ mind, less wasted time, less wasted effort and money, and ultimately get the dea
   "Cost plus 20%". The extras count becomes 23. The brochure, rider and card pop-ups each name it.
 - Default stays the agent's own printer with print-ready files.
 
+## Bolt-ons picked (Jake 2026-12-07), each coordinated through vetted local vendors at cost plus 20%
+Every coordinated service: vendor cost plus 20%, on the line-by-line quote before anything is booked.
+Handled versions of existing items: sign installed for you; photographer booked for you (with drone if
+wanted; the 72 hours start when files land); open house materials delivered.
+New services: pre-listing deep clean; punch-list repairs (from a list the agent approves); furniture
+staging (delivered, picked up after the sale).
+Not picked 12/7: posting done for you at a fixed price (stays "Quoted"); curb appeal refresh.
+Each picked bolt-on joins the queue for its own 10 questions after the 22 listed extras.
+
 ## Per item (10 questions each)
 
 ### 1. Three looks to choose from and one round of changes (12/7)
