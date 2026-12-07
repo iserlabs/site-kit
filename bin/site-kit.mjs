@@ -248,7 +248,7 @@ async function leaksCmd(origin) {
     .map((s) => s.trim())
     .filter(Boolean);
   const routes = (flags.routes ?? "/").split(",");
-  if (!secrets.length) return say("leaks no secrets declared (set SITE_KIT_SECRETS); nothing checked");
+  if (!secrets.length) return bad("no secrets declared (set SITE_KIT_SECRETS to a comma-separated list), so nothing was checked");
   for (const r of routes) {
     const html = await (await fetch(origin + r)).text();
     for (const s of secrets) if (html.includes(s)) bad(`a declared secret appears on ${r}`);

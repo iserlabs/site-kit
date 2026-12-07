@@ -108,6 +108,11 @@ describe("cli", () => {
     expect(r.code).toBe(1);
     expect(r.out).toContain("new needs --url");
   });
+  it("leaks with no declared secrets fails instead of passing on nothing", () => {
+    const r = spawnSync("node", [CLI, "leaks", "http://localhost:1"], { encoding: "utf8", env: { ...process.env, SITE_KIT_SECRETS: "" } });
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain("nothing was checked");
+  });
   it("check refuses a bad settings file", () => {
     const d = mkdtempSync(join(tmpdir(), "sk-"));
     writeFileSync(join(d, "sitekit.json"), JSON.stringify({ profile: "str", name: "X", url: "https://x.com", otaLinks: true }));

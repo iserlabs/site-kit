@@ -20,20 +20,25 @@ const TYPES = {
   ".woff2": "font/woff2",
   ".txt": "text/plain; charset=utf-8",
 };
-const OPEN = ["/intake/", "/src/intake/", "/templates/_shared/src/app/fonts/"];
+// Exactly what the form loads: its own folder, the questions and profile table, and the template fonts.
+const OPEN = ["/intake/", "/src/intake/", "/src/settings/profiles.json", "/templates/_shared/src/app/fonts/"];
 
 createServer((req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost");
   let path = normalize(decodeURIComponent(url.pathname));
   if (path.endsWith("/")) path += "index.html";
   const file = join(ROOT, path);
-  const allowed = OPEN.some((p) => path.startsWith(p));
+  const reply = (status, type, body) => {
+    res.writeHead(status, { "content-type": type, "x-robots-tag": "noindex" });
+    res.end(body);
+  };
+  if (!OPEN.some((p) => path.startsWith(p)) || !file.startsWith(ROOT)) return reply(404, "text/plain", "Not found\n");
   try {
-    if (!allowed || !file.startsWith(ROOT) || !statSync(file).isFile()) throw new Error("no");
-    res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "x-robots-tag": "noindex" });
-    res.end(readFileSync(file));
-  } catch {
-    res.writeHead(404, { "content-type": "text/plain" });
-    res.end("Not found\n");
+    if (!statSync(file).isFile()) return reply(404, "text/plain", "Not found\n");
+    reply(200, TYPES[extname(file)] ?? "application/octet-stream", readFileSync(file));
+  } catch (e) {
+    if (e.code === "ENOENT") return reply(404, "text/plain", "Not found\n");
+    console.error(`intake: could not read ${file}: ${e.message}`);
+    reply(500, "text/plain", "Could not read that file.\n");
   }
 }).listen(PORT, "127.0.0.1", () => console.log(`intake form: http://localhost:${PORT}/intake/`));
