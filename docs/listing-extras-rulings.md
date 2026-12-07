@@ -269,3 +269,16 @@ small week-by-week line, the agent's name. 7) Counts only, never a buyer's or ag
 weeks are sent with the honest numbers. 9) Built with sending switched off; Jake approves the email
 wording once, it goes into his outward rules, then it runs for every listing that bought it.
 10) Full example: the 9 Voorhis report page (real numbers once Adam OKs) plus the PDF, Example tag.
+
+### 19. A longer horizontal film (12/7)
+1) Example: the 9 Voorhis full film (55 s today) re-cut to about 75 s from the photographer's files,
+adding the library, suite and Nyack chapters; real footage only. 2) Chapters outside in: arrival and
+exterior, signature feature, main rooms, primary suite, outdoor life, the town, a closing dusk shot;
+chapter titles only on the site, never burned in. 3) Its own "Watch the film" section, played on tap
+with sound, plus the MP4 on the kit page; the 30 s opening film stays the hero. 4) A licensed
+instrumental track mixed quietly; no narration. 5) Its own tall cut, reframed by hand. 6) MLS-safe as
+made: no names, logos or addresses in the film. 7) The photographer's real clips lead, slow moves over
+stills fill; short on material = said in the first reply, drone offered through Turnkey Launch.
+8) Inside the same 72 hours. 9) In the round(s) the agent may drop or reorder chapters and swap shots;
+pacing, moves and music stay Jake's. 10) Full example: the film with sound on tap, wide and tall side
+by side, chapter list beside it, Example tag.

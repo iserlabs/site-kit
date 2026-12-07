@@ -481,6 +481,31 @@
       ],
       "notes": [],
       "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 19,
+      "id": "long-film",
+      "row": "A longer horizontal film",
+      "kind": "package-row",
+      "includedIn": [
+        "Estate"
+      ],
+      "switch": "extras.long-film",
+      "fullExample": "/listings/extras/long-film/",
+      "rules": [
+        "Example: the 9 Voorhis full film (55 s today) re-cut to about 75 s from the photographer's files, adding the library, suite and Nyack chapters; real footage only.",
+        "Chapters outside in: arrival and exterior, signature feature, main rooms, primary suite, outdoor life, the town, a closing dusk shot; chapter titles only on the site, never burned in.",
+        "Its own \"Watch the film\" section, played on tap with sound, plus the MP4 on the kit page; the 30 s opening film stays the hero.",
+        "A licensed instrumental track mixed quietly; no narration.",
+        "Its own tall cut, reframed by hand.",
+        "MLS-safe as made: no names, logos or addresses in the film.",
+        "The photographer's real clips lead, slow moves over stills fill; short on material = said in the first reply, drone offered through Turnkey Launch.",
+        "Inside the same 72 hours.",
+        "In the round(s) the agent may drop or reorder chapters and swap shots; pacing, moves and music stay Jake's.",
+        "Full example: the film with sound on tap, wide and tall side by side, chapter list beside it, Example tag."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
     }
   ]
 }

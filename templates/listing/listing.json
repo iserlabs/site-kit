@@ -472,6 +472,7 @@
     "launch-checklist": false,
     "design-board": false,
     "site-plan": false,
-    "seller-report": false
+    "seller-report": false,
+    "long-film": false
   }
 }
