@@ -159,3 +159,14 @@ faces count as "sign". 7) The QR runs the full 6 in height with its clear margin
 size with bleed and outlined type, plus a JPG preview to approve. 9) After sale the QR follows the
 listing address; a Sold rider file belongs to the Sold page extra. 10) Full example: the rider at true
 scale on screen, QR scannable (pointed at the demo), print file details.
+
+### 13. The table card (12/7)
+1) Pop-up: front and back flat, side by side, real size noted (5 x 7 in); no kitchen mockup.
+2) Front: one photo and the address. Back: price, beds, baths, square feet, three features, the QR,
+agent and brokerage. 3) Flat 5 x 7, two-sided, for an acrylic holder and as a take-home. 4) The
+agent's printer; print-shop PDF with bleed and the recommended stock (heavy, matte) on the kit page.
+5) Front photo: the best exterior (the site's chosen preview photo by default). 6) One card per page
+with bleed and crop marks. 7) A price change updates the card file the same weekday at no charge; the
+agent reprints. 8) The listing's type and colors; brokerage logo on the back. 9) A tall phone-sized
+image of the back for texting after showings, on the kit page. 10) Full example: both faces at true
+scale, QR scannable (pointed at the demo), print file details.

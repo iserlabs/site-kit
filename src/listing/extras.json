@@ -328,6 +328,32 @@
       ],
       "notes": [],
       "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 13,
+      "id": "table-card",
+      "row": "The table card",
+      "kind": "package-row",
+      "includedIn": [
+        "Signature",
+        "Estate"
+      ],
+      "switch": "extras.table-card",
+      "fullExample": "/listings/extras/table-card/",
+      "rules": [
+        "Pop-up: front and back flat, side by side, real size noted (5 x 7 in); no kitchen mockup.",
+        "Front: one photo and the address. Back: price, beds, baths, square feet, three features, the QR, agent and brokerage.",
+        "Flat 5 x 7, two-sided, for an acrylic holder and as a take-home.",
+        "The agent's printer; print-shop PDF with bleed and the recommended stock (heavy, matte) on the kit page.",
+        "Front photo: the best exterior (the site's chosen preview photo by default).",
+        "One card per page with bleed and crop marks.",
+        "A price change updates the card file the same weekday at no charge; the agent reprints.",
+        "The listing's type and colors; brokerage logo on the back.",
+        "A tall phone-sized image of the back for texting after showings, on the kit page.",
+        "Full example: both faces at true scale, QR scannable (pointed at the demo), print file details."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
     }
   ]
 }

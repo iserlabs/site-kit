@@ -466,6 +466,7 @@
     "reels": false,
     "carousel": false,
     "brochure": false,
-    "sign-rider": false
+    "sign-rider": false,
+    "table-card": false
   }
 }
