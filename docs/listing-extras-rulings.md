@@ -232,3 +232,14 @@ nudge if an agent step is open 48 hours after launch, with the exact text to pas
 8) Full example: the 9 Voorhis checklist live, seller version one tap away, Example tag. 9) Stays in
 Signature and Estate. 10) When complete, it offers the two extras that fit next, one tap to ask; no
 pressure, no discount.
+
+### 16. A wider design board (12/7)
+1) Five looks: the three opening-and-order variations plus two that change type, color and layout
+entirely. 2) Pop-up: 109 W Park's real five looks, five phone screens in a row (swipe on a phone).
+3) Still inside the same 72 hours. 4) Estate gets two rounds of changes; more rounds $250 each (page
+copy update: the "one round" line needs an Estate exception). 5) The picked look sets type and color
+for the brochure, rider, card, email and Reels titles. 6) The agent may forward the five-tab link to the
+seller; nothing names Jake or the price. 7) The two fully new looks take type and color from the house
+itself (stone, water, wood, era), never a stock theme. 8) Full example: 109 W Park's board live, five
+tabs, Example tag. 9) Estate only; others buy "Another design round". 10) A compare view: any two looks
+side by side on a laptop, swipe between them on a phone.

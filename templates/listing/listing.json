@@ -469,6 +469,7 @@
     "sign-rider": false,
     "table-card": false,
     "agent-email": false,
-    "launch-checklist": false
+    "launch-checklist": false,
+    "design-board": false
   }
 }

@@ -406,6 +406,31 @@
       ],
       "notes": [],
       "decided": "Jake 2026-12-7"
+    },
+    {
+      "n": 16,
+      "id": "design-board",
+      "row": "A wider design board",
+      "kind": "package-row",
+      "includedIn": [
+        "Estate"
+      ],
+      "switch": "extras.design-board",
+      "fullExample": "/listings/extras/design-board/",
+      "rules": [
+        "Five looks: the three opening-and-order variations plus two that change type, color and layout entirely.",
+        "Pop-up: 109 W Park's real five looks, five phone screens in a row (swipe on a phone).",
+        "Still inside the same 72 hours.",
+        "Estate gets two rounds of changes; more rounds $250 each (page copy update: the \"one round\" line needs an Estate exception).",
+        "The picked look sets type and color for the brochure, rider, card, email and Reels titles.",
+        "The agent may forward the five-tab link to the seller; nothing names Jake or the price.",
+        "The two fully new looks take type and color from the house itself (stone, water, wood, era), never a stock theme.",
+        "Full example: 109 W Park's board live, five tabs, Example tag.",
+        "Estate only; others buy \"Another design round\".",
+        "A compare view: any two looks side by side on a laptop, swipe between them on a phone."
+      ],
+      "notes": [],
+      "decided": "Jake 2026-12-7"
     }
   ]
 }
