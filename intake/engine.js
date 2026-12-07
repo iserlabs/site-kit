@@ -3,7 +3,7 @@ import { computeProgress } from './lib/progress.js';
 import { buildSummary } from './lib/summary.js';
 import { buildPageHTML, buildSchema, IC_CLIP, IC_CHECK } from './lib/markup.js';
 import { ANSWERS_FILENAME, buildAnswersFile } from './lib/answers.js';
-import { INTAKE_SETS, VARIANT_LABELS } from '../src/intake/profiles.mjs';
+import { INTAKE_SETS, pagesOf } from '../src/intake/profiles.mjs';
 
 /* The questions live in the kit (src/intake/questions), so this page is served from the kit's root (see `pnpm intake`). */
 const QUESTIONS = new URL('../src/intake/questions/', import.meta.url);
@@ -13,58 +13,6 @@ async function loadJSON(path){
   const r = await fetch(path);
   if (!r.ok) throw new Error(`${path} ${r.status}`);
   return r.json();
-}
-
-/* What this form asks of nobody: no logo, no client name. A neutral shell the questions fill. */
-const SHELL = {
-  client: { name: '', sendTarget: '' },
-  brand: { brandLabel: 'Site kickoff' }
-};
-
-/* ---------- color helpers: derive the warm token set from a few config values ---------- */
-function hexToRgb(h){
-  h = String(h || '').replace('#', '');
-  if (h.length === 3) h = h.split('').map(c => c + c).join('');
-  const n = parseInt(h, 16);
-  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
-}
-function toHex(x){ return Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0'); }
-function mix(a, b, amt){
-  const x = hexToRgb(a), y = hexToRgb(b);
-  return '#' + toHex(x.r + (y.r - x.r) * amt) + toHex(x.g + (y.g - x.g) * amt) + toHex(x.b + (y.b - x.b) * amt);
-}
-
-function applyBrand(brand){
-  const b = brand || {};
-  const p = b.palette || {};
-  const root = document.documentElement.style;
-  const accent = p.accent || '#b26a48';
-  const accent2 = p.accent2 || accent;
-  const bg = p.bg || '#f6f0e6';
-  const ink = p.ink || '#332f29';
-  const set = {
-    '--clay': accent,
-    '--clayd': p.accentDark || mix(accent, '#000000', 0.16),
-    '--sage': accent2,
-    '--saged': p.accent2Dark || mix(accent2, '#000000', 0.22),
-    '--cream': bg,
-    '--cream2': p.bg2 || mix(bg, '#000000', 0.05),
-    '--paper': p.paper || mix(bg, '#ffffff', 0.42),
-    '--ink': ink,
-    '--muted': p.muted || mix(ink, bg, 0.42),
-    '--line': p.line || mix(bg, ink, 0.16)
-  };
-  for (const k in set) root.setProperty(k, set[k]);
-}
-
-function setFavicon(accent, letter){
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>` +
-    `<circle cx='16' cy='16' r='14.5' fill='none' stroke='${accent}' stroke-width='1.8'/>` +
-    `<text x='16' y='22' font-family='Georgia,serif' font-weight='600' font-size='17' fill='${accent}' text-anchor='middle'>${letter}</text></svg>`;
-  const link = document.querySelector('link[rel="icon"]') || document.createElement('link');
-  link.rel = 'icon';
-  link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
-  document.head.appendChild(link);
 }
 
 /* ---------- render + wire ---------- */
@@ -191,14 +139,13 @@ function wireCopy(){
   const btn = document.getElementById('copy-btn');
   if (!btn) return;
   btn.addEventListener('click', async () => {
-    const { schema, values, merged } = window.__intake;
-    const text = buildSummary(schema, values, { clientName: merged.client?.name });
+    const { schema, values } = window.__intake;
+    const text = buildSummary(schema, values);
     if (text.split('\n').length < 2){ setStatus('Fill in a few answers first, then copy.', 'note'); return; }
     try {
       await doCopy(text);
       btn.innerHTML = `Copied ${IC_CHECK}`;
-      const to = merged.client?.sendTarget;
-      setStatus(`Copied. Now open a new email${to ? ' to ' + to : ''} and paste it in, then send.`, 'note');
+      setStatus('Copied. Now open a new email and paste it in, then send.', 'note');
       setTimeout(() => { btn.innerHTML = `Copy my answers ${IC_CLIP}`; }, 3000);
     } catch {
       setStatus('Could not copy automatically. Select your answers and copy them manually.', 'err');
@@ -220,29 +167,32 @@ function wireClear(key, form, collect){
 }
 
 /* ---------- profile first, then that profile's questions ---------- */
+const pill = (name, value, label) => `<label class="pillopt"><input type="radio" name="${name}" value="${value}"><span>${label}</span></label>`;
+
 function showPicker(){
-  applyBrand({});
-  setFavicon('#b26a48', 'S');
   document.title = 'Site kickoff';
-  const profiles = Object.entries(INTAKE_SETS);
   document.getElementById('app').innerHTML = `<main id="main" class="picker">
     <span class="eyebrow">A private working space</span>
     <h1>What are we building?</h1>
     <p class="lead">Pick one. The questions that follow are only the ones that matter for it.</p>
-    <fieldset><legend>The site is</legend><div class="pillset">${profiles.map(([id, p]) =>
-      `<label class="pillopt"><input type="radio" name="profile" value="${id}"><span>${p.label}</span></label>`).join('')}</div></fieldset>
-    <fieldset id="variant-set" hidden><legend>What kind of business</legend><div class="pillset">${INTAKE_SETS.client.variants.map(v =>
-      `<label class="pillopt"><input type="radio" name="variant" value="${v}"><span>${VARIANT_LABELS[v] || v}</span></label>`).join('')}</div></fieldset>
+    <fieldset><legend>The site is</legend><div class="pillset">${Object.entries(INTAKE_SETS).map(([id, p]) => pill('profile', id, p.label)).join('')}</div></fieldset>
+    <fieldset id="variant-set" hidden><legend>What kind of business</legend><div class="pillset"></div></fieldset>
     <button class="btn" type="button" id="start" disabled>Start</button>
   </main>`;
   const start = document.getElementById('start');
   const variantSet = document.getElementById('variant-set');
+  let shownFor = null;
   const pick = () => {
     const profile = document.querySelector('input[name=profile]:checked')?.value;
-    const variant = document.querySelector('input[name=variant]:checked')?.value;
-    variantSet.hidden = profile !== 'client';
-    start.disabled = !profile || (profile === 'client' && !variant);
-    return { profile, variant: profile === 'client' ? variant : INTAKE_SETS[profile]?.variants[0] };
+    const set = INTAKE_SETS[profile];
+    if (profile !== shownFor){
+      shownFor = profile;
+      variantSet.querySelector('.pillset').innerHTML = (set?.variants || []).map(v => pill('variant', v.id, v.label)).join('');
+    }
+    variantSet.hidden = !set?.variants;
+    const variant = set?.variants ? document.querySelector('input[name=variant]:checked')?.value : set?.variant;
+    start.disabled = !profile || !variant;
+    return { profile, variant };
   };
   document.querySelector('.picker').addEventListener('change', pick);
   start.addEventListener('click', () => {
@@ -255,12 +205,16 @@ function showPicker(){
 async function startForm(choice){
   const [base, variant] = await Promise.all([
     loadJSON(new URL('_base.json', QUESTIONS)),
-    loadJSON(new URL(`${choice.variant}.json`, QUESTIONS)).catch(() => ({}))
+    loadJSON(new URL(`${choice.variant}.json`, QUESTIONS))
   ]);
-  const merged = mergeConfig(base, variant, SHELL);
-  applyBrand(merged.brand);
+  const merged = mergeConfig(base, variant);
+  const pages = pagesOf(choice.profile);
+  for (const section of Object.values(merged.sections || {})){
+    for (const f of section.fields || []){
+      if (f.name === 'pages') f.options = f.options.map(slug => ({ value: slug, label: pages[slug]?.label ?? slug }));
+    }
+  }
   document.title = 'Site kickoff';
-  setFavicon('#b26a48', 'S');
   render(merged, choice);
 }
 

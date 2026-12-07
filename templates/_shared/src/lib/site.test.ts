@@ -1,6 +1,7 @@
 import { buildRobots } from "@iserlabs/site-kit/robots";
+import { pageRoutes } from "@iserlabs/site-kit/settings";
 import { describe, expect, it } from "vitest";
-import { pageRoutes, sitemapPaths } from "@/lib/pages";
+import { sitemapPaths } from "@/lib/pages";
 import { indexable, site, telHref } from "@/lib/site";
 
 describe("robots", () => {
@@ -26,7 +27,7 @@ describe("pages", () => {
     const paths = sitemapPaths();
     expect(paths[0]).toBe("/");
     expect(new Set(paths).size).toBe(paths.length);
-    for (const r of pageRoutes()) expect(paths).toContain(r.path);
+    for (const r of pageRoutes(site)) expect(paths).toContain(r.path);
   });
 });
 

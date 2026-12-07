@@ -57,6 +57,7 @@ const [cmd, ...rest] = parsed.positionals;
 const flags = parsed.values;
 const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 const kitVersion = readJson(join(KIT, "package.json")).version;
+const profiles = readJson(join(KIT, "src/settings/profiles.json"));
 let failed = false;
 const say = (s) => console.log(s);
 const bad = (s) => {
@@ -64,10 +65,14 @@ const bad = (s) => {
   console.log(`FAIL ${s}`);
 };
 
+function noteMissingPages(labels) {
+  for (const label of labels) say(`note  no starter page for ${label}: build it on the board`);
+}
+
 function filesCmd(dir, write) {
   const settings = existsSync(join(dir, "sitekit.json")) ? readJson(join(dir, "sitekit.json")) : {};
   const kept = new Set(settings.keepOwnFiles ?? []);
-  for (const m of managedFiles(KIT, settings.profile === "tool" ? [".github/workflows/ci.yml"] : [])) {
+  for (const m of managedFiles(KIT, profiles.profiles[settings.profile]?.unmanaged)) {
     const want = readFileSync(join(KIT, m.kit), "utf8");
     const path = join(dir, m.site);
     const have = existsSync(path) ? readFileSync(path, "utf8") : null;
@@ -82,7 +87,7 @@ function filesCmd(dir, write) {
 }
 
 async function checkCmd(dir) {
-  const { checkSettings, defineSite } = await settingsModule();
+  const { checkSettings, defineSite, pagesWithoutRoute } = await settingsModule();
   const p = join(dir, "sitekit.json");
   if (!existsSync(p)) return bad(`no sitekit.json in ${dir}`);
   const raw = readJson(p);
@@ -90,33 +95,29 @@ async function checkCmd(dir) {
   if (errs.length) for (const e of errs) bad(`settings: ${e}`);
   else {
     const s = defineSite(raw);
-    say(`ok    settings: ${s.name}, profile ${s.profile}, kit ${s.kit}, updates ${s.kitUpdates}`);
-  }
-  filesCmd(dir, false);
-  if (raw.profile === "str" && raw.facts?.file) {
-    const { checkFacts } = await strModule();
-    const fp = join(dir, raw.facts.file);
-    if (!existsSync(fp)) bad(`facts file ${raw.facts.file} missing`);
-    else {
-      const ferrs = checkFacts(readJson(fp));
-      if (ferrs.length) for (const e of ferrs) bad(`facts: ${e}`);
-      else say(`ok    facts: ${raw.facts.file}`);
+    say(`ok    settings: ${s.name}, profile ${s.profile}, kit ${s.kit}`);
+    noteMissingPages(pagesWithoutRoute(s.profile, raw.pages ?? []));
+    if (s.facts) {
+      const { checkFacts } = await strModule();
+      const fp = join(dir, s.facts.file);
+      if (!existsSync(fp)) bad(`facts file ${s.facts.file} missing`);
+      else {
+        const ferrs = checkFacts(readJson(fp));
+        if (ferrs.length) for (const e of ferrs) bad(`facts: ${e}`);
+        else say(`ok    facts: ${s.facts.file}`);
+      }
     }
   }
+  filesCmd(dir, false);
 }
 
-async function writeSettings(dir, settings) {
-  const { checkSettings } = await settingsModule();
-  // A new site stays closed to every crawler until its launch switch is set (SITE_INDEXABLE=1).
-  // An internal tool is closed for good (vercel.json header + page tag), so it gets no launch switch.
-  const s =
-    settings.profile === "tool"
-      ? { kit: kitVersion, ...settings }
-      : { kit: kitVersion, ...settings, seo: { indexableEnv: "SITE_INDEXABLE", ...settings.seo } };
-  if (s.profile === "str") s.facts = { source: "guesty", refresh: "on-request", file: "src/content/facts.json", ...s.facts };
-  const errs = checkSettings(s);
+/** The one writer of sitekit.json, for `new` and `answers`: kit version, what the owner gave, the profile's starter settings. */
+async function siteFile(given) {
+  const { checkSettings, newSiteSettings } = await settingsModule();
+  const file = newSiteSettings(given);
+  const errs = checkSettings(file);
   if (errs.length) throw new Error(errs.join("; "));
-  writeFileSync(join(dir, "sitekit.json"), `${JSON.stringify(s, null, 2)}\n`);
+  return `${JSON.stringify(file, null, 2)}\n`;
 }
 
 async function newCmd(dir) {
@@ -128,22 +129,27 @@ async function newCmd(dir) {
     const lacking = ["profile", "name", "url"].filter((k) => !flags[k]);
     if (lacking.length) return bad(`new needs --${lacking.join(", --")} (or --answers <file>)`);
   }
-  const tpl = join(KIT, "templates", settings.profile ?? "");
-  if (!settings.profile || !existsSync(tpl)) return bad(`no template for profile "${settings.profile}"`);
+  const profile = profiles.profiles[settings.profile];
+  if (!profile) return bad(`no profile "${settings.profile}" (one of ${Object.keys(profiles.profiles).join(", ")})`);
   if (missing.length) return bad(`answers are missing: ${missing.join(", ")} (ask only for these)`);
   if (existsSync(dir) && readdirSync(dir).length) return bad(`${dir} is not empty`);
-  // Pieces every profile shares live in templates/_shared; the profile's own files go over them.
-  // An internal tool is a static page, so it takes none of the website pieces.
-  if (settings.profile !== "tool" && existsSync(join(KIT, "templates", "_shared")))
-    cpSync(join(KIT, "templates", "_shared"), dir, { recursive: true });
-  cpSync(tpl, dir, { recursive: true });
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  let file;
+  try {
+    file = await siteFile(settings);
+  } catch (e) {
+    return bad(`settings: ${e.message}`);
+  }
+  const { defineSite } = await settingsModule();
+  const timeZone = defineSite(JSON.parse(file)).timeZone;
+  // The profile's layers go over each other in order: pieces every website shares first, then the profile's own files.
+  for (const layer of profile.layers) cpSync(join(KIT, "templates", layer), dir, { recursive: true });
   const values = {
     __SITE_NAME__: settings.name,
     __SITE_URL__: settings.url,
     __SITE_SLUG__: slug(new URL(settings.url).hostname.replace(/^www\./, "").replace(/\.vercel\.app$/, "")),
     __KIT_VERSION__: kitVersion,
-    __TODAY__: today,
+    __TODAY__: new Date().toLocaleDateString("en-CA", { timeZone }),
+    __TIME_ZONE__: timeZone,
   };
   const walk = (d) => {
     for (const f of readdirSync(d)) {
@@ -158,8 +164,10 @@ async function newCmd(dir) {
     }
   };
   walk(dir);
-  await writeSettings(dir, settings);
+  writeFileSync(join(dir, "sitekit.json"), file);
   filesCmd(dir, true);
+  const { pagesWithoutRoute } = await settingsModule();
+  noteMissingPages(pagesWithoutRoute(settings.profile, settings.pages ?? []));
   say(`new   ${settings.name} (${settings.profile}) in ${dir}`);
 }
 
@@ -181,7 +189,8 @@ async function factsCmd(src, out) {
   const { checkFacts } = await strModule();
   const raw = readJson(src);
   const listings = Array.isArray(raw) ? raw : (raw.results ?? [raw]);
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  const here = existsSync("sitekit.json") ? readJson("sitekit.json") : {};
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: here.timeZone ?? profiles.shared.timeZone });
   const slugs = flags.slugs ? flags.slugs.split(",") : [];
   const homes = listings.map((l, i) => {
     const facts = {};
@@ -249,6 +258,10 @@ async function leaksCmd(origin) {
 
 async function toolCheckCmd(dir) {
   const tool = await toolModule();
+  const sp = join(dir, "sitekit.json");
+  if (!existsSync(sp)) return bad(`no sitekit.json in ${dir}`);
+  const site = (await settingsModule()).defineSite(readJson(sp));
+  const width = tool.phoneWidth(site);
   const vp = join(dir, "vercel.json");
   let out = null;
   if (!existsSync(vp)) bad("vercel.json missing");
@@ -265,7 +278,7 @@ async function toolCheckCmd(dir) {
       const errs = tool.checkToolPage(html);
       if (errs.length) for (const e of errs) bad(`${f}: ${e}`);
       else say(`ok    ${f}`);
-      for (const h of tool.phoneHints(html)) say(`hint  ${f}: ${h} (a browser at 390 wide decides)`);
+      for (const h of tool.phoneHints(html, width)) say(`hint  ${f}: ${h} (a browser at ${width} wide decides)`);
     }
   }
   const jp = join(dir, "job.json");
@@ -285,7 +298,7 @@ async function toolCheckCmd(dir) {
     const errs = tool.checkToolPage(html);
     if (errs.length) for (const e of errs) bad(`live ${origin}: ${e}`);
     else say(`ok    live ${origin} (status ${r.status}, X-Robots-Tag "${header}")`);
-    for (const h of tool.phoneHints(html)) say(`hint  live ${origin}: ${h} (a browser at 390 wide decides)`);
+    for (const h of tool.phoneHints(html, width)) say(`hint  live ${origin}: ${h} (a browser at ${width} wide decides)`);
   }
 }
 
@@ -305,8 +318,13 @@ switch (cmd) {
   case "answers": {
     if (!need("an answers file")) break;
     const { settings, missing } = answersToSettings(readJson(arg));
-    if (flags.out) writeFileSync(flags.out, `${JSON.stringify({ kit: kitVersion, ...settings }, null, 2)}\n`);
-    else say(JSON.stringify(settings, null, 2));
+    try {
+      const file = await siteFile(settings);
+      if (flags.out) writeFileSync(flags.out, file);
+      else say(file.trimEnd());
+    } catch (e) {
+      bad(`settings: ${e.message}`);
+    }
     if (missing.length) bad(`missing: ${missing.join(", ")}`);
     break;
   }

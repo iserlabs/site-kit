@@ -6,20 +6,31 @@ import { describe, expect, it } from "vitest";
 import { buildAnswersFile } from "../intake/lib/answers.js";
 import { buildSchema } from "../intake/lib/markup.js";
 import { mergeConfig } from "../intake/lib/merge.js";
-import { INTAKE_SETS } from "../src/intake/profiles.mjs";
-import { answersToSettings } from "./answers.mjs";
+import { INTAKE_SETS, pagesOf } from "../src/intake/profiles.mjs";
+import { answersToSettings, BOOKING } from "./answers.mjs";
 
 const q = (name) => JSON.parse(readFileSync(new URL(`../src/intake/questions/${name}.json`, import.meta.url), "utf8"));
-const fieldNames = (variant) =>
-  buildSchema(mergeConfig(q("_base"), q(variant), {}))
-    .flatMap((s) => s.fields)
-    .map((f) => f.name);
+const fieldsOf = (variant) => buildSchema(mergeConfig(q("_base"), q(variant))).flatMap((s) => s.fields);
+const fieldNames = (variant) => fieldsOf(variant).map((f) => f.name);
 
 describe("intake questions", () => {
-  const all = Object.entries(INTAKE_SETS).flatMap(([profile, set]) => set.variants.map((v) => [profile, v]));
+  const all = Object.entries(INTAKE_SETS).flatMap(([profile, set]) => (set.variants ?? [{ id: set.variant }]).map((v) => [profile, v.id]));
   it.each(all)("%s / %s asks what the settings file needs", (_profile, variant) => {
     const names = fieldNames(variant);
     for (const need of ["biz_name", "one_line", "domain", "contact_email"]) expect(names, need).toContain(need);
+  });
+  it("every variant a profile names has its question file", () => {
+    for (const [, v] of all) expect(() => q(v), v).not.toThrow();
+  });
+  it("every page the form offers is in the profile's page registry", () => {
+    for (const [profile, variant] of all) {
+      const pages = fieldsOf(variant).find((f) => f.name === "pages");
+      for (const { value } of pages?.options ?? []) expect(pagesOf(profile)[value], `${profile}/${variant}: ${value}`).toBeDefined();
+    }
+  });
+  it("every booking answer the str form offers is one the answers reader knows", () => {
+    const mode = fieldsOf("str").find((f) => f.name === "booking_mode");
+    for (const { value } of mode.options) expect(BOOKING[value], value).toBeDefined();
   });
   it("str asks for homes, and community for the person behind it", () => {
     expect(fieldNames("str")).toContain("homes");

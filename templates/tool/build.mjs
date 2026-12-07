@@ -2,9 +2,10 @@
 // snapshot.mjs (yours) writes data/snapshot.json; refresh.sh runs both on the JindoBox timer.
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { defineSite } from "@iserlabs/site-kit/settings";
 import { asOfHtml, checkToolPage, toolHead } from "@iserlabs/site-kit/tool";
 
-const site = JSON.parse(readFileSync("sitekit.json", "utf8"));
+const site = defineSite(JSON.parse(readFileSync("sitekit.json", "utf8")));
 const snap = JSON.parse(readFileSync("data/snapshot.json", "utf8"));
 const takenAt = new Date(snap.takenAt);
 if (Number.isNaN(takenAt.getTime())) throw new Error("data/snapshot.json needs takenAt (an ISO time)");
@@ -27,7 +28,7 @@ ${toolHead(site.name)}
 <body>
 <main class="sk-page">
 <h1>${esc(site.name)}</h1>
-${asOfHtml(takenAt)}
+${asOfHtml(takenAt, site.timeZone)}
 ${table}
 </main>
 </body>

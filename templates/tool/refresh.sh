@@ -10,5 +10,5 @@ pnpm build
 pnpm check
 git add data public
 if git diff --cached --quiet; then echo "no change"; exit 0; fi
-git commit -m "snapshot $(TZ=America/New_York date '+%Y-%m-%d %-I:%M %p')"
+git commit -m "snapshot $(TZ=__TIME_ZONE__ date '+%Y-%m-%d %-I:%M %p')"
 try git push

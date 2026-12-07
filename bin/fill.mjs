@@ -1,5 +1,5 @@
 /** The placeholders a template may carry, filled when `new` copies it into a site. */
-export const TOKENS = ["__SITE_NAME__", "__SITE_URL__", "__SITE_SLUG__", "__KIT_VERSION__", "__TODAY__"];
+export const TOKENS = ["__SITE_NAME__", "__SITE_URL__", "__SITE_SLUG__", "__KIT_VERSION__", "__TODAY__", "__TIME_ZONE__"];
 
 /** Every file in a template is filled except these (a font or image has no text to fill). */
 export const isBinary = (file) => /\.(woff2?|png|jpe?g|gif|webp|ico)$/i.test(file);

@@ -1,20 +1,9 @@
 {
-  "_about": "Profile defaults. A site's sitekit.json is laid over its profile; anything the site sets wins. Every default here traces to a Jake ruling (memory site-kit-rulings-2026-12-06 unless named).",
+  "_about": "Everything about each profile, in one place. A site's sitekit.json is laid over shared + the profile's defaults; anything the site sets wins. Every default traces to a Jake ruling (memory site-kit-rulings-2026-12-06 unless named).",
   "shared": {
-    "kitUpdates": "on-request",
     "board": "full",
-    "phone": {
-      "placement": "footer",
-      "tapToCall": true,
-      "number": null
-    },
-    "hero": {
-      "minHeight": ["100vh", "100dvh"],
-      "heightLadder": [620, 460]
-    },
-    "fonts": {
-      "selfHosted": true
-    },
+    "timeZone": "America/New_York",
+    "phone": { "tapToCall": true, "number": null },
     "seo": {
       "crawlers": "kit",
       "crawlerGrouping": "together",
@@ -24,81 +13,142 @@
       "sitemap": true,
       "host": false
     },
-    "inquiry": {
-      "enabled": true,
-      "askCostAndPayoff": true
-    },
-    "upgrades": {}
+    "inquiry": { "enabled": true, "askCostAndPayoff": true },
+    "modules": {}
   },
   "profiles": {
     "client": {
       "label": "Client website (a business)",
-      "schemaType": "LocalBusiness",
-      "pages": ["home", "services", "work", "about", "inquire", "privacy", "terms"],
-      "modules": {
-        "inquiry": true,
-        "desk": false,
-        "payments": false
+      "layers": ["_shared", "client"],
+      "unmanaged": [],
+      "starter": { "seo": { "indexableEnv": "SITE_INDEXABLE" } },
+      "intake": {
+        "label": "A business website",
+        "variants": [
+          { "id": "professional", "label": "Professional services" },
+          { "id": "home-services", "label": "Home services" },
+          { "id": "restaurant", "label": "Restaurant or cafe" },
+          { "id": "wellness", "label": "Wellness or therapy" }
+        ]
+      },
+      "routes": {
+        "/services": { "label": "Services" },
+        "/work": { "label": "Work" },
+        "/about": { "label": "About" },
+        "/inquire": { "label": "Contact" }
+      },
+      "pages": {
+        "home": { "label": "Home", "route": "/" },
+        "services": { "label": "Services", "route": "/services" },
+        "work": { "label": "Work", "route": "/work" },
+        "gallery": { "label": "Gallery", "route": "/work" },
+        "about": { "label": "About", "route": "/about" },
+        "inquire": { "label": "Inquire", "route": "/inquire" },
+        "contact": { "label": "Contact", "route": "/inquire" },
+        "get-a-quote": { "label": "Get a Quote", "route": "/inquire" },
+        "reviews": { "label": "Reviews", "route": null },
+        "faq": { "label": "FAQ", "route": null },
+        "blog": { "label": "Blog", "route": null },
+        "menu": { "label": "Menu", "route": null },
+        "reservations": { "label": "Reservations", "route": null },
+        "order-online": { "label": "Order Online", "route": null },
+        "private-events": { "label": "Private Events", "route": null },
+        "service-areas": { "label": "Service Areas", "route": null },
+        "approach": { "label": "Approach", "route": null },
+        "fees-faq": { "label": "Fees & FAQ", "route": null },
+        "booking": { "label": "Booking", "route": null },
+        "services-specialties": { "label": "Services/Specialties", "route": null },
+        "privacy": { "label": "Privacy", "route": null },
+        "terms": { "label": "Terms", "route": null }
+      },
+      "defaults": {
+        "schemaType": "LocalBusiness",
+        "pages": ["home", "services", "work", "about", "inquire"]
       }
     },
     "str": {
       "label": "Short-term rental website (homes for guests)",
-      "schemaType": "LodgingBusiness",
-      "pages": ["home", "homes", "areas", "good-to-know", "book", "reviews", "privacy", "terms"],
-      "modules": {
-        "inquiry": true,
-        "booking": "inquiry",
-        "guidebookLinks": true,
-        "areaPages": true,
-        "houseRulesPerChannel": true,
-        "guestEmails": {
-          "enabled": false,
-          "sendingApproved": false
-        }
+      "layers": ["_shared", "str"],
+      "unmanaged": [],
+      "starter": { "seo": { "indexableEnv": "SITE_INDEXABLE" } },
+      "intake": { "label": "Homes for guests (short-term rental)", "variant": "str", "requires": ["homes"] },
+      "routes": {
+        "/homes": { "label": "Homes" },
+        "/areas": { "label": "Areas", "module": "areaPages" },
+        "/good-to-know": { "label": "Good to know" },
+        "/book": { "label": "Inquire" }
       },
-      "prices": "after-dates",
-      "otaLinks": false,
-      "facts": {
-        "source": "guesty",
-        "refresh": "on-request"
+      "pages": {
+        "home": { "label": "Home", "route": "/" },
+        "homes": { "label": "Homes", "route": "/homes" },
+        "areas": { "label": "Areas", "route": "/areas" },
+        "good-to-know": { "label": "Good to know", "route": "/good-to-know" },
+        "book": { "label": "Inquire", "route": "/book" },
+        "contact": { "label": "Contact", "route": "/book" },
+        "reviews": { "label": "Reviews", "route": null },
+        "privacy": { "label": "Privacy", "route": null },
+        "terms": { "label": "Terms", "route": null }
       },
-      "pets": {
-        "allowedOn": ["airbnb", "vrbo"],
-        "feePerStay": 100,
-        "maxDogs": 2,
-        "cats": false
+      "defaults": {
+        "schemaType": "LodgingBusiness",
+        "pages": ["home", "homes", "areas", "good-to-know", "book"],
+        "modules": {
+          "booking": "inquiry",
+          "guidebookLinks": true,
+          "areaPages": true,
+          "houseRulesPerChannel": true,
+          "guestEmails": { "enabled": false, "sendingApproved": false }
+        },
+        "prices": "after-dates",
+        "otaLinks": false,
+        "facts": { "file": "src/content/facts.json" },
+        "pets": { "allowedOn": ["airbnb", "vrbo"], "feePerStay": 100, "maxDogs": 2, "cats": false }
       }
     },
     "community": {
       "label": "Community or personal website (a sangha, a person)",
-      "schemaType": "Organization",
-      "pages": ["home", "about", "calendar", "teachings", "contact", "privacy", "terms"],
-      "modules": {
-        "inquiry": true,
-        "events": true,
-        "mailingList": false
+      "layers": ["_shared", "community"],
+      "unmanaged": [],
+      "starter": { "seo": { "indexableEnv": "SITE_INDEXABLE" } },
+      "intake": { "label": "A community or personal website", "variant": "community" },
+      "routes": {
+        "/about": { "label": "About" },
+        "/calendar": { "label": "Calendar" },
+        "/teachings": { "label": "Teachings" },
+        "/contact": { "label": "Contact" }
+      },
+      "pages": {
+        "home": { "label": "Home", "route": "/" },
+        "about": { "label": "About", "route": "/about" },
+        "newcomers": { "label": "Newcomers", "route": "/about" },
+        "calendar": { "label": "Calendar", "route": "/calendar" },
+        "teachings": { "label": "Teachings", "route": "/teachings" },
+        "teachings-or-writing": { "label": "Teachings or writing", "route": "/teachings" },
+        "recordings": { "label": "Recordings", "route": "/teachings" },
+        "contact": { "label": "Contact", "route": "/contact" },
+        "support-or-donate": { "label": "Support or donate", "route": null },
+        "privacy": { "label": "Privacy", "route": null },
+        "terms": { "label": "Terms", "route": null }
+      },
+      "defaults": {
+        "schemaType": "Organization",
+        "pages": ["home", "about", "calendar", "teachings", "contact"]
       }
     },
     "tool": {
       "label": "Internal tool (a page for Jake or the team)",
-      "schemaType": "WebPage",
-      "pages": ["home"],
-      "inquiry": {
-        "enabled": false
-      },
-      "seo": {
-        "disallow": ["/"],
-        "sitemap": false,
-        "indexableEnv": null
-      },
-      "modules": {
-        "snapshot": {
-          "runsOn": "jindobox",
-          "timeZone": "America/New_York",
-          "asOf": true
-        },
-        "phoneWidth": 390,
-        "gate": false
+      "layers": ["tool"],
+      "unmanaged": [".github/workflows/ci.yml"],
+      "starter": {},
+      "intake": null,
+      "routes": {},
+      "pages": { "home": { "label": "Home", "route": "/" } },
+      "defaults": {
+        "schemaType": "WebPage",
+        "pages": ["home"],
+        "inquiry": { "enabled": false },
+        "seo": { "disallow": ["/"], "sitemap": false, "indexableEnv": null },
+        "modules": { "phoneWidth": 390 }
       }
     }
   }

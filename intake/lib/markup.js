@@ -5,13 +5,14 @@ export const IC_CHECK = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
 
 const SHORT = new Set(['text', 'email', 'tel', 'url']);
 
+const asOption = o => (typeof o === 'string' ? { value: o, label: o } : o);
+
 export function buildSchema(merged){
   const steps = [];
   for (const id of merged.order || []){
     const s = merged.sections?.[id];
     if (!s || s.enabled === false) continue;
-    const fields = (s.fields || []).filter(f => f.enabled !== false);
-    for (const c of merged.custom || []){ if (c.section === id) fields.push(c); }
+    const fields = (s.fields || []).map(f => (f.options ? { ...f, options: f.options.map(asOption) } : f));
     steps.push({ id, title: s.title, lead: s.lead, fields });
   }
   steps.push({
@@ -43,7 +44,7 @@ function fullFieldHTML(f){
   if (f.type === 'checkbox-group' || f.type === 'radio-group'){
     const t = f.type === 'checkbox-group' ? 'checkbox' : 'radio';
     const items = (f.options || []).map(o =>
-      `<label class="pillopt"><input type="${t}" name="${f.name}" value="${o}"><span>${o}</span></label>`).join('');
+      `<label class="pillopt"><input type="${t}" name="${f.name}" value="${o.value}"><span>${o.label}</span></label>`).join('');
     return `<div class="field full"><label>${f.label}${optHint(f)}</label><div class="pillset">${items}</div></div>`;
   }
   return `<div class="field full">${shortFieldHTML(f).replace('<div class="field">', '').replace(/<\/div>$/, '')}</div>`;
@@ -78,53 +79,27 @@ function railHTML(schema){
   return `<nav class="rail" aria-label="Sections"><div class="rail-h">Your progress</div><div id="rail">${items}</div></nav>`;
 }
 
-const META_ICONS = {
-  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  shield: '<path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/>',
-  mail: '<path d="M4 5h16v11H8l-4 4z"/>'
-};
-function metaHTML(meta){
-  const items = meta || [
-    { icon: 'clock', text: 'About 10 quiet minutes' },
-    { icon: 'shield', text: 'Private, saved as you go' },
-    { icon: 'mail', text: 'Comes straight to us' }
-  ];
-  return items.map(m =>
-    `<span><svg viewBox="0 0 24 24">${META_ICONS[m.icon] || META_ICONS.clock}</svg> ${m.text}</span>`).join('');
-}
-
-export function mastheadHTML(brand, client){
-  const kicker = brand.brandLabel || 'Project Kickoff';
-  const wordmark = brand.wordmark || client.name || 'Project Kickoff';
-  if (brand.logo){
-    return `<span class="tb-brand"><img class="tb-logo" src="${brand.logo}" alt="${wordmark}">
-      <span class="tb-word"><span class="tb-kick">${kicker}</span></span></span>`;
-  }
-  const letter = (brand.mark || wordmark).trim().charAt(0).toUpperCase();
-  return `<span class="tb-brand"><span class="seal" aria-hidden="true"><span>${letter}</span></span>
-    <span class="tb-word"><span class="tb-name">${wordmark}</span><span class="tb-kick">${kicker}</span></span></span>`;
-}
+const META = [
+  { icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', text: 'About 10 quiet minutes' },
+  { icon: '<path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/>', text: 'Private, saved as you go' },
+  { icon: '<path d="M4 5h16v11H8l-4 4z"/>', text: 'Comes straight to us' }
+];
 
 export function buildPageHTML(merged){
-  const brand = merged.brand || {};
-  const hero = brand.hero || {};
-  const client = merged.client || {};
   const schema = buildSchema(merged);
-  const mailto = client.sendTarget
-    ? `mailto:${client.sendTarget}?subject=${encodeURIComponent((client.name || 'Project') + ' kickoff')}` : '';
-  const seeSite = brand.seeSite
-    ? `<a class="btn ghost" style="min-height:40px;padding:9px 18px;font-size:.9rem" href="${brand.seeSite}" target="_blank" rel="noopener">See the site</a>` : '';
 
   const topbar = `<div class="topbar"><div class="wrap">
-    ${mastheadHTML(brand, client)}
-    <div class="tb-right"><span class="saved" aria-live="polite">Draft saved</span><button type="button" class="tb-change" id="change-profile">Change what we are building</button>${seeSite}</div>
+    <span class="tb-brand"><span class="seal" aria-hidden="true"><span>P</span></span>
+    <span class="tb-word"><span class="tb-name">Project Kickoff</span><span class="tb-kick">Site kickoff</span></span></span>
+    <div class="tb-right"><span class="saved" aria-live="polite">Draft saved</span><button type="button" class="tb-change" id="change-profile">Change what we are building</button></div>
   </div><div class="progbar" role="progressbar" aria-label="Kickoff progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>`;
 
+  const meta = META.map(m => `<span><svg viewBox="0 0 24 24">${m.icon}</svg> ${m.text}</span>`).join('');
   const heroSec = `<section class="ob-hero"><div class="wrap">
-    <span class="eyebrow">${hero.eyebrow || 'A private working space'}</span>
-    <h1>${hero.title || "Let's build your website together."}</h1>
-    <p class="lead">${hero.lead || hero.intro || 'Take your time. Answer what feels easy first, and skip anything you are not sure about. There is no wrong way to do this.'}</p>
-    <div class="ob-meta">${metaHTML(hero.meta)}</div>
+    <span class="eyebrow">A private working space</span>
+    <h1>Let's build your website together.</h1>
+    <p class="lead">Take your time. Answer what feels easy first, and skip anything you are not sure about. There is no wrong way to do this.</p>
+    <div class="ob-meta">${meta}</div>
   </div></section>`;
 
   const steps = schema.map((s, i) => stepHTML(s, i + 1)).join('');
@@ -134,17 +109,14 @@ export function buildPageHTML(merged){
     <div class="submit-row">
       <button class="btn" type="button" id="save-btn">Save my answers</button>
       <button class="btn ghost" type="button" id="copy-btn">Copy my answers ${IC_CLIP}</button>
-      ${mailto ? `<a class="btn ghost" id="mail-btn" href="${mailto}">Email ${client.sendTarget}</a>` : ''}
     </div>
     <p class="form-status" role="status" aria-live="polite"></p>
-    ${mailto ? `<div class="mail-to">Our email: <a href="${mailto}">${client.sendTarget}</a></div>` : ''}
     <p class="draftline">Your answers save on this device as you type. <button type="button" id="clear-draft">Clear and start over</button></p>
   </div>`;
 
-  const footNote = merged.footer?.note || 'Your answers stay on this device until you copy and send them. Nothing is submitted automatically.';
   const foot = `<footer class="ob-foot"><div class="wrap">
-    <span>&copy; 2026 ${client.name ? client.name + '. ' : ''}Private project kickoff.</span>
-    <span>${footNote}</span>
+    <span>&copy; 2026 Private project kickoff.</span>
+    <span>Your answers stay on this device until you copy and send them. Nothing is submitted automatically.</span>
   </div></footer>`;
 
   const shell = `<div class="shell">${railHTML(schema)}

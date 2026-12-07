@@ -2,15 +2,19 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { asOf, asOfHtml, checkToolJob, checkToolPage, checkToolVercel, installLine, phoneFits, phoneHints, toolHead } from "./index";
 
+const TZ = "America/New_York";
 const good = (body = "") =>
-  `<!doctype html><html><head>${toolHead("Usage")}</head><body>${asOfHtml(new Date("2026-12-06T11:15:00Z"))}${body}</body></html>`;
+  `<!doctype html><html><head>${toolHead("Usage")}</head><body>${asOfHtml(new Date("2026-12-06T11:15:00Z"), TZ)}${body}</body></html>`;
 
 describe("asOf", () => {
   it("reads in Eastern time on a 12-hour clock", () => {
-    expect(asOf(new Date("2026-12-06T11:15:00Z"))).toBe("as of 6:15 AM ET, Sun Dec 6");
+    expect(asOf(new Date("2026-12-06T11:15:00Z"), TZ)).toBe("as of 6:15 AM ET, Sun Dec 6");
+  });
+  it("names the zone it is read in", () => {
+    expect(asOf(new Date("2026-12-06T11:15:00Z"), "America/Los_Angeles")).toBe("as of 3:15 AM PT, Sun Dec 6");
   });
   it("crosses midnight east of UTC correctly", () => {
-    expect(asOf(new Date("2026-12-07T04:30:00Z"))).toBe("as of 11:30 PM ET, Sun Dec 6");
+    expect(asOf(new Date("2026-12-07T04:30:00Z"), TZ)).toBe("as of 11:30 PM ET, Sun Dec 6");
   });
 });
 
@@ -31,13 +35,13 @@ describe("checkToolPage", () => {
 
 describe("phone width", () => {
   it("hints at wide fixed sizes and bare tables, ignoring max-width", () => {
-    expect(phoneHints('<div style="width: 960px"></div><table></table>')).toHaveLength(2);
-    expect(phoneHints('<div style="max-width: 1200px; width: 320px"></div><div class="sk-scroll"><table></table></div>')).toEqual([]);
+    expect(phoneHints('<div style="width: 960px"></div><table></table>', 390)).toHaveLength(2);
+    expect(phoneHints('<div style="max-width: 1200px; width: 320px"></div><div class="sk-scroll"><table></table></div>', 390)).toEqual([]);
   });
   it("fails a page the phone has to shrink (Wednesday Run Sheet, 12/6: 530 wide at 390)", () => {
-    expect(phoneFits({ innerWidth: 530, scrollWidth: 530 })).toHaveLength(1);
-    expect(phoneFits({ innerWidth: 390, scrollWidth: 410 })).toHaveLength(1);
-    expect(phoneFits({ innerWidth: 390, scrollWidth: 390 })).toEqual([]);
+    expect(phoneFits({ innerWidth: 530, scrollWidth: 530 }, 390)).toHaveLength(1);
+    expect(phoneFits({ innerWidth: 390, scrollWidth: 410 }, 390)).toHaveLength(1);
+    expect(phoneFits({ innerWidth: 390, scrollWidth: 390 }, 390)).toEqual([]);
   });
 });
 

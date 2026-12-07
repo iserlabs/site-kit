@@ -1,6 +1,6 @@
-import type { Channel } from "@iserlabs/site-kit/settings";
 import {
   bookingFor,
+  CHANNELS,
   type FactsFile,
   guidebookLink,
   type HomeBooking,
@@ -21,21 +21,18 @@ export type Home = {
   facts: HomeFacts["facts"];
 };
 
-type SettingsHome = { name: string; guidebook?: string | null; booking?: HomeBooking };
-
 /** Facts read from the booking system at intake and saved in the site. Refreshed on request, never on every deploy. */
 export const factsFile = factsJson as unknown as FactsFile;
 
 /** The homes named in sitekit.json, joined (by slug) with whatever sourced facts the facts file holds. */
 export function homes(): Home[] {
-  const named = (site as unknown as { homes?: SettingsHome[] }).homes ?? [];
   const bySlug = new Map<string, Home>();
-  for (const h of named) {
+  for (const h of site.homes ?? []) {
     const slug = slugify(h.name);
     bySlug.set(slug, {
       slug,
       name: h.name,
-      guidebook: guidebookLink(h.guidebook ?? undefined),
+      guidebook: site.modules.guidebookLinks === false ? null : guidebookLink(h.guidebook ?? undefined),
       booking: h.booking,
       facts: {},
     });
@@ -53,32 +50,25 @@ export function homes(): Home[] {
   return [...bySlug.values()];
 }
 
+/** The areas named in sitekit.json; none when the area pages are switched off. */
 export function areas(): { slug: string; name: string }[] {
-  const named = (site as unknown as { areas?: string[] }).areas ?? [];
-  return named.map((name) => ({ slug: slugify(name), name }));
+  if (site.modules.areaPages === false) return [];
+  return (site.areas ?? []).map((name) => ({ slug: slugify(name), name }));
 }
 
-export const BOOKING_SITES: { channel: Channel; label: string }[] = [
-  { channel: "airbnb", label: "Airbnb" },
-  { channel: "vrbo", label: "Vrbo" },
-  { channel: "booking", label: "Booking.com" },
-];
-
-/** One pet line per booking site (Booking.com never allows pets). */
+/** One pet line per booking site (the kit's channel table says which channels never allow pets). */
 export function houseRules(): { label: string; pets: string }[] {
-  return BOOKING_SITES.map(({ channel, label }) => ({
-    label,
-    pets: petLine(petRule(site, channel)),
-  }));
+  return Object.values(CHANNELS)
+    .filter((c) => c.bookingSite)
+    .map((c) => ({ label: c.label, pets: petLine(petRule(site, c.id)) }));
 }
 
 /** Inquiry until the owner buys direct booking and the home carries its listing id. No Airbnb or Vrbo links, ever. */
 export function bookAction(home: Home): { label: string; href: string } {
   const b = bookingFor(site, home);
-  const listing = b.listingId ? `&listing=${encodeURIComponent(b.listingId)}` : "";
   return {
     label: b.mode === "inquiry" ? "Inquire" : "Book",
-    href: `/book?home=${home.slug}${listing}`,
+    href: `/book?home=${home.slug}`,
   };
 }
 

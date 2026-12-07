@@ -1,5 +1,4 @@
 {
-  "presetName": "restaurant",
   "sections": {
     "pages": {
       "fields": [
@@ -7,7 +6,7 @@
           "name": "pages",
           "label": "Pages you want",
           "type": "checkbox-group",
-          "options": ["Home", "Menu", "About", "Reservations", "Order Online", "Private Events", "Gallery", "Contact"]
+          "options": ["home", "menu", "about", "reservations", "order-online", "private-events", "gallery", "contact"]
         }
       ]
     },

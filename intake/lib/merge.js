@@ -9,10 +9,6 @@ function deepMerge(a, b){
   return out;
 }
 
-export function mergeConfig(base = {}, preset = {}, config = {}){
-  const merged = deepMerge(deepMerge(base, preset), config);
-  merged.custom = [
-    ...(base.custom || []), ...(preset.custom || []), ...(config.custom || [])
-  ];
-  return merged;
+export function mergeConfig(base = {}, variant = {}){
+  return deepMerge(base, variant);
 }

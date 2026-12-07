@@ -1,6 +1,33 @@
-import type { BookingMode, Channel, SiteSettings } from "../settings";
+import { looksLikeCode } from "../codes";
+import type { BookingMode, SiteSettings } from "../settings";
 
 export { isSecret, revealSecret, type Secret, secret } from "./secret";
+
+/* ---------- Booking channels and the STR section of a site's settings ---------- */
+
+/** Every channel a home can be booked on. `pets: false` means pets are never allowed there, whatever the settings say. */
+export const CHANNELS = {
+  airbnb: { id: "airbnb", label: "Airbnb", bookingSite: true, pets: true },
+  vrbo: { id: "vrbo", label: "Vrbo", bookingSite: true, pets: true },
+  booking: { id: "booking", label: "Booking.com", bookingSite: true, pets: false },
+  direct: { id: "direct", label: "Direct", bookingSite: false, pets: true },
+} as const;
+export type Channel = keyof typeof CHANNELS;
+
+/** The settings only an STR site has (profile "str"). */
+export type StrSection = {
+  prices: "after-dates";
+  otaLinks: boolean;
+  pets: { allowedOn: Channel[]; feePerStay: number; maxDogs: number; cats: boolean };
+  modules: {
+    booking?: BookingMode;
+    guidebookLinks?: boolean;
+    areaPages?: boolean;
+    houseRulesPerChannel?: boolean;
+    guestEmails?: { enabled?: boolean; sendingApproved?: boolean; approvedBy?: string };
+  };
+};
+const str = (site: SiteSettings) => site as SiteSettings & StrSection;
 
 /* ---------- Facts: read from Guesty (read only) at intake, saved in the site, each sourced ---------- */
 
@@ -28,26 +55,20 @@ export function checkFacts(file: FactsFile): string[] {
       const where = `${home.slug}.${key}`;
       if (!fact.source?.ref) errs.push(`${where} has no source`);
       else if (!ISO_DAY.test(fact.source.readOn)) errs.push(`${where} source has no read date`);
-      if (/(door|gate|lock|wifi|wi-fi|password|code)/i.test(key))
-        errs.push(`${where} looks like an access code; codes never go in a public facts file`);
+      if (looksLikeCode(key)) errs.push(`${where} looks like an access code; codes never go in a public facts file`);
     }
   }
   return errs;
-}
-
-/** Reads one fact's value; undefined when the fact was never recorded (render a marked gap, never a guess). */
-export function fact<T = string>(home: HomeFacts, key: string): T | undefined {
-  return home.facts[key]?.value as T | undefined;
 }
 
 /* ---------- House rules per booking site ---------- */
 
 export type PetRule = { allowed: false } | { allowed: true; feePerStay: number; maxDogs: number; cats: boolean };
 
-/** The pet rule for one booking site. Booking.com never allows pets (Jake 12/1). */
+/** The pet rule for one channel. Booking.com never allows pets (Jake 12/1): the channel table says so. */
 export function petRule(site: SiteSettings, channel: Channel): PetRule {
-  const pets = site.pets;
-  if (!pets || channel === "booking" || !pets.allowedOn.includes(channel)) return { allowed: false };
+  const pets = str(site).pets;
+  if (!pets || !CHANNELS[channel].pets || !pets.allowedOn.includes(channel)) return { allowed: false };
   return { allowed: true, feePerStay: pets.feePerStay, maxDogs: pets.maxDogs, cats: pets.cats };
 }
 
@@ -64,7 +85,7 @@ export type HomeBooking = { mode: BookingMode; listingId?: string };
 
 /** How a home books. Inquiry unless the owner bought direct booking and the home carries its listing id. */
 export function bookingFor(site: SiteSettings, home: { booking?: HomeBooking }): HomeBooking {
-  const siteMode = (site.modules.booking as BookingMode | undefined) ?? "inquiry";
+  const siteMode = str(site).modules.booking ?? "inquiry";
   const mode = home.booking?.mode ?? siteMode;
   if (mode !== "inquiry" && !home.booking?.listingId) return { mode: "inquiry" };
   return { mode, listingId: home.booking?.listingId };
@@ -76,7 +97,7 @@ export function bookingFor(site: SiteSettings, home: { booking?: HomeBooking }):
 export function guidebookLink(url: string | undefined): string | null {
   if (!url) return null;
   if (!/^https:\/\//.test(url)) throw new Error(`guidebook link must be https: ${url}`);
-  if (/[?&](code|pin|wifi|password)=/i.test(url)) throw new Error("guidebook link carries a code in its address");
+  if ([...new URL(url).searchParams.keys()].some(looksLikeCode)) throw new Error("guidebook link carries a code in its address");
   return url;
 }
 
@@ -87,8 +108,8 @@ export type GuestEmail = (typeof GUEST_EMAILS)[number];
 
 /** True only when direct booking is on AND Jake approved the words (approvedBy is dated). */
 export function guestEmailsMaySend(site: SiteSettings): boolean {
-  const g = site.modules.guestEmails as { enabled?: boolean; sendingApproved?: boolean; approvedBy?: string } | undefined;
-  const direct = site.modules.booking === "guesty" || site.modules.booking === "hospitable";
+  const { guestEmails: g, booking } = str(site).modules;
+  const direct = booking === "guesty" || booking === "hospitable";
   return Boolean(direct && g?.enabled && g.sendingApproved && g.approvedBy);
 }
 

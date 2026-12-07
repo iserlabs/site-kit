@@ -1,6 +1,5 @@
 {
   "order": ["story", "goals", "pages", "brandviz", "assets", "logistics"],
-  "custom": [],
   "sections": {
     "story": {
       "title": "About the business & story",
@@ -74,7 +73,7 @@
           "name": "pages",
           "label": "Pages you want",
           "type": "checkbox-group",
-          "options": ["Home", "About", "Services", "Contact", "Gallery", "Reviews", "FAQ", "Blog"]
+          "options": ["home", "about", "services", "contact", "gallery", "reviews", "faq", "blog"]
         },
         {
           "name": "copy_status",
