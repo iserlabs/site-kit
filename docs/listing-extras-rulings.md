@@ -15,6 +15,15 @@ questions. We want to offer it to them."
 - Marking: a small "Example made for this page" tag, top corner; hidden from search.
 - Order: the 19 package rows first, then the 22 extras group by group.
 
+## The north star (Jake 2026-12-07, every item and every new bolt-on is checked against it)
+"Layer on other revenue streams, other bolt-ons, with the sole goal of making this an all-in-one
+package: all-inclusive, everything handled, white-glove service, where they really don't have to lift
+a finger. They can focus on what they need to focus on so that they can experience more peace of
+mind, less wasted time, less wasted effort and money, and ultimately get the deal done."
+- Test for every row: does the agent have to lift a finger? If yes, offer the handled version as a
+  bolt-on (first model: printing and delivery coordinated at cost plus 20%).
+- Private offers (The Interim, The Preview, The House Record, The Overnight) stay off the page.
+
 ## The pop-up (12/7, every item)
 - Holds: the example large at the top (sharp at 2x), one plain line, which packages include it or its
   price, "See the full example" (/listings/extras/<item>/) and "Ask about this". Previous / Next arrows.
