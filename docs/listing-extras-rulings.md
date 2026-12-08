@@ -1,3 +1,8 @@
+> **Superseded 2026-12-07.** Jake replaced this offer (packages Essentials, Signature, Estate and the
+> priced extras) with Bronze, Silver and Gold launch tiers, 3 add-on packages and monthly services. The offer
+> now lives in `docs/listing-offer-rulings.md` (data: `src/listing/offer.json`). Kept below as history; the
+> per-item rulings still describe how each piece is made unless the new offer changes them.
+
 # Example pop-ups and the extras kit: decisions (2026-12-07)
 
 Jake, 12/7, on the live comparison table: "Someone should be able to click on each of these and show a

@@ -1,0 +1,702 @@
+{
+  "_about": "The listing launch offer (core tiers, add-on packages, monthly services, terms, standing rules), Jake 2026-12-07. Generated from docs/listing-offer-rulings.md by tools/offer_from_rulings.py; edit the rulings file, never this one. Supersedes the Essentials, Signature and Estate packages named in extras.json.",
+  "decided": "Jake 2026-12-07",
+  "core": [
+    {
+      "tier": "Bronze",
+      "id": "core-bronze",
+      "name": "The listing site",
+      "price": 1500,
+      "priceText": "$1,500",
+      "who": "Homes from $500,000; rentals from $10,000 a month",
+      "includes": "The site on its own address (web address included); the opening film; the showing request form; search setup and the link preview; QR codes; hosted through closing and 30 days after; three looks to choose from, one round of changes",
+      "ready": "72 hours",
+      "source": "Core Bronze 1 to 7",
+      "rules": [
+        "Name: \"Bronze: The listing site\".",
+        "Price: $1,500.",
+        "Opening film in every tier, Bronze included.",
+        "Bronze open to homes from $500K (Silver and Gold stay $1M and up; rentals $10,000 a month and up).",
+        "72 hours, the same clock for every tier (payment plus the photographer's files).",
+        "Three looks, one round of changes.",
+        "Hosted through closing plus 30 days.",
+        "Domain registered by Jake, cost included (replaces 12/6 \"passed through\"); transfer free on request.",
+        "Showing requests go to the agent's email; the buyer gets a copy.",
+        "Upgrade to Silver within 14 days, paying the difference; the kit is added within 72 hours."
+      ],
+      "decided": "Jake 2026-12-07"
+    },
+    {
+      "tier": "Silver",
+      "id": "core-silver",
+      "name": "The full launch",
+      "price": 2500,
+      "priceText": "$2,500",
+      "who": "Homes from $1 million; rentals from $10,000 a month",
+      "includes": "Everything in Bronze, plus three Reels and a 6-slide carousel; the 8-page brochure and its print-shop file; the sign rider and table card; the agent email, ready to send; a one-page launch checklist",
+      "ready": "72 hours, kit built alongside the site",
+      "source": "Core Silver 1 to 9",
+      "rules": [
+        "Name: \"Silver: The full launch\".",
+        "Price: $2,500.",
+        "Print-ready file included; printing runs through Get it seen Gold at cost plus 20%.",
+        "Three Reels and a 6-slide carousel.",
+        "The agent sends the agent email from their own inbox (no logins held).",
+        "Tag \"Most chosen\" on Silver now (Jake's pick over \"no tag until true\"). FLAG: no sales yet, so the claim is not yet true (CLAUDE.md 2e honest content); raise at the copy gate with \"Recommended\" as the true alternative. (Copy gate 12/7: Jake kept \"Most chosen\" over \"Recommended\", knowing no tier has sold yet; revisit once sales exist.)",
+        "The whole Silver kit in 72 hours, built alongside the site; one approval pass.",
+        "Launch checklist: one page with the kit, filled in per home.",
+        "Sign rider only, no full panel design.",
+        "Upgrade to Gold within 14 days, paying the difference ($2,000)."
+      ],
+      "decided": "Jake 2026-12-07"
+    },
+    {
+      "tier": "Gold",
+      "id": "core-gold",
+      "name": "The estate launch",
+      "price": 4500,
+      "priceText": "$4,500",
+      "who": "Homes from $1 million; rentals from $10,000 a month",
+      "includes": "Everything in Silver, plus a longer film (60 to 90 seconds); an aerial or site plan you can tap through; a weekly seller report until under contract; a wider design board; two rounds of changes; the first month of Listing care Silver; no base fee on Turnkey Launch",
+      "ready": "Site and kit in 72 hours; longer film and site plan within 5 days",
+      "source": "Core Gold 1 to 10",
+      "rules": [
+        "Name: \"Gold: The estate launch\".",
+        "Price: $4,500.",
+        "First month of Listing care Silver included; then billed monthly unless canceled with 30 days' notice.",
+        "Longer film: 60 to 90 seconds.",
+        "Weekly seller report until the home is under contract.",
+        "Two rounds of changes; more at $250 a round.",
+        "Gold floor is the same as Silver: $1M and up.",
+        "No seller call with Jake; the agent gets a one-page walkthrough to show the seller.",
+        "Gold waives the $450 Ready to show base fee: Gold pays only vendor cost plus 20%.",
+        "Gold site and kit in 72 hours; the longer film and tap-through plan within 5 days."
+      ],
+      "decided": "Jake 2026-12-07"
+    }
+  ],
+  "coreTerms": [
+    {
+      "tier": "All",
+      "rule": "The opening film is in every tier, Bronze included",
+      "source": "Core Bronze 3"
+    },
+    {
+      "tier": "All",
+      "rule": "One 72-hour clock for every tier, starting at payment plus the photographer's files",
+      "source": "Core Bronze 5"
+    },
+    {
+      "tier": "All",
+      "rule": "Rentals from $10,000 a month qualify at every tier",
+      "source": "Core Bronze 4"
+    },
+    {
+      "tier": "Bronze",
+      "rule": "Hosted through closing plus 30 days",
+      "source": "Core Bronze 7"
+    },
+    {
+      "tier": "Bronze",
+      "rule": "Jake registers the web address, cost included; it transfers free on request",
+      "source": "Core Bronze 8"
+    },
+    {
+      "tier": "Bronze",
+      "rule": "Showing requests go to the agent's email; the buyer gets a copy",
+      "source": "Core Bronze 9"
+    },
+    {
+      "tier": "Bronze",
+      "rule": "Move up to Silver within 14 days, paying only the difference; the kit is added within 72 hours",
+      "source": "Core Bronze 10"
+    },
+    {
+      "tier": "Silver",
+      "rule": "Print-ready file included; printing itself runs through Get it seen Gold at cost plus 20%",
+      "source": "Core Silver 3"
+    },
+    {
+      "tier": "Silver",
+      "rule": "The agent sends the agent email from their own inbox; Jake holds no logins",
+      "source": "Core Silver 5"
+    },
+    {
+      "tier": "Silver",
+      "rule": "Tag \"Most chosen\" (see standing rules)",
+      "source": "Core Silver 6; Copy gate"
+    },
+    {
+      "tier": "Silver",
+      "rule": "One approval pass on the whole kit",
+      "source": "Core Silver 7"
+    },
+    {
+      "tier": "Silver",
+      "rule": "Launch checklist: one page, filled in per home",
+      "source": "Core Silver 8"
+    },
+    {
+      "tier": "Silver",
+      "rule": "Sign rider only, never a full sign panel design",
+      "source": "Core Silver 9"
+    },
+    {
+      "tier": "Silver",
+      "rule": "Move up to Gold within 14 days, paying the difference ($2,000)",
+      "source": "Core Silver 10"
+    },
+    {
+      "tier": "Gold",
+      "rule": "Listing care Silver: first month included, then billed monthly unless canceled with 30 days' notice",
+      "source": "Core Gold 3"
+    },
+    {
+      "tier": "Gold",
+      "rule": "Weekly seller report until the home is under contract",
+      "source": "Core Gold 5"
+    },
+    {
+      "tier": "Gold",
+      "rule": "Two rounds of changes; each more round $250",
+      "source": "Core Gold 6"
+    },
+    {
+      "tier": "Gold",
+      "rule": "No seller call with Jake; the agent gets a one-page walkthrough to show the seller",
+      "source": "Core Gold 8"
+    },
+    {
+      "tier": "Gold",
+      "rule": "Turnkey Launch: Gold pays only vendor cost plus 20%, no $450 base fee",
+      "source": "Core Gold 9"
+    }
+  ],
+  "addons": [
+    {
+      "id": "win-the-listing",
+      "name": "Win the listing",
+      "kind": "addon",
+      "when": "Before the agent has the listing. Sold on its own, without a core tier.",
+      "tiers": [
+        {
+          "tier": "Bronze",
+          "price": 500,
+          "priceText": "$500",
+          "includes": "A pitch page for the seller's home, from the agent's phone photos and sourced public records, ready within 24 hours; the full $500 is credited to a core tier when the agent wins",
+          "source": "Win the listing 2, 3, 4"
+        },
+        {
+          "tier": "Silver",
+          "price": 1000,
+          "priceText": "$1,000",
+          "includes": "Bronze, plus a coming-soon page behind a passphrase and a neighborhood page ($1,300 if bought separately)",
+          "source": "Win the listing 5, 6, 7"
+        },
+        {
+          "tier": "Gold",
+          "price": 1400,
+          "priceText": "$1,400",
+          "includes": "Silver, plus the whole site in one second language the agent names, checked by a paid native reader",
+          "source": "Win the listing 8, 9"
+        }
+      ],
+      "terms": [
+        {
+          "rule": "The coming-soon page is shared one to one, off the public market; the page tells the agent so",
+          "source": "Win the listing 5"
+        },
+        {
+          "rule": "Neighborhood page: school names, distance and the official district link only; no ratings or adjectives (fair housing)",
+          "source": "Win the listing 6"
+        },
+        {
+          "rule": "The native reader's cost is inside the price",
+          "source": "Win the listing 9"
+        },
+        {
+          "rule": "Sold on its own; the $500 credit applies when the agent wins",
+          "source": "Win the listing 10"
+        }
+      ],
+      "rules": [
+        "Name: \"Win the listing\".",
+        "The $500 pitch page is fully credited to a core tier when the agent wins.",
+        "Pitch page within 24 hours (its own faster clock).",
+        "Pitch page built from the agent's own phone photos and sourced public-record facts.",
+        "Coming-soon page behind a passphrase, shared one to one (office-exclusive, not public marketing); the page tells the agent so.",
+        "Neighborhood page: school names, distance and the official district link only; no ratings or adjectives (fair housing).",
+        "Silver: $1,000 (pitch page, coming-soon page, neighborhood page; $1,300 bought separately).",
+        "Gold: second language, $1,400; translated by the agent teams, checked by a paid native reader.",
+        "Any one language the agent names; the reader's cost is inside the price.",
+        "Sold on its own, without a core tier; the $500 credit applies when they win."
+      ],
+      "decided": "Jake 2026-12-07"
+    },
+    {
+      "id": "turnkey-launch",
+      "name": "Turnkey Launch",
+      "kind": "addon",
+      "when": "The house, ready for its photos. Only with a core tier. Jake's own name, replacing \"Ready to show\".",
+      "tiers": [
+        {
+          "tier": "Bronze",
+          "price": 450,
+          "priceText": "$450",
+          "includes": "Twilight versions of 3 day photos; virtual staging on 5 photos, each labeled; the floor plan redrawn",
+          "source": "Ready to show 1, 2"
+        },
+        {
+          "tier": "Silver",
+          "price": null,
+          "priceText": "$450 plus vendor cost plus 20%",
+          "includes": "Bronze, plus the photographer booked (drone if wanted), a pre-listing deep clean and the sign installed",
+          "source": "Ready to show 5; Copy gate"
+        },
+        {
+          "tier": "Gold",
+          "price": null,
+          "priceText": "$450 plus vendor cost plus 20%",
+          "includes": "Silver, plus punch-list repairs, furniture staging and a curb appeal refresh",
+          "source": "Ready to show 5; Copy gate"
+        }
+      ],
+      "terms": [
+        {
+          "rule": "Jake's vetted vendors; the agent may name their own, coordinated at the same 20%",
+          "source": "Ready to show 3"
+        },
+        {
+          "rule": "A written vendor quote, approved by the agent before booking, paid up front",
+          "source": "Ready to show 4"
+        },
+        {
+          "rule": "Gold core buyers pay only vendor cost plus 20% (no $450)",
+          "source": "Ready to show 5; Core Gold 9"
+        },
+        {
+          "rule": "Staging: first month in the quote, then monthly rent plus 20%, ending when the agent says",
+          "source": "Ready to show 6"
+        },
+        {
+          "rule": "Vendors carry their own insurance; insured vendors only; Xenia LLC books and oversees only",
+          "source": "Ready to show 7"
+        },
+        {
+          "rule": "The 72-hour clock starts after prep and photos; the quote shows the prep dates",
+          "source": "Ready to show 8"
+        },
+        {
+          "rule": "Prep area: NY metro and north New Jersey; outside Jake's own vendors, the agent teams source insured local ones for his OK",
+          "source": "Ready to show 9"
+        },
+        {
+          "rule": "Only with a core tier",
+          "source": "Ready to show 10"
+        }
+      ],
+      "rules": [
+        "Name: \"Turnkey Launch\" (Jake's own 12/7 name), replacing \"Ready to show\".",
+        "Bronze: $450 (3 twilight photos, 5 labeled virtual stagings, floor plan redrawn).",
+        "Jake's vetted vendors; the agent may name their own, coordinated at the same 20%.",
+        "A written vendor quote approved by the agent before booking, paid up front.",
+        "Silver and Gold: $450 base plus vendor cost plus 20%; Gold core buyers pay only the 20%.",
+        "Staging: first month in the quote, then monthly rent plus 20%, ending when the agent says.",
+        "Vendors carry their own insurance; Xenia LLC books and oversees only; insured vendors only.",
+        "The 72-hour clock starts after prep and photos; the quote shows the prep dates.",
+        "Prep area: NY metro and north New Jersey; outside Jake's own vendors, the agent teams source insured local ones for his OK.",
+        "Turnkey Launch only with a core tier."
+      ],
+      "decided": "Jake 2026-12-07"
+    },
+    {
+      "id": "get-it-seen",
+      "name": "Get it seen",
+      "kind": "addon",
+      "when": "The week it goes live. Only with a core tier. Delivered with the launch, in the same 72 hours.",
+      "tiers": [
+        {
+          "tier": "Bronze",
+          "price": 450,
+          "priceText": "$450",
+          "includes": "An extra Reel, a Just Listed postcard design and an unbranded tour link for the MLS ($500 if bought separately)",
+          "source": "Get it seen 2"
+        },
+        {
+          "tier": "Silver",
+          "price": 1200,
+          "priceText": "$1,200",
+          "includes": "Bronze, plus an ad set for every placement with a targeting brief, the open house kit (RSVP page, sign-in QR, follow-up email) and a broker open invitation",
+          "source": "Get it seen 3"
+        },
+        {
+          "tier": "Gold",
+          "price": null,
+          "priceText": "$1,500 plus printing and postage at cost plus 20%",
+          "includes": "Silver, plus the Reels and carousel posted for the agent (each post approved by them), postcards and open house materials printed and delivered",
+          "source": "Get it seen 5, 6"
+        }
+      ],
+      "terms": [
+        {
+          "rule": "The agent runs the ads from their own account and pays the platform; the brief is written for the housing ad category",
+          "source": "Get it seen 4"
+        },
+        {
+          "rule": "Posting for you: scheduled through the agent's own Meta account with scheduling access, never a password; each post approved by the agent",
+          "source": "Get it seen 5"
+        },
+        {
+          "rule": "Postcards go to the agent's list, or a neighborhood list bought at cost plus 20%; the agent decides",
+          "source": "Get it seen 7"
+        },
+        {
+          "rule": "The agent sends the open house follow-up from their own inbox",
+          "source": "Get it seen 8"
+        },
+        {
+          "rule": "Only with a core tier",
+          "source": "Get it seen 9"
+        },
+        {
+          "rule": "Delivered with the launch, in the same 72 hours",
+          "source": "Get it seen 10"
+        }
+      ],
+      "rules": [
+        "Name: \"Get it seen\".",
+        "Bronze: $450 (extra Reel, Just Listed postcard design, unbranded MLS tour link; $500 separately).",
+        "Silver: $1,200 (adds the ad set with a targeting brief, the open house kit, a broker open invitation).",
+        "The agent runs the ads from their own account and pays the platform; the brief is written for the housing ad category.",
+        "Posting for you: scheduled through the agent's own Meta account with scheduling access (no password), each post approved by the agent; the written outward exception goes to Jake before the first sale.",
+        "Gold: $1,500 plus printing and postage at cost plus 20%.",
+        "Postcards go to the agent's list, or a neighborhood list bought at cost plus 20%; the agent decides.",
+        "The agent sends the open house follow-up from their own inbox.",
+        "Get it seen only with a core tier.",
+        "Delivered with the launch, in the same 72 hours."
+      ],
+      "decided": "Jake 2026-12-07"
+    }
+  ],
+  "monthly": [
+    {
+      "id": "listing-care",
+      "name": "Listing care",
+      "kind": "monthly",
+      "when": "Until it sells. Ends on its own at closing. Only for sites Jake built.",
+      "tiers": [
+        {
+          "tier": "Bronze",
+          "price": 150,
+          "priceText": "$150 a month",
+          "includes": "The site kept current (price, status, open house dates) and hosting continued",
+          "source": "Listing care 1, 2"
+        },
+        {
+          "tier": "Silver",
+          "price": 400,
+          "priceText": "$400 a month",
+          "includes": "Bronze, plus the weekly seller report and one fresh Reel a month",
+          "source": "Listing care 1, 2"
+        },
+        {
+          "tier": "Gold",
+          "price": 900,
+          "priceText": "$900 a month",
+          "includes": "Silver, plus the ad set refreshed monthly, posting for you, and a relaunch at 60 days (new film cut, new email)",
+          "source": "Listing care 1, 2"
+        }
+      ],
+      "terms": [
+        {
+          "rule": "Ends at closing on its own; can roll into a Sold page at $150 a year",
+          "source": "Listing care 3"
+        },
+        {
+          "rule": "Updates live within 24 hours on weekdays; the agent gets the live link",
+          "source": "Listing care 4"
+        },
+        {
+          "rule": "Rentals from $10,000 a month: stays on at Bronze between tenants; relisted within 24 hours when vacant",
+          "source": "Listing care 6"
+        },
+        {
+          "rule": "Weekly seller report: a short email with a one-page PDF the agent forwards",
+          "source": "Listing care 7"
+        },
+        {
+          "rule": "Only for sites Jake built",
+          "source": "Listing care 8"
+        },
+        {
+          "rule": "Fresh Reel: a new cut from footage on file, no shoots; the agent approves before posting",
+          "source": "Listing care 9"
+        },
+        {
+          "rule": "Billed on the launch date each month, up front; Gold core buyers start paying in month two",
+          "source": "Listing care 10"
+        }
+      ],
+      "rules": [
+        "Tiers: Bronze = site kept current (price, status, open house dates) and hosting continues; Silver = Bronze + weekly seller report + one fresh Reel a month; Gold = Silver + ad set refreshed monthly + posting for you + a relaunch at 60 days (new film cut, new email).",
+        "Prices: $150 / $400 / $900 a month.",
+        "Ends at closing automatically; can roll into a Sold page at $150 a year.",
+        "Updates live within 24 hours on weekdays; the agent gets the live link.",
+        "Name: \"Listing care\".",
+        "Covers rentals from $10,000 a month: stays on at Bronze between tenants; relisted within 24 hours when vacant.",
+        "Weekly seller report: a short email with a one-page PDF the agent forwards.",
+        "Only for sites Jake built.",
+        "Fresh Reel: a new cut from footage on file (no shoots); the agent approves before posting.",
+        "Billed on the launch date each month, up front; Gold core buyers start paying in month two."
+      ],
+      "decided": "Jake 2026-12-07"
+    },
+    {
+      "id": "your-name-kept-in-front",
+      "name": "Your name, kept in front",
+      "kind": "monthly",
+      "when": "Between listings. The working name was \"Agent presence\".",
+      "tiers": [
+        {
+          "tier": "Bronze",
+          "price": 300,
+          "priceText": "$300 a month",
+          "includes": "The agent's own site (bio, active listings added as launched, sold archive), hosted and current, web address included; 3-month minimum",
+          "source": "Agent presence 1, 2, 3, 10"
+        },
+        {
+          "tier": "Silver",
+          "price": 900,
+          "priceText": "$900 a month",
+          "includes": "Bronze, plus 4 Reels a month and one monthly past-client email the agent sends",
+          "source": "Agent presence 1, 2"
+        },
+        {
+          "tier": "Gold",
+          "price": 1800,
+          "priceText": "$1,800 a month",
+          "includes": "Silver, plus posting for you, a short film each quarter and a Just Sold card for every sale",
+          "source": "Agent presence 1, 2"
+        }
+      ],
+      "terms": [
+        {
+          "rule": "No setup fee; Bronze alone has a 3-month minimum; Silver and Gold have none",
+          "source": "Agent presence 3"
+        },
+        {
+          "rule": "The broker approves the templates once; every piece carries the brokerage name and whatever the state requires; the agent approves each piece",
+          "source": "Agent presence 5"
+        },
+        {
+          "rule": "No town exclusivity; revisit once a town has 3 or more Gold agents",
+          "source": "Agent presence 6"
+        },
+        {
+          "rule": "Past-client email goes to the agent's own list only, with a one-click unsubscribe",
+          "source": "Agent presence 7"
+        },
+        {
+          "rule": "Monthly Reels cut from the agent's own clips and listing footage they hold rights to; no shoots",
+          "source": "Agent presence 8"
+        },
+        {
+          "rule": "Per-agent prices on the page; team and brokerage deals quoted on a call",
+          "source": "Agent presence 9"
+        },
+        {
+          "rule": "Jake registers the agent's own web address, included; it transfers free if they leave",
+          "source": "Agent presence 10"
+        }
+      ],
+      "rules": [
+        "Tiers: Bronze = the agent's own site (bio, active listings added as launched, sold archive), hosted and current; Silver = Bronze + 4 Reels a month + one monthly past-client email (agent sends); Gold = Silver + posting for you + a short film each quarter + a Just Sold card for every sale.",
+        "Prices: $300 / $900 / $1,800 a month.",
+        "No setup fee; Bronze alone carries a 3-month minimum (a named exception to \"no lock-in\"); Silver and Gold have none.",
+        "Name: \"Your name, kept in front\" (replaces the working name \"Agent presence\").",
+        "The agent's broker approves the templates once; every piece carries the brokerage name and whatever the state requires; the agent approves each piece.",
+        "No town exclusivity; revisit once a town has 3 or more Gold agents.",
+        "The past-client email goes to the agent's own list only, with a one-click unsubscribe.",
+        "Monthly Reels cut from the agent's own clips and listing footage they hold rights to; no shoots.",
+        "Per-agent prices on the page; brokerage deals quoted on a call.",
+        "The agent's own web address is registered by Jake and included; it transfers free if they leave."
+      ],
+      "decided": "Jake 2026-12-07"
+    },
+    {
+      "id": "project-updates",
+      "name": "Project updates",
+      "kind": "monthly",
+      "when": "For new developments and commercial buildings. The project site comes first, from $7,500 one time; commercial builds are quoted per building. One short section at the end of the page.",
+      "tiers": [
+        {
+          "tier": "Bronze",
+          "price": 300,
+          "priceText": "$300 a month",
+          "includes": "The availability grid kept current from the developer's sheet, and the monthly construction update page",
+          "source": "Project updates 1, 2"
+        },
+        {
+          "tier": "Silver",
+          "price": 750,
+          "priceText": "$750 a month",
+          "includes": "Bronze, plus a monthly email to the register-interest list and floor plans kept current",
+          "source": "Project updates 1, 2"
+        },
+        {
+          "tier": "Gold",
+          "price": 1500,
+          "priceText": "$1,500 a month",
+          "includes": "Silver, plus a monthly film cut from site footage and a monthly sales or leasing report",
+          "source": "Project updates 1, 2"
+        }
+      ],
+      "terms": [
+        {
+          "rule": "Only on project sites Jake built; the project site from $7,500 comes first",
+          "source": "Project updates 3"
+        },
+        {
+          "rule": "Commercial buildings use the same three tiers; the build itself is quoted per building",
+          "source": "Project updates 4"
+        },
+        {
+          "rule": "Gold film cut from the developer's own site footage and drone flights; no shoots",
+          "source": "Project updates 6"
+        },
+        {
+          "rule": "The developer sends the monthly email; Jake delivers it ready",
+          "source": "Project updates 7"
+        },
+        {
+          "rule": "Availability changes live within 24 hours on weekdays, confirmed with the live link",
+          "source": "Project updates 8"
+        },
+        {
+          "rule": "Ends at sell-out or full lease, or on 30 days' notice; the site can stay as a project record at $150 a year",
+          "source": "Project updates 9"
+        },
+        {
+          "rule": "Page placement: one short section at the end, build from $7,500, then the 3 monthly tiers",
+          "source": "Project updates 10"
+        }
+      ],
+      "rules": [
+        "Tiers: Bronze = availability grid kept current from the developer's sheet + the monthly construction update page; Silver = Bronze + a monthly email to the register-interest list + floor plans kept current; Gold = Silver + a monthly film cut from site footage + a monthly sales or leasing report.",
+        "Prices: $300 / $750 / $1,500 a month.",
+        "Only on project sites Jake built (new developments from $7,500 one-time come first).",
+        "Commercial buildings use the same three tiers; commercial builds stay quoted per building.",
+        "Name: \"Project updates\".",
+        "Gold film cut from the developer's own site footage and drone flights; no shoots.",
+        "The developer sends the monthly email; Jake delivers it ready.",
+        "Availability changes live within 24 hours on weekdays, confirmed with the live link.",
+        "Ends at sell-out or full lease, or on 30 days' notice; the site can stay as a project record at $150 a year.",
+        "Page placement: one short section at the end: build from $7,500, then the 3 monthly tiers."
+      ],
+      "decided": "Jake 2026-12-07"
+    }
+  ],
+  "billing": [
+    {
+      "term": "Launch payment",
+      "rule": "One price per listing, paid in full, up front, after a line-by-line quote and a one-page agreement",
+      "source": "Copy gate (CORE_P, STEPS)"
+    },
+    {
+      "term": "Refund",
+      "rule": "Change of mind before the three looks arrive: the full amount back",
+      "source": "Copy gate (REFUND)"
+    },
+    {
+      "term": "Monthly billing",
+      "rule": "Monthly, up front, on the launch date each month",
+      "source": "Shape, billing; Listing care 10"
+    },
+    {
+      "term": "Lock-in",
+      "rule": "None, and no cancellation fee; 30 days' notice to stop",
+      "source": "Shape, billing"
+    },
+    {
+      "term": "The one exception",
+      "rule": "Your name, kept in front Bronze: 3-month minimum",
+      "source": "Agent presence 3"
+    },
+    {
+      "term": "Moving up a tier",
+      "rule": "Within 14 days, paying only the difference",
+      "source": "Core Bronze 10; Core Silver 10"
+    },
+    {
+      "term": "Vendor work",
+      "rule": "Vendor cost plus 20%, on a written quote the agent approves before booking",
+      "source": "Ready to show 4, 5"
+    },
+    {
+      "term": "Reply window",
+      "rule": "Within the hour, 9 AM to 6 PM on weekdays",
+      "source": "Copy gate (STEPS, FORM_P)"
+    }
+  ],
+  "options": [
+    {
+      "option": "Ready in 24 hours",
+      "price": "50% added",
+      "source": "Copy gate (TERMS)"
+    },
+    {
+      "option": "Another round of changes",
+      "price": "$250",
+      "source": "Copy gate (TERMS); Core Gold 6"
+    },
+    {
+      "option": "The site kept online as a Sold page after closing",
+      "price": "$150 a year",
+      "source": "Copy gate (TERMS); Listing care 3"
+    },
+    {
+      "option": "Another web address, such as a short name",
+      "price": "$50 a year",
+      "source": "Copy gate (TERMS)"
+    },
+    {
+      "option": "No credit in the footer",
+      "price": "$250",
+      "source": "Copy gate (TERMS)"
+    }
+  ],
+  "standing": [
+    {
+      "rule": "The page never mentions AI, anywhere public",
+      "source": "Shape, monthly work (12/6 ruling 3 stands); Flags"
+    },
+    {
+      "rule": "Teams of AI agents do the monthly work and Jake approves it; never said publicly (\"agent teams\" is internal wording only)",
+      "source": "Shape, monthly work; Flags"
+    },
+    {
+      "rule": "Silver carries the \"Most chosen\" tag. Jake's ruling at the copy gate, knowing no tier has sold yet; \"Recommended\" was the true wording offered. Revisit once sales exist",
+      "source": "Core Silver 6; Copy gate"
+    },
+    {
+      "rule": "No lock-in, with one exception: Your name, kept in front Bronze has a 3-month minimum",
+      "source": "Agent presence 3; Flags"
+    },
+    {
+      "rule": "Posting for you (Get it seen Gold, Listing care Gold, Your name Gold) needs a written outward exception to Jake before the first sale",
+      "source": "Get it seen 5; Flags"
+    },
+    {
+      "rule": "Private offers (The Interim, The Preview, The House Record, The Overnight) never appear on the page",
+      "source": "Old extras record, north star (still standing)"
+    },
+    {
+      "rule": "Monthly services go on the page now; this replaces the 12/6 ruling \"per listing only, revisit plans after 10 listings\"",
+      "source": "Shape, recurring services"
+    },
+    {
+      "rule": "The web address is registered by Jake with its cost included (replaces the 12/6 \"passed through\")",
+      "source": "Core Bronze 8"
+    }
+  ]
+}
