@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@iserlabs/site-kit": "github:iserlabs/site-kit#v__KIT_VERSION__",
-    "@iserlabs/web-kit": "github:iserlabs/web-kit#b265ae3522e6c8471ba8e2066f2f5c6a2d156aea",
+    "@iserlabs/web-kit": "github:iserlabs/web-kit#1f6bdd6354a1a709ae18e30194a659fdda853397",
     "next": "16.4.6",
     "react": "19.2.7",
     "react-dom": "19.2.7"
